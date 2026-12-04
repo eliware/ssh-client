@@ -1,6 +1,7 @@
 import SshError from "../../../errors.mjs";
 import completeExecution from "./completion.mjs";
 import createExecutionEvents from "./create-execution/events.mjs";
+import createExecutionReadiness from "./create-execution/readiness.mjs";
 import createExecutionQueue from "./create-execution/queue.mjs";
 import createExecutionState from "./create-execution/state.mjs";
 import createFinisher from "./finisher.mjs";
@@ -39,14 +40,14 @@ async function sshExec(options = {}) {
     if (config.signal) config.signal.addEventListener("abort", abort, { once: true });
     const next = createExecutionQueue(config, state, finish);
     const connectionEvents = createExecutionEvents(state, finish);
+    const onReady = createExecutionReadiness({
+      state,
+      next,
+      clearConnectionTimer: () => clearTimeout(connectionTimer),
+    });
     try {
       const connection = startExecutionConnection(config, {
-        onReady: () => {
-          if (state.readyHandled || state.ended || state.transportClosed) return;
-          state.readyHandled = true;
-          clearTimeout(connectionTimer);
-          next();
-        },
+        onReady,
         onError: connectionEvents.onError,
         onClosed: connectionEvents.onClosed,
         onTimeout: () =>

@@ -10,7 +10,10 @@ test("shares a close promise and retries after a failed close", async () => {
     end: jest.fn(() => {
       attempts += 1;
       if (attempts === 1) listeners.get("error")(Error("shutdown"));
-      else listeners.get("close")();
+      else {
+        listeners.get("close")();
+        listeners.get("error")(Error("late shutdown error"));
+      }
     }),
   };
   const state = { set: jest.fn() };

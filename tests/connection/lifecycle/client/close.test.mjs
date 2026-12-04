@@ -14,21 +14,6 @@ test("closeConnection closes its client and updates state", async () => {
   expect(states).toEqual(["closing", "closed"]);
 });
 
-test("ignores a close event after the first close event", async () => {
-  const events = new Map();
-  const states = [];
-  const client = {
-    once: (event, callback) => events.set(event, callback),
-    removeListener: () => {},
-    end() {
-      events.get("close")();
-      events.get("error")(Error("late shutdown error"));
-    },
-  };
-  await expect(closeConnection(client, (state) => states.push(state))).resolves.toBeUndefined();
-  expect(states).toEqual(["closing", "closed"]);
-});
-
 test("rejects close when the transport emits a shutdown error", async () => {
   class ErrorOnClose {
     once(event, fn) {
