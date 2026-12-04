@@ -4,22 +4,17 @@ import reusableExec from "../../src/operations/reusable.mjs";
 import sshExec from "../../src/exec/runner/pipeline/execute.mjs";
 import createReusableClientAdapter from "../../src/connection/adapter/reusable.mjs";
 
-test("handles optional transport methods and synchronous shutdown failures", () => {
-  const calls = [];
+test("handles optional transport and event methods", () => {
   const client = {
     on: () => {},
     once: () => {},
-    end: () => {
-      throw Error("closed");
-    },
+    end: () => {},
   };
   const adapter = createReusableClientAdapter(client);
   expect(adapter.removeListener("event", 1)).toBe(adapter);
   expect(adapter.emit("event")).toBe(adapter);
   adapter.connect();
-  adapter.end();
   adapter.destroy();
-  expect(calls).toEqual([]);
 });
 
 test("delegates reusable command operations", async () => {

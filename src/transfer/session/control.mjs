@@ -1,4 +1,4 @@
-import attachTransferCancellation from "./cancellation.mjs";
+import attachTransferCancellation from "../options/cancellation.mjs";
 import detachTransferCancellation from "./detach-cancellation.mjs";
 import cancellationError from "./cancellation-error.mjs";
 import normalizeTransferError from "./normalize-error.mjs";

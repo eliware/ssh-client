@@ -1,14 +1,12 @@
 import { expect, test, jest } from "@jest/globals";
-import attachTransferCancellation from "../../../src/transfer/session/cancellation.mjs";
-import detachTransferCancellation from "../../../src/transfer/session/detach-cancellation.mjs";
+import attachTransferCancellation from "../../../src/transfer/options/cancellation.mjs";
 
-test("attaches and detaches cancellation handlers", () => {
+test("attaches a cancellation handler", () => {
   const controller = new AbortController();
   const cancel = jest.fn();
   attachTransferCancellation(controller.signal, cancel);
   controller.abort();
   expect(cancel).toHaveBeenCalledTimes(1);
-  detachTransferCancellation(controller.signal, cancel);
 });
 
 test("handles an already aborted signal", () => {

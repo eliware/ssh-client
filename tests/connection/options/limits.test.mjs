@@ -6,7 +6,7 @@ test("accepts a valid port and connection timeout", () => {
 });
 
 test.each([0, 65536, 1.5])("rejects an invalid port %s", (port) => {
-  expect(() => validateConnectionLimits({ port, connectTimeout: 100 }, ["port"])).toThrow(
+  expect(() => validateConnectionLimits({ port, connectTimeout: 100 })).toThrow(
     "TCP endpoint number",
   );
 });
@@ -14,8 +14,6 @@ test.each([0, 65536, 1.5])("rejects an invalid port %s", (port) => {
 test.each([0, Number.NaN, Infinity, -1, "fast"])(
   "rejects an invalid connection timeout %s",
   (connectTimeout) => {
-    expect(() =>
-      validateConnectionLimits({ port: 22, connectTimeout }, ["connectTimeout"]),
-    ).toThrow("connectTimeout");
+    expect(() => validateConnectionLimits({ port: 22, connectTimeout })).toThrow("connectTimeout");
   },
 );
