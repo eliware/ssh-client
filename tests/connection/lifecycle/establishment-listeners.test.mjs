@@ -15,3 +15,18 @@ test("attaches establishment listeners and detaches them once", () => {
   detach();
   expect(client.removeListener).toHaveBeenCalledTimes(4);
 });
+
+test("removes attached listeners when setup throws", () => {
+  const client = {
+    once(event) {
+      if (event === "end") throw Error("listener setup failed");
+    },
+    on() {},
+    removeListener: jest.fn((event) => {
+      if (event === "ready") throw Error("listener removal failed");
+    }),
+  };
+  const handlers = { onReady: jest.fn(), onError: jest.fn(), onEnd: jest.fn(), onClose: jest.fn() };
+  expect(() => attachEstablishmentListeners(client, handlers)).toThrow("listener setup failed");
+  expect(client.removeListener).toHaveBeenCalledTimes(4);
+});

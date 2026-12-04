@@ -63,7 +63,7 @@ test("rejects truncated certificate fields", () => {
 test.each([
   ["ssh-ed25519", ["key"]],
   ["ssh-rsa", ["exponent", "modulus"]],
-  ["ecdsa-sha2-nistp256", ["curve", "point"]],
+  ["ecdsa-sha2-nistp256", ["nistp256", "point"]],
 ])("parses %s host certificates", (base, fields) => {
   const type = `${base}-cert-v01@openssh.com`;
   const parsed = parseCertificate(certificate(type, fields));

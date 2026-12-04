@@ -14,6 +14,8 @@ function parsePublicFields(base, key, offset, typeText) {
     publicFields.push(exponent.value, modulus.value);
   } else if (base.startsWith("ecdsa-sha2-")) {
     const curve = readString(key, offset);
+    if (curve.value.toString() !== base.slice("ecdsa-sha2-".length))
+      throw new Error("host certificate curve does not match its key type");
     offset = curve.next;
     const point = readString(key, offset);
     offset = point.next;
