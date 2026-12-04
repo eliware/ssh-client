@@ -46,6 +46,7 @@ Return `true` only when the presented key matches trusted data.
 Return `false` when the key does not match trusted data.
 The verifier may return a Boolean or a promise that resolves to a Boolean.
 The verifier may call its callback with the result.
+When you configure a custom SSH client, read [the API guide](api.md).
 
 ```js
 const hostVerifier = (key) => trustedKeyBytes.equals(key);

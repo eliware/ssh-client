@@ -2,6 +2,14 @@
 
 ## 17.0.0 — 2026-12-04
 
+### Breaking changes
+
+- Require a trusted host source for custom SSH clients. When you upgrade, provide `hostVerifier`, `knownHosts`, `knownHostsPath`, or `hostCaPath` for each connection.
+
+### Security
+
+- Apply host verification to custom SSH clients before they receive authentication credentials.
+
 ### Changed
 
 - Update dependencies and repository validation rules for Eliware Test 17.

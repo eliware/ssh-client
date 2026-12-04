@@ -47,7 +47,8 @@ The client uses `USER` or `USERNAME` when you omit `username`.
 | `fsLib`          | Custom file-system API for key and host files.                                |
 | `homedirFn`      | Custom function that returns the home directory.                              |
 
-Set at least one host verification option when you use the default SSH client.
+Set at least one host verification option for each connection.
+When you use a custom `ClientClass`, make sure that it verifies the server through `hostVerifier` before authentication.
 Read [authentication and connections](connections.md) and [host verification](security.md).
 
 ## Logging
@@ -82,6 +83,7 @@ Do not put sensitive values in custom logger metadata.
 
 `createHostVerifier()` accepts `host`, `port`, `knownHosts`, `knownHostsPath`, and `hostCaPath`.
 Set `host` and at least one trusted record or CA source.
+`createHostVerifier()` returns a verifier function. Pass that function as `hostVerifier`.
 
 ## Key and path helpers
 

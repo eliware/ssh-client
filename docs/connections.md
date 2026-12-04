@@ -47,6 +47,14 @@ The client uses `USER` or `USERNAME` when you omit `username`.
 Set `connectTimeout` in milliseconds to limit connection and authentication time.
 The default is `10000` milliseconds.
 
+## Use a custom client
+
+Set `ClientClass` to use a custom SSH client class.
+The client must accept the `hostVerifier` option in its `connect()` method.
+The client must verify the server key before it sends authentication credentials.
+Set `hostVerifier`, `knownHosts`, `knownHostsPath`, or `hostCaPath` for every connection.
+Read [host verification](security.md) for trusted host options.
+
 ## Close the connection
 
 Call `await ssh.close()` when your operations end.
