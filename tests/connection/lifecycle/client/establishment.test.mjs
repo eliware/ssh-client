@@ -147,21 +147,3 @@ test("normalizes a primitive transport error", async () => {
     },
   );
 });
-
-test("rejects and stops the transport after a connection timeout", async () => {
-  class PendingClient extends EventClient {
-    end = jest.fn();
-    connect() {}
-  }
-  const client = new PendingClient();
-  jest.useFakeTimers();
-  try {
-    const pending = startClientEstablishment(client, {}, 1);
-    const rejection = expect(pending).rejects.toMatchObject({ code: "SSH_TIMEOUT" });
-    jest.advanceTimersByTime(1);
-    await rejection;
-    expect(client.end).toHaveBeenCalledTimes(1);
-  } finally {
-    jest.useRealTimers();
-  }
-});

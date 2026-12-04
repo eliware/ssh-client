@@ -1,7 +1,5 @@
-import SshError from "../../../errors/ssh-error.mjs";
 import attachEstablishmentListeners from "../establishment-listeners.mjs";
-import startConnectionLifecycleTimeout from "../timeout.mjs";
-import stopClient from "../../../connection/transport/stop-client.mjs";
+import startClientTimeout from "./timeout.mjs";
 import createReadinessHandlers from "./readiness.mjs";
 
 function startClientEstablishment(client, config, timeout) {
@@ -29,10 +27,7 @@ function startClientEstablishment(client, config, timeout) {
       detach();
       return;
     }
-    timer = startConnectionLifecycleTimeout(timeout, () => {
-      finish(new SshError("SSH connection timed out", "SSH_TIMEOUT"));
-      stopClient(client);
-    });
+    timer = startClientTimeout(client, timeout, finish);
     handlers.connect(config);
   });
 }

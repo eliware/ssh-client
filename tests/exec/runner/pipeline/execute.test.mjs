@@ -7,7 +7,6 @@ test("maps pipeline output and result metadata", async () => {
     on(event, fn) {
       this.handlers ??= {};
       this.handlers[event] = fn;
-      return this;
     }
     connect() {
       this.handlers.ready();
@@ -236,4 +235,65 @@ test("loads a private key path for an execution", async () => {
     }),
   ).resolves.toEqual([]);
   expect(fsLib.readFile).toHaveBeenCalledWith("/key", "utf8");
+});
+
+test("covers connection errors and cleanup failures through execution", async () => {
+  const execute = (ClientClass, commands = []) =>
+    sshExec({ host: "x", commands, privateKey: "KEY", ClientClass });
+  class FailingClient {
+    on(event, fn) {
+      this.handlers ??= {};
+      this.handlers[event] = fn;
+    }
+    connect() {
+      this.handlers.ready();
+    }
+    end() {}
+    exec() {
+      throw {};
+    }
+  }
+  await expect(execute(FailingClient, ["x"])).rejects.toMatchObject({ code: "SSH_EXEC" });
+  class ErrorClient {
+    on(event, fn) {
+      this.handlers ??= {};
+      this.handlers[event] = fn;
+      return this;
+    }
+    connect() {
+      this.handlers.error({ level: "other" });
+    }
+    end() {}
+  }
+  await expect(execute(ErrorClient)).rejects.toMatchObject({ code: "SSH_CONNECTION" });
+  class CleanupClient {
+    constructor() {
+      this.destroy = jest.fn();
+    }
+    on(event, handler) {
+      if (event === "ready") this.ready = handler;
+      return this;
+    }
+    connect() {
+      this.ready();
+    }
+    end() {
+      throw Error("already closed");
+    }
+  }
+  const client = new CleanupClient();
+  await expect(
+    sshExec({
+      host: "x",
+      commands: [],
+      privateKey: "KEY",
+      ClientClass: class extends CleanupClient {
+        constructor() {
+          super();
+          client.destroy = this.destroy;
+        }
+      },
+    }),
+  ).resolves.toEqual([]);
+  expect(client.destroy).toHaveBeenCalled();
 });

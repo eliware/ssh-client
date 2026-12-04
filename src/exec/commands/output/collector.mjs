@@ -1,19 +1,12 @@
 import createOutputState from "./state.mjs";
-import appendOutput from "./append.mjs";
-import enforceOutputLimit from "./limit.mjs";
+import collectOutput from "./collect.mjs";
 
 function createOutputCollector(maxOutput, getChannel) {
   const state = createOutputState();
   let onLimit;
   return {
     add(target, data) {
-      const truncated = state.truncated;
-      const current = state.stdoutBytes + state.stderrBytes;
-      const remaining = enforceOutputLimit({ state, maxOutput, current, getChannel });
-      if (remaining === undefined) return;
-      const { chunkBytes, consumed } = appendOutput(state, target, data, remaining);
-      enforceOutputLimit({ state, maxOutput, current, chunkBytes, consumed, getChannel });
-      if (!truncated && state.truncated) onLimit?.();
+      collectOutput({ state, target, data, maxOutput, getChannel, onLimit });
     },
     onLimit(handler) {
       onLimit = handler;
