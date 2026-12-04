@@ -6,13 +6,14 @@ import assembleReusableClientApi from "./api/assemble.mjs";
 
 function createReusableClientApi(client, options) {
   const state = observeReusableClientState(client);
-  const close = createCloseController(client, state);
+  const queue = createOperationQueue();
+  const close = createCloseController(client, state, queue.drain);
   const operations = createReusableOperations({
     client,
     options,
     state,
     close,
-    serialize: createOperationQueue(),
+    serialize: queue,
   });
   return assembleReusableClientApi(state, operations, close);
 }

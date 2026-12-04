@@ -26,6 +26,47 @@ test("rejects close errors and ignores later close events", async () => {
   await expect(closing).rejects.toMatchObject({ code: "SSH_CONNECTION" });
 });
 
+test("destroys the client and closes state when listener setup fails", async () => {
+  const failure = Error("listener setup failed");
+  const client = {
+    once(event) {
+      if (event === "end") throw failure;
+    },
+    removeListener() {},
+    end: jest.fn(),
+    destroy: jest.fn(),
+  };
+  const states = [];
+  await expect(closeConnection(client, (state) => states.push(state))).rejects.toMatchObject({
+    code: "SSH_CONNECTION",
+    cause: failure,
+  });
+  expect(client.destroy).toHaveBeenCalledTimes(1);
+  expect(client.end).not.toHaveBeenCalled();
+  expect(states).toEqual(["closing", "closed"]);
+});
+
+test("destroys the client when operation draining fails", async () => {
+  const failure = Error("operation drain failed");
+  const client = {
+    once() {},
+    removeListener() {},
+    end: jest.fn(),
+    destroy: jest.fn(),
+  };
+  const states = [];
+  await expect(
+    closeConnection(
+      client,
+      (state) => states.push(state),
+      () => Promise.reject(failure),
+    ),
+  ).rejects.toMatchObject({ cause: failure });
+  expect(client.destroy).toHaveBeenCalledTimes(1);
+  expect(client.end).not.toHaveBeenCalled();
+  expect(states).toEqual(["closing", "closed"]);
+});
+
 test("closes after the client end method throws", async () => {
   const events = new Map();
   const client = {

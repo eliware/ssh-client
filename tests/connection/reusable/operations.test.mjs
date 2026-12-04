@@ -47,7 +47,7 @@ function createOperations(state = { isOpen: () => true }, serialize = (invoke) =
   });
 }
 
-function createApiClient() {
+function createApiClient(onEnd = () => {}) {
   const listeners = new Map();
   return {
     once(event, callback) {
@@ -57,6 +57,7 @@ function createApiClient() {
       return this;
     },
     end() {
+      onEnd();
       for (const callback of listeners.get("close") ?? []) callback();
     },
   };
@@ -71,6 +72,25 @@ test("rejects API operations after close", async () => {
   await expect(api.download({ remotePath: "a" })).rejects.toMatchObject({
     code: "SSH_CONNECTION",
   });
+});
+
+test("waits for active queued work before ending the connection", async () => {
+  let finishExecution;
+  reusableExec.mockImplementationOnce(() => new Promise((resolve) => (finishExecution = resolve)));
+  const end = jest.fn();
+  const api = createReusableClientApi(createApiClient(end), { host: "router" });
+  const execution = api.exec(["run"]);
+  await Promise.resolve();
+  await Promise.resolve();
+  expect(reusableExec).toHaveBeenCalledTimes(1);
+  const closing = api.close();
+  await Promise.resolve();
+  expect(api.state).toBe("closing");
+  expect(end).not.toHaveBeenCalled();
+  finishExecution("done");
+  await expect(execution).resolves.toBe("done");
+  await closing;
+  expect(end).toHaveBeenCalledTimes(1);
 });
 
 test("closes API state after shell and command timeouts", async () => {
@@ -101,7 +121,7 @@ test("closes API state after an open shell stream fails", async () => {
   const rejected = expect(session.completion).rejects.toBe(failure);
   rejectCompletion(failure);
   await rejected;
-  await Promise.resolve();
+  await jest.runAllTimersAsync();
   expect(api.state).toBe("closed");
 });
 

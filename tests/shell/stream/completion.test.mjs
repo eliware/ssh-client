@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import createStreamCompletion from "../../../src/shell/stream/completion.mjs";
-test("resolves close once", async () => {
+test("uses the close exit code when end arrives first", async () => {
   const handlers = {};
   const stream = {
     once: (event, fn) => {
@@ -9,8 +9,8 @@ test("resolves close once", async () => {
     end: jest.fn(),
   };
   const completion = createStreamCompletion(stream, jest.fn());
-  handlers.close(0, "SIGTERM");
   handlers.end();
+  handlers.close(0, "SIGTERM");
   await expect(completion).resolves.toEqual({ code: 0, signal: "SIGTERM" });
 });
 

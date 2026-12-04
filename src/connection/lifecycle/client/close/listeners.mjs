@@ -7,16 +7,23 @@ function attachCloseEvents(client, finish) {
     finish();
   };
   const onError = (error) => finish(error);
-  client.once("close", onClose);
-  client.once("end", onEnd);
-  client.once("error", onError);
-  return () => {
+  const listeners = [
+    ["close", onClose],
+    ["end", onEnd],
+    ["error", onError],
+  ];
+  const detach = () => {
     try {
-      client.removeListener?.("close", onClose);
-      client.removeListener?.("end", onEnd);
-      client.removeListener?.("error", onError);
+      for (const [event, listener] of listeners) client.removeListener?.(event, listener);
     } catch {}
   };
+  try {
+    for (const [event, listener] of listeners) client.once(event, listener);
+  } catch (error) {
+    detach();
+    throw error;
+  }
+  return detach;
 }
 
 export default attachCloseEvents;

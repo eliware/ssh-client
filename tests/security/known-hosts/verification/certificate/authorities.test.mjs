@@ -23,7 +23,8 @@ test("checks known and file-based certificate authorities", async () => {
       hostCaPath: "/ca",
       fsLib: {},
       homedirFn: () => "/home",
-      hosts: ["router"],
+      hosts: ["[router]:2222"],
+      host: "router",
       utils,
     }),
   ).resolves.toBe(true);
@@ -32,6 +33,7 @@ test("checks known and file-based certificate authorities", async () => {
   await expect(
     verifyCertificateAuthorities(certificate, [authority], {
       hosts: ["router"],
+      host: "router",
       utils,
     }),
   ).resolves.toBe(false);

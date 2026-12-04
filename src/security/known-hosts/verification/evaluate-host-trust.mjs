@@ -7,7 +7,7 @@ import rejectUntrustedOnFailure from "./failure-boundary.mjs";
 
 export default async function evaluateHostTrust(
   key,
-  { knownHosts, knownHostsPath, hostCaPath, fsLib, homedirFn, hosts, utils },
+  { knownHosts, knownHostsPath, hostCaPath, fsLib, homedirFn, hosts, host, utils },
 ) {
   return rejectUntrustedOnFailure(async () => {
     const text = await readHostText({ knownHosts, knownHostsPath, fsLib, homedirFn });
@@ -24,6 +24,7 @@ export default async function evaluateHostTrust(
           homedirFn,
           utils,
           hosts,
+          host,
         }))),
     );
   });

@@ -2,8 +2,9 @@ import attachCloseEvents from "./close/listeners.mjs";
 import createConnectionCloseError from "./close/error.mjs";
 import startCloseFallback from "./close/fallback.mjs";
 import endClient from "./close/end.mjs";
+import safelyDestroy from "./destroy-fallback.mjs";
 
-function closeConnection(client, setState) {
+function closeConnection(client, setState, drain = () => Promise.resolve()) {
   return new Promise((resolve, reject) => {
     setState("closing");
     let settled = false;
@@ -18,9 +19,25 @@ function closeConnection(client, setState) {
       if (error) reject(createConnectionCloseError(error));
       else resolve();
     };
-    detachEvents = attachCloseEvents(client, finish);
-    fallback = startCloseFallback(client, finish);
-    endClient(client, finish);
+    try {
+      detachEvents = attachCloseEvents(client, finish);
+    } catch (error) {
+      detachEvents = () => {};
+      safelyDestroy(client);
+      finish(error);
+      return;
+    }
+    Promise.resolve()
+      .then(drain)
+      .then(() => {
+        if (settled) return;
+        fallback = startCloseFallback(client, finish);
+        endClient(client, finish);
+      })
+      .catch((error) => {
+        safelyDestroy(client);
+        finish(error);
+      });
   });
 }
 
