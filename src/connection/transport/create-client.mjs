@@ -1,5 +1,13 @@
-function createClient(ClientClass) {
-  return new ClientClass();
-}
+import SshError from "../../errors.mjs";
 
-export default createClient;
+export default function createClient(ClientClass) {
+  try {
+    return new ClientClass();
+  } catch (cause) {
+    throw new SshError(
+      `SSH connection error: ${cause?.message || String(cause)}`,
+      "SSH_CONNECTION",
+      cause,
+    );
+  }
+}

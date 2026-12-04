@@ -10,7 +10,7 @@ test("constructs the configured client class", () => {
   expect(createClient(Client)).toEqual({ created: true });
 });
 
-test("preserves constructor failures", () => {
+test("normalizes constructor failures", () => {
   expect(() =>
     createClient(
       class {
@@ -19,5 +19,5 @@ test("preserves constructor failures", () => {
         }
       },
     ),
-  ).toThrow("bad client");
+  ).toThrow("SSH connection error: bad client");
 });
