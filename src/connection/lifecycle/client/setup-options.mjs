@@ -1,6 +1,6 @@
 import validateConnectionOptions from "../../options/validate.mjs";
 import defaultConnectionTimeout from "../../options/default-timeout.mjs";
-import normalizeConnectionSettings from "./normalize-settings.mjs";
+import normalizeConnectionSettings from "./options/settings.mjs";
 
 function prepareConnectionSetup(options) {
   const connectTimeout = defaultConnectionTimeout(options.connectTimeout);

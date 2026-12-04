@@ -1,5 +1,5 @@
-import defaultConnectionPort from "../../options/defaults.mjs";
-import selectConnectionUsername from "../../options/username.mjs";
+import defaultConnectionPort from "../../../options/defaults.mjs";
+import selectConnectionUsername from "../../../options/username.mjs";
 
 function normalizeConnectionSettings(options) {
   return {
