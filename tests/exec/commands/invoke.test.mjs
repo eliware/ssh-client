@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { invokeCommand } from "../../../src/exec/commands/invoke.mjs";
+import invokeCommand from "../../../src/exec/commands/invoke.mjs";
 
 test("invokes the transport with the appropriate argument shape", () => {
   const calls = [];

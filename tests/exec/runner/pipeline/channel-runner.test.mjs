@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { runCommand } from "../../../../src/exec/runner/pipeline/channel-runner.mjs";
+import runCommand from "../../../../src/exec/runner/pipeline/channel-runner.mjs";
 
 test("runs a command channel and records its result", async () => {
   const handlers = {};

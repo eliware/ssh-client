@@ -1,4 +1,4 @@
-export function stopClient(client) {
+function stopClient(client) {
   try {
     client.end();
   } catch {
@@ -7,3 +7,5 @@ export function stopClient(client) {
     } catch {}
   }
 }
+
+export default stopClient;

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { matches } from "../../../../src/security/known-hosts/matching/plain.mjs";
+import matches from "../../../../src/security/known-hosts/matching/plain.mjs";
 
 test("matches plain, wildcard, hashed, and negated patterns", () => {
   expect(matches("router", ["router"])).toBe(true);

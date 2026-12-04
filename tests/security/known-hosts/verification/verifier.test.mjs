@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, jest } from "@jest/globals";
-import { createHostVerifier } from "../../../../src/security/known-hosts/verification/verifier.mjs";
+import createHostVerifier from "../../../../src/security/known-hosts/verification/verifier.mjs";
 
 beforeEach(() => {
   jest.useFakeTimers();

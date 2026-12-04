@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { sshExec } from "../../../../src/exec/runner/pipeline/execute.mjs";
+import sshExec from "../../../../src/exec/runner/pipeline/execute.mjs";
 
 test("rejects execution without options", async () => {
   await expect(sshExec()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });

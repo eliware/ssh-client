@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { verifyCertificate } from "../../../../src/security/known-hosts/verification/certificate-verification.mjs";
+import verifyCertificate from "../../../../src/security/known-hosts/verification/certificate-verification.mjs";
 
 const wireString = (value) => {
   const bytes = Buffer.from(value);

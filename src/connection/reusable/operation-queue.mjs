@@ -1,4 +1,4 @@
-export function createOperationQueue() {
+function createOperationQueue() {
   let queue = Promise.resolve();
   return (operation) => {
     const result = queue.then(operation, operation);
@@ -6,3 +6,5 @@ export function createOperationQueue() {
     return result;
   };
 }
+
+export default createOperationQueue;

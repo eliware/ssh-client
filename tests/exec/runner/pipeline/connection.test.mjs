@@ -1,6 +1,6 @@
 import { expect, test, jest } from "@jest/globals";
-import { startExecutionConnection } from "../../../../src/exec/runner/pipeline/connection.mjs";
-import { sshExec } from "../../../../src/exec/runner/pipeline/execute.mjs";
+import startExecutionConnection from "../../../../src/exec/runner/pipeline/connection.mjs";
+import sshExec from "../../../../src/exec/runner/pipeline/execute.mjs";
 
 test("starts an execution connection and forwards configuration", async () => {
   let options;

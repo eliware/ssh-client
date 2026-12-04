@@ -1,5 +1,5 @@
 import { expect, test, jest } from "@jest/globals";
-import { clearShellControl } from "../../../src/shell/lifecycle/cleanup.mjs";
+import clearShellControl from "../../../src/shell/lifecycle/cleanup.mjs";
 
 test("clears shell timers and abort listeners", () => {
   jest.useFakeTimers();

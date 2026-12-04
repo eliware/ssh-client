@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createTransportCloseHandler } from "../../../../../src/exec/runner/pipeline/connection-events/close.mjs";
+import createTransportCloseHandler from "../../../../../src/exec/runner/pipeline/connection-events/close.mjs";
 
 function createHandler(overrides = {}) {
   return createTransportCloseHandler({

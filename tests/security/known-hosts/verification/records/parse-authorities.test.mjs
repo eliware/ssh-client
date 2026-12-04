@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { parseAuthorities } from "../../../../../src/security/known-hosts/verification/records/parse-authorities.mjs";
+import parseAuthorities from "../../../../../src/security/known-hosts/verification/records/parse-authorities.mjs";
 
 test("parses authority records and skips blank and comment lines", () => {
   const utils = { parseKey: (value) => ({ getPublicSSH: () => Buffer.from(value) }) };

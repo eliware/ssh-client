@@ -1,12 +1,14 @@
-import { SshError as SshErrorImpl } from "./errors.mjs";
-import { loadKey as loadKeyImpl } from "./keys/load-key.mjs";
-import { expandHomePath as expandPathImpl } from "./paths/expand-home-path.mjs";
-import { createHostVerifier as createHostVerifierImpl } from "./security/known-hosts/verification/verifier.mjs";
-import { sshExec as sshExecImpl } from "./exec/runner/pipeline/execute.mjs";
-import { connect as connectImpl } from "./connection/lifecycle/client/connect.mjs";
-import { execOperationMetadata, logCommandResults } from "./logging/command.mjs";
-import { operationMetadata, runLoggedOperation } from "./logging/operation.mjs";
-import { singleTransfer } from "./operations/single-transfer.mjs";
+import SshErrorImpl from "./errors.mjs";
+import loadKeyImpl from "./keys/load-key.mjs";
+import expandPathImpl from "./paths/expand-home-path.mjs";
+import createHostVerifierImpl from "./security/known-hosts/verification/verifier.mjs";
+import sshExecImpl from "./exec/runner/pipeline/execute.mjs";
+import connectImpl from "./connection/lifecycle/client/connect.mjs";
+import execOperationMetadata from "./logging/exec-operation-metadata.mjs";
+import logCommandResults from "./logging/command.mjs";
+import operationMetadata from "./logging/operation.mjs";
+import runLoggedOperation from "./logging/run-logged-operation.mjs";
+import singleTransfer from "./operations/single-transfer.mjs";
 
 export const SshError = SshErrorImpl;
 export const loadKey = loadKeyImpl;

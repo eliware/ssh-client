@@ -1,10 +1,10 @@
-import { SshError } from "../../../../errors.mjs";
-import { createClient } from "../../../../connection/transport/create-client.mjs";
-import { resolveClientClass } from "../transport.mjs";
+import SshError from "../../../../errors.mjs";
+import createClient from "../../../../connection/transport/create-client.mjs";
+import resolveClientClass from "../transport.mjs";
 
 const errorMessage = (error) => error?.message || String(error);
 
-export function createExecutionClient(ClientClass) {
+function createExecutionClient(ClientClass) {
   let client;
   try {
     client = createClient(resolveClientClass(ClientClass));
@@ -18,3 +18,5 @@ export function createExecutionClient(ClientClass) {
     );
   return client;
 }
+
+export default createExecutionClient;

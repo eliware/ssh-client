@@ -1,5 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { logRecord, operationMetadata, runLoggedOperation } from "../../src/logging/operation.mjs";
+import operationMetadata from "../../src/logging/operation.mjs";
+import logRecord from "../../src/logging/record.mjs";
+import runLoggedOperation from "../../src/logging/run-logged-operation.mjs";
 
 const levels = ["error", "warn", "info", "http", "verbose", "debug", "silly"];
 const createLogger = () => Object.fromEntries(levels.map((level) => [level, jest.fn()]));

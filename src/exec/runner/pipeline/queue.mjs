@@ -1,6 +1,6 @@
-import { runCommand } from "./channel-runner.mjs";
+import runCommand from "./channel-runner.mjs";
 
-export function createCommandQueue(context) {
+function createCommandQueue(context) {
   let index = 0;
   return function next() {
     if (context.isSettled() || context.isTransportClosed()) return;
@@ -8,3 +8,5 @@ export function createCommandQueue(context) {
     runCommand(context, context.commands[index++], next);
   };
 }
+
+export default createCommandQueue;

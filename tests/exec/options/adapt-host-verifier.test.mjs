@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { adaptHostVerifier } from "../../../src/exec/options/adapt-host-verifier.mjs";
+import adaptHostVerifier from "../../../src/exec/options/adapt-host-verifier.mjs";
 
 test("adapts synchronous, asynchronous, callback, and failure verifiers", async () => {
   const callback = jest.fn();

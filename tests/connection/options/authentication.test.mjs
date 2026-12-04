@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { prepareAuthentication } from "../../../src/connection/options/authentication.mjs";
+import prepareAuthentication from "../../../src/connection/options/authentication.mjs";
 
 test("loads a private key and returns authentication options", async () => {
   const result = await prepareAuthentication({

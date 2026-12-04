@@ -1,6 +1,6 @@
-import { SshError } from "../../errors.mjs";
+import SshError from "../../errors.mjs";
 
-export function validateUploadMode(config) {
+function validateUploadMode(config) {
   if (
     config.mode !== undefined &&
     (!Number.isInteger(config.mode) || config.mode < 0 || config.mode > 0o7777)
@@ -12,3 +12,5 @@ export function validateUploadMode(config) {
       { operation: "upload", phase: "options" },
     );
 }
+
+export default validateUploadMode;

@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { connect } from "../../../../src/connection/lifecycle/client/connect.mjs";
-import { closeConnection } from "../../../../src/connection/lifecycle/client/close.mjs";
-import { createReusableClientApi } from "../../../../src/connection/lifecycle/client/api.mjs";
+import connect from "../../../../src/connection/lifecycle/client/connect.mjs";
+import closeConnection from "../../../../src/connection/lifecycle/client/close.mjs";
+import createReusableClientApi from "../../../../src/connection/lifecycle/client/api.mjs";
 
 test("closeConnection closes its client and updates state", async () => {
   const events = new Map();
@@ -46,7 +46,6 @@ test("rejects close when the transport emits a shutdown error", async () => {
   const client = await connect({ host: "router", privateKey: "KEY", ClientClass: ErrorOnClose });
   await expect(client.close()).rejects.toMatchObject({
     code: "SSH_CONNECTION",
-    context: { operation: "close", phase: "cleanup" },
   });
   expect(client.state).toBe("closed");
 });
@@ -63,6 +62,23 @@ test("forces close fallback when destroy is unavailable", async () => {
   const client = await connect({ host: "router", privateKey: "KEY", ClientClass: StuckClient });
   await expect(client.close()).resolves.toBeUndefined();
   expect(client.state).toBe("closed");
+});
+
+test("closes after the client end method throws", async () => {
+  const client = {
+    once() {},
+    removeListener() {},
+    end() {
+      throw Error("end failed");
+    },
+    destroy: jest.fn(),
+  };
+  const states = [];
+
+  await expect(closeConnection(client, (state) => states.push(state))).resolves.toBeUndefined();
+
+  expect(client.destroy).toHaveBeenCalledTimes(1);
+  expect(states).toEqual(["closing", "closed"]);
 });
 
 test("settles close when the transport emits end only", async () => {

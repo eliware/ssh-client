@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { validateRecordFields } from "../../../../../src/security/known-hosts/verification/records/parse.mjs";
-import { parseRecordLine } from "../../../../../src/security/known-hosts/verification/records/line.mjs";
+import validateRecordFields from "../../../../../src/security/known-hosts/verification/records/parse.mjs";
+import parseRecordLine from "../../../../../src/security/known-hosts/verification/records/line.mjs";
 
 const utils = { parseKey: () => ({ getPublicSSH: () => ({}) }) };
 

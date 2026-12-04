@@ -1,6 +1,6 @@
-import { SshError } from "../errors.mjs";
+import SshError from "../errors.mjs";
 
-export function requestShell(client, ptyOptions, onResult, onError) {
+function requestShell(client, ptyOptions, onResult, onError) {
   try {
     if (ptyOptions) client.shell(ptyOptions, onResult);
     else client.shell(onResult);
@@ -13,3 +13,5 @@ export function requestShell(client, ptyOptions, onResult, onError) {
     );
   }
 }
+
+export default requestShell;

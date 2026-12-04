@@ -1,6 +1,6 @@
-import { parseCertificate } from "../certificate.mjs";
+import parseCertificate from "../certificate.mjs";
 
-export function normalizePresentedKey(key, utils) {
+function normalizePresentedKey(key, utils) {
   const raw = Buffer.from(key);
   let certificate;
   try {
@@ -12,3 +12,5 @@ export function normalizePresentedKey(key, utils) {
   if (!actual?.getPublicSSH) throw new Error("invalid presented SSH key");
   return { actual, certificate };
 }
+
+export default normalizePresentedKey;

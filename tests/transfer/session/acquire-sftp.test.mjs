@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { acquireSftp } from "../../../src/transfer/session/acquire-sftp.mjs";
+import acquireSftp from "../../../src/transfer/session/acquire-sftp.mjs";
 
 test("acquires SFTP and reports synchronous setup failures", () => {
   const result = [];

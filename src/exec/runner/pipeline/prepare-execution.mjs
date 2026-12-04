@@ -1,7 +1,7 @@
-import { SshError } from "../../../errors.mjs";
-import { prepareExecution } from "./options.mjs";
+import SshError from "../../../errors.mjs";
+import prepareExecution from "./options.mjs";
 
-export async function prepareExecutionWithCancellation(options) {
+async function prepareExecutionWithCancellation(options) {
   if (options.signal?.aborted)
     throw new SshError("SSH operation cancelled", "SSH_CANCELLED", undefined, {
       operation: "exec",
@@ -21,3 +21,5 @@ export async function prepareExecutionWithCancellation(options) {
     });
   return config;
 }
+
+export default prepareExecutionWithCancellation;

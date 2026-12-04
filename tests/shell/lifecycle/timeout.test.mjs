@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { startShellTimeout } from "../../../src/shell/lifecycle/timeout.mjs";
+import startShellTimeout from "../../../src/shell/lifecycle/timeout.mjs";
 
 test("starts only positive shell timers", () => {
   expect(startShellTimeout(0, () => {})).toBeUndefined();

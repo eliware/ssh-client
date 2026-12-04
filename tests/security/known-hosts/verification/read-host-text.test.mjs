@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { readHostText } from "../../../../src/security/known-hosts/verification/read-host-text.mjs";
+import readHostText from "../../../../src/security/known-hosts/verification/read-host-text.mjs";
 
 test("prefers inline known-host text and supports file text", async () => {
   const fsLib = { readFile: async (path) => `${path}:loaded` };

@@ -1,14 +1,10 @@
-import { SshError } from "../../../errors.mjs";
+import SshError from "../../../errors.mjs";
 
-export const channelError = (error) =>
-  new SshError(`SSH exec error: ${error.message || String(error)}`, "SSH_EXEC", error, {
-    operation: "exec",
-    phase: "channel",
-  });
-export const commandError = (error) =>
-  new SshError(`SSH exec error: ${error.message}`, "SSH_EXEC", error);
-export const stderrError = (error) =>
-  new SshError(`SSH exec stderr error: ${error.message || String(error)}`, "SSH_EXEC", error, {
-    operation: "exec",
-    phase: "stderr",
-  });
+export default function createPipelineError(type, error) {
+  if (type === "command")
+    return new SshError(`SSH exec error: ${error.message}`, "SSH_EXEC", error);
+  const message = error.message || String(error);
+  const phase = type === "stderr" ? "stderr" : "channel";
+  const prefix = type === "stderr" ? "SSH exec stderr error" : "SSH exec error";
+  return new SshError(`${prefix}: ${message}`, "SSH_EXEC", error, { operation: "exec", phase });
+}

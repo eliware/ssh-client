@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createTransferControl } from "../../../src/transfer/session/control.mjs";
+import createTransferControl from "../../../src/transfer/session/control.mjs";
 
 test("cancels an active transfer and closes its SFTP session once", async () => {
   const controller = new AbortController();

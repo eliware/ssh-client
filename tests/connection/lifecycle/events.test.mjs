@@ -1,8 +1,6 @@
 import { expect, test, jest } from "@jest/globals";
-import {
-  attachConnectionLifecycle,
-  detachConnectionLifecycle,
-} from "../../../src/connection/lifecycle/events.mjs";
+import attachConnectionLifecycle from "../../../src/connection/lifecycle/events.mjs";
+import detachConnectionLifecycle from "../../../src/connection/lifecycle/detach-events.mjs";
 
 test("attaches and detaches lifecycle listeners", () => {
   const client = {

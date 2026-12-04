@@ -1,6 +1,6 @@
-import { safelyDestroy } from "./destroy-fallback.mjs";
+import safelyDestroy from "./destroy-fallback.mjs";
 
-export function attachCloseEvents(client, finish) {
+function attachCloseEvents(client, finish) {
   const onClose = () => finish();
   const onEnd = () => {
     safelyDestroy(client);
@@ -18,3 +18,5 @@ export function attachCloseEvents(client, finish) {
     } catch {}
   };
 }
+
+export default attachCloseEvents;

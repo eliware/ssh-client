@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { join } from "node:path";
-import { selectKeySources } from "../../src/keys/select-key-source.mjs";
+import selectKeySources from "../../src/keys/select-key-source.mjs";
 
 test("selects explicit key paths before fallback sources", () => {
   expect(selectKeySources({ privateKeyPath: "/key", homedirFn: () => "/home" })).toEqual(["/key"]);

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { appendOutput } from "../../../../src/exec/commands/output/append.mjs";
+import appendOutput from "../../../../src/exec/commands/output/append.mjs";
 test("appends output and truncates at byte limit", () => {
   const state = {
     stdout: "",

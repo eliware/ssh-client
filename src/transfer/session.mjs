@@ -1,9 +1,9 @@
-import { acquireSftp } from "./session/acquire-sftp.mjs";
-import { closeSftp } from "./session/cleanup.mjs";
-import { transferSetupError } from "./session/errors.mjs";
-import { createTransferControl } from "./session/control.mjs";
+import acquireSftp from "./session/acquire-sftp.mjs";
+import closeSftp from "./session/cleanup.mjs";
+import transferSetupError from "./session/errors.mjs";
+import createTransferControl from "./session/control.mjs";
 
-export function runTransfer(client, config, operation, start) {
+function runTransfer(client, config, operation, start) {
   const { signal, timeout = 0 } = config;
   return new Promise((resolve, reject) => {
     const control = createTransferControl({ signal, timeout, operation, resolve, reject });
@@ -23,3 +23,5 @@ export function runTransfer(client, config, operation, start) {
     });
   });
 }
+
+export default runTransfer;

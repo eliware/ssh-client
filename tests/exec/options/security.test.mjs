@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { prepareExecutionSecurity } from "../../../src/exec/options/security.mjs";
+import prepareExecutionSecurity from "../../../src/exec/options/security.mjs";
 
 test("normalizes connection security setup failures", async () => {
   const cause = await prepareExecutionSecurity(

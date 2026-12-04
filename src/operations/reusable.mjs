@@ -1,9 +1,7 @@
-import { sshExec } from "../exec/runner/pipeline/execute.mjs";
-import { upload } from "../transfer/upload.mjs";
-import { download } from "../transfer/download.mjs";
-import { createReusableClientAdapter } from "../connection/adapter/reusable.mjs";
+import sshExec from "../exec/runner/pipeline/execute.mjs";
+import createReusableClientAdapter from "../connection/adapter/reusable.mjs";
 
-export function reusableExec(client, options, commands, operationOptions = {}) {
+export default function reusableExec(client, options, commands, operationOptions = {}) {
   const { signal, timeout, cwd, env, envFallback, pty, maxOutput, commandTimeout } =
     operationOptions;
   const perCall = Object.fromEntries(
@@ -31,7 +29,3 @@ export function reusableExec(client, options, commands, operationOptions = {}) {
     keepAlive: true,
   });
 }
-export const reusableUpload = (client, options) =>
-  upload(createReusableClientAdapter(client), options);
-export const reusableDownload = (client, options) =>
-  download(createReusableClientAdapter(client), options);

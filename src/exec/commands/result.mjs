@@ -1,6 +1,6 @@
-import { normalizeResultText } from "./output/result-text.mjs";
+import normalizeResultText from "./output/result-text.mjs";
 
-export function createCommandResult({
+function createCommandResult({
   command,
   stdout,
   stderr,
@@ -25,3 +25,5 @@ export function createCommandResult({
     duration: Date.now() - started,
   };
 }
+
+export default createCommandResult;

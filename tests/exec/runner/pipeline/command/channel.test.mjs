@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { attachCommandChannel } from "../../../../../src/exec/runner/pipeline/command/channel.mjs";
-import { commandInvocationError } from "../../../../../src/exec/runner/pipeline/command/errors.mjs";
+import attachCommandChannel from "../../../../../src/exec/runner/pipeline/command/channel.mjs";
+import createPipelineError from "../../../../../src/exec/runner/pipeline/errors.mjs";
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -9,7 +9,7 @@ beforeEach(() => {
 afterEach(() => jest.useRealTimers());
 
 test("normalizes command invocation errors", () => {
-  expect(commandInvocationError(Error("channel"))).toMatchObject({ code: "SSH_EXEC" });
+  expect(createPipelineError("channel", Error("channel"))).toMatchObject({ code: "SSH_EXEC" });
 });
 
 test("attaches a channel and records a completed result", async () => {

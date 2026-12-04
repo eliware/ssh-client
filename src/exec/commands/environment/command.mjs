@@ -1,7 +1,7 @@
-import { renderEnvironment } from "../../../environment/render-environment.mjs";
-import { quoteShell } from "../../../environment/quote/shell.mjs";
+import renderEnvironment from "../../../environment/render-environment.mjs";
+import quoteShell from "../../../environment/quote/shell.mjs";
 
-export function buildCommand(command, { cwd, env, envFallback }) {
+function buildCommand(command, { cwd, env, envFallback }) {
   const separator = envFallback === "powershell" ? "; " : " && ";
   const directory =
     cwd === undefined
@@ -13,3 +13,5 @@ export function buildCommand(command, { cwd, env, envFallback }) {
     envFallback,
   );
 }
+
+export default buildCommand;

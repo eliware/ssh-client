@@ -1,8 +1,8 @@
-import { SshError } from "../../../errors.mjs";
-import { attachCloseEvents } from "./close-events.mjs";
-import { safelyDestroy, scheduleDestroyFallback } from "./destroy-fallback.mjs";
+import attachCloseEvents from "./close-events.mjs";
+import safelyDestroy from "./destroy-fallback.mjs";
+import createConnectionCloseError from "./close/error.mjs";
 
-export function closeConnection(client, setState) {
+function closeConnection(client, setState) {
   return new Promise((resolve, reject) => {
     setState("closing");
     let settled = false;
@@ -14,17 +14,14 @@ export function closeConnection(client, setState) {
       clearTimeout(fallback);
       detachEvents();
       setState("closed");
-      if (error)
-        reject(
-          new SshError("SSH connection close failed", "SSH_CONNECTION", error, {
-            operation: "close",
-            phase: "cleanup",
-          }),
-        );
+      if (error) reject(createConnectionCloseError(error));
       else resolve();
     };
     detachEvents = attachCloseEvents(client, finish);
-    fallback = scheduleDestroyFallback(client, finish);
+    fallback = setTimeout(() => {
+      safelyDestroy(client);
+      finish();
+    }, 1000);
     try {
       client.end();
     } catch {
@@ -33,3 +30,5 @@ export function closeConnection(client, setState) {
     }
   });
 }
+
+export default closeConnection;

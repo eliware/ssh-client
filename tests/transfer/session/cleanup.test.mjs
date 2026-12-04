@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { closeSftp } from "../../../src/transfer/session/cleanup.mjs";
+import closeSftp from "../../../src/transfer/session/cleanup.mjs";
 
 test("closes SFTP and returns synchronous close errors", () => {
   let closed = 0;

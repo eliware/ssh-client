@@ -1,14 +1,14 @@
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
-import { verifyCertificate } from "./certificate-verification.mjs";
-import { readAuthorities } from "./records/load-authorities.mjs";
-import { sameKey } from "./keys.mjs";
-import { finishVerification } from "./callback.mjs";
-import { evaluateRecords } from "./records/evaluate.mjs";
-import { readHostText } from "./read-host-text.mjs";
-import { normalizePresentedKey } from "./normalize-presented-key.mjs";
+import verifyCertificate from "./certificate-verification.mjs";
+import readAuthorities from "./records/load-authorities.mjs";
+import sameKey from "./keys.mjs";
+import finishVerification from "./callback.mjs";
+import evaluateRecords from "./records/evaluate.mjs";
+import readHostText from "./read-host-text.mjs";
+import normalizePresentedKey from "./normalize-presented-key.mjs";
 
-export function createHostVerifier({
+function createHostVerifier({
   host,
   port = 22,
   knownHosts,
@@ -49,3 +49,5 @@ export function createHostVerifier({
     return finishVerification(verification, callback);
   };
 }
+
+export default createHostVerifier;

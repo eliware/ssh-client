@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { observeReusableClientState } from "../../../../src/connection/lifecycle/client/transport-state.mjs";
+import observeReusableClientState from "../../../../src/connection/lifecycle/client/transport-state.mjs";
 
 test.each(["end", "close", "error"])("marks reusable state closed on %s", (event) => {
   const client = new EventEmitter();

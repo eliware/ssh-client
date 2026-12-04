@@ -1,4 +1,4 @@
-export function completeExecution({
+function completeExecution({
   error,
   state,
   connectionTimer,
@@ -38,3 +38,5 @@ export function completeExecution({
   }
   resolve(results);
 }
+
+export default completeExecution;

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { handleCommandClose } from "../../../../../src/exec/runner/pipeline/command/close.mjs";
+import handleCommandClose from "../../../../../src/exec/runner/pipeline/command/close.mjs";
 
 beforeEach(() => {
   jest.useFakeTimers();

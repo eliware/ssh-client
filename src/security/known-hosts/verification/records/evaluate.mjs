@@ -1,9 +1,9 @@
-import { matchesList } from "../../matching/list.mjs";
-import { sameKey } from "../keys.mjs";
-import { parseRecordLine } from "./line.mjs";
-import { validateRecordFields } from "./parse.mjs";
+import matchesList from "../../matching/list.mjs";
+import sameKey from "../keys.mjs";
+import parseRecordLine from "./line.mjs";
+import validateRecordFields from "./parse.mjs";
 
-export function evaluateRecords(text, hosts, actual, cert, utils) {
+function evaluateRecords(text, hosts, actual, cert, utils) {
   const authorities = [];
   const revoked = [];
   let accepted = false;
@@ -24,3 +24,5 @@ export function evaluateRecords(text, hosts, actual, cert, utils) {
   }
   return { accepted, authorities, revoked, invalid: false };
 }
+
+export default evaluateRecords;

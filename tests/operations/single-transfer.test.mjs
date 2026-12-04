@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { singleTransfer } from "../../src/operations/single-transfer.mjs";
+import singleTransfer from "../../src/operations/single-transfer.mjs";
 
 test("connects, runs a transfer, closes, and writes operation records", async () => {
   const transfer = jest.fn().mockResolvedValue("copied");

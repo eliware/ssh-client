@@ -1,8 +1,8 @@
-import { SshError } from "../errors.mjs";
-import { quotePowerShell } from "./quote/powershell.mjs";
-import { quotePosix } from "./quote/posix.mjs";
+import SshError from "../errors.mjs";
+import quotePowerShell from "./quote/powershell.mjs";
+import quotePosix from "./quote/posix.mjs";
 
-export function renderEnvironment(command, env, mode) {
+function renderEnvironment(command, env, mode) {
   if (!env) return command;
   const entries = Object.entries(env);
   if (
@@ -31,3 +31,5 @@ export function renderEnvironment(command, env, mode) {
     );
   return `${entries.map(([key, value]) => `set "${key}=${String(value).replaceAll('"', '""')}"`).join(" && ")} && ${command}`;
 }
+
+export default renderEnvironment;

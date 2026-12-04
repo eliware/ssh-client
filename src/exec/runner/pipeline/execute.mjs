@@ -1,13 +1,13 @@
-import { SshError } from "../../../errors.mjs";
-import { completeExecution } from "./completion.mjs";
-import { createExecutionEvents } from "./create-execution/events.mjs";
-import { createExecutionQueue } from "./create-execution/queue.mjs";
-import { createExecutionState } from "./create-execution/state.mjs";
-import { createFinisher } from "./finisher.mjs";
-import { startExecutionConnection } from "./connection.mjs";
-import { prepareExecutionWithCancellation } from "./prepare-execution.mjs";
+import SshError from "../../../errors.mjs";
+import completeExecution from "./completion.mjs";
+import createExecutionEvents from "./create-execution/events.mjs";
+import createExecutionQueue from "./create-execution/queue.mjs";
+import createExecutionState from "./create-execution/state.mjs";
+import createFinisher from "./finisher.mjs";
+import startExecutionConnection from "./connection.mjs";
+import prepareExecutionWithCancellation from "./prepare-execution.mjs";
 
-export async function sshExec(options = {}) {
+async function sshExec(options = {}) {
   const config = await prepareExecutionWithCancellation(options);
   return new Promise((resolve, reject) => {
     const state = createExecutionState();
@@ -62,3 +62,5 @@ export async function sshExec(options = {}) {
     }
   });
 }
+
+export default sshExec;

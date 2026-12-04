@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateTransferOptions } from "../../../src/transfer/options/validate.mjs";
+import validateTransferOptions from "../../../src/transfer/options/validate.mjs";
 
 test("validates shared transfer fields and timeouts", () => {
   expect(() =>

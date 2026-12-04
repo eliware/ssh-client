@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { connect } from "../../../../src/connection/lifecycle/client/connect.mjs";
-import { establishClient } from "../../../../src/connection/lifecycle/client/establish.mjs";
+import connect from "../../../../src/connection/lifecycle/client/connect.mjs";
+import establishClient from "../../../../src/connection/lifecycle/client/establish.mjs";
 
 test("rejects when the transport ends before ready", async () => {
   class EndingClient {

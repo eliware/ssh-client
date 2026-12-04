@@ -1,6 +1,6 @@
-import { SshError } from "../../errors.mjs";
+import SshError from "../../errors.mjs";
 
-export function startCommandTimeout({ timeout, keepAlive, conn, getChannel, onTimeout }) {
+function startCommandTimeout({ timeout, keepAlive, conn, getChannel, onTimeout }) {
   if (timeout <= 0) return undefined;
   return setTimeout(() => {
     onTimeout(
@@ -19,3 +19,5 @@ export function startCommandTimeout({ timeout, keepAlive, conn, getChannel, onTi
     }
   }, timeout);
 }
+
+export default startCommandTimeout;

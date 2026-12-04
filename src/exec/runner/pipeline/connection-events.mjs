@@ -1,7 +1,7 @@
-import { createTransportCloseHandler } from "./connection-events/close.mjs";
-import { createTransportErrorHandler } from "./connection-events/error.mjs";
+import createTransportCloseHandler from "./connection-events/close.mjs";
+import createTransportErrorHandler from "./connection-events/error.mjs";
 
-export function createExecutionConnectionEvents({
+function createExecutionConnectionEvents({
   getConn,
   finish,
   isEnded,
@@ -23,3 +23,5 @@ export function createExecutionConnectionEvents({
   });
   return { onError, onClosed };
 }
+
+export default createExecutionConnectionEvents;

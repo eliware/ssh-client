@@ -1,8 +1,10 @@
-import { claimSettlement } from "./settlement.mjs";
+import claimSettlement from "./settlement.mjs";
 
-export function createFinisher(state, complete) {
+function createFinisher(state, complete) {
   return (error) => {
     if (!claimSettlement(state)) return;
     complete(error);
   };
 }
+
+export default createFinisher;

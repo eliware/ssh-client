@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { createCommandResult } from "../../../src/exec/commands/result.mjs";
-import { sshExec } from "../../../src/exec/runner/pipeline/execute.mjs";
+import createCommandResult from "../../../src/exec/commands/result.mjs";
+import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
 
 beforeEach(() => {
   jest.useFakeTimers();

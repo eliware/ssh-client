@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createErrorContext } from "../../src/errors/context.mjs";
+import createErrorContext from "../../src/errors/context.mjs";
 
 test("adds default operation and phase values", () => {
   expect(createErrorContext()).toEqual({ operation: "unknown", phase: "unknown" });

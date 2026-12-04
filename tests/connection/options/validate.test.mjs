@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { validateConnectionOptions } from "../../../src/connection/options/validate.mjs";
-import { prepareConnection } from "../../../src/connection/lifecycle/client/options.mjs";
+import validateConnectionOptions from "../../../src/connection/options/validate.mjs";
+import prepareConnection from "../../../src/connection/lifecycle/client/options.mjs";
 
 test("rejects invalid connection ports and timeouts", async () => {
   const Client = class {};

@@ -1,6 +1,6 @@
-import { stopClient } from "../transport/stop-client.mjs";
+import stopClient from "../transport/stop-client.mjs";
 
-export function createClientOperationAdapter(client) {
+function createClientOperationAdapter(client) {
   return {
     end() {
       stopClient(client);
@@ -16,3 +16,5 @@ export function createClientOperationAdapter(client) {
     },
   };
 }
+
+export default createClientOperationAdapter;

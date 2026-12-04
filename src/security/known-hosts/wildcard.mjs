@@ -1,4 +1,4 @@
-export function matchesWildcard(pattern, value) {
+function matchesWildcard(pattern, value) {
   let expression = "^";
   const escape = (character) => character.replace(/[\\^$.[\]{}()+|\-/]/g, "\\$&");
   for (let index = 0; index < pattern.length; index += 1) {
@@ -10,3 +10,5 @@ export function matchesWildcard(pattern, value) {
   }
   return new RegExp(`${expression}$`).test(value);
 }
+
+export default matchesWildcard;

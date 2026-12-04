@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { createCommandQueue } from "../../../../src/exec/runner/pipeline/queue.mjs";
-import { sshExec } from "../../../../src/exec/runner/pipeline/execute.mjs";
+import createCommandQueue from "../../../../src/exec/runner/pipeline/queue.mjs";
+import sshExec from "../../../../src/exec/runner/pipeline/execute.mjs";
 
 test("finishes immediately when all commands have been consumed", () => {
   const finish = jest.fn();

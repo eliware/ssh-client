@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { prepareSecurity } from "../../../src/connection/options/security.mjs";
+import prepareSecurity from "../../../src/connection/options/security.mjs";
 
 test("prepares key and verifier policy", async () => {
   const result = await prepareSecurity({

@@ -1,6 +1,5 @@
-import { SshError } from "../../errors.mjs";
-import { wrapStreamClose } from "./close.mjs";
-export function createStreamCompletion(stream, closeStream) {
+import SshError from "../../errors.mjs";
+export default function createStreamCompletion(stream, closeStream) {
   if (typeof stream.once !== "function") return Promise.resolve({ code: null });
   return new Promise((resolve, reject) => {
     let done = false;
@@ -26,10 +25,4 @@ export function createStreamCompletion(stream, closeStream) {
       );
     });
   });
-}
-
-export function prepareStreamCompletion(stream) {
-  const closeStream = stream.close?.bind(stream);
-  stream.completion = createStreamCompletion(stream, closeStream);
-  return wrapStreamClose(stream, closeStream);
 }

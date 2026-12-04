@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { download } from "../../src/transfer/download.mjs";
+import download from "../../src/transfer/download.mjs";
 
 test("exposes download as a function", () => {
   expect(download).toEqual(expect.any(Function));

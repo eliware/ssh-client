@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createExecutionState } from "../../../../../src/exec/runner/pipeline/create-execution/state.mjs";
+import createExecutionState from "../../../../../src/exec/runner/pipeline/create-execution/state.mjs";
 
 test("creates independent execution state with initial values", () => {
   const state = createExecutionState();
@@ -15,13 +15,4 @@ test("creates independent execution state with initial values", () => {
     readyHandled: false,
   });
   expect(state.results).not.toBe(anotherState.results);
-});
-
-test("maps the value property to settled state", () => {
-  const state = createExecutionState();
-
-  expect(state.value).toBe(false);
-  state.value = true;
-  expect(state.settled).toBe(true);
-  expect(state.value).toBe(true);
 });

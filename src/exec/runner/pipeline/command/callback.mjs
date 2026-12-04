@@ -1,8 +1,8 @@
-import { startCommandTimeout } from "../../../commands/timeout.mjs";
-import { attachCommandChannel } from "./channel.mjs";
-import { commandInvocationError } from "./errors.mjs";
+import startCommandTimeout from "../../../commands/timeout.mjs";
+import attachCommandChannel from "./channel.mjs";
+import createPipelineError from "../errors.mjs";
 
-export function createCommandCallback({
+function createCommandCallback({
   context,
   command,
   output,
@@ -30,7 +30,7 @@ export function createCommandCallback({
       stream?.close?.();
       return;
     }
-    if (error) return context.finish(commandInvocationError(error));
+    if (error) return context.finish(createPipelineError("channel", error));
     channel.value = stream;
     attachCommandChannel({
       stream,
@@ -54,7 +54,9 @@ export function createCommandCallback({
     },
     fail(error) {
       clearTimeout(commandTimer);
-      context.finish(commandInvocationError(error));
+      context.finish(createPipelineError("channel", error));
     },
   };
 }
+
+export default createCommandCallback;

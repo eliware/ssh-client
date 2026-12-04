@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { claimTransferSettlement } from "../../../src/transfer/session/state.mjs";
+import claimTransferSettlement from "../../../src/transfer/session/state.mjs";
 
 test("claims transfer settlement once", () => {
   const state = { settled: false };

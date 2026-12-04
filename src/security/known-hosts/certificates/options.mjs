@@ -1,6 +1,6 @@
-import { readString } from "../encoding/read/string.mjs";
+import readString from "../encoding/read/string.mjs";
 
-export function validateCertificateOptions(critical, extensions) {
+function validateCertificateOptions(critical, extensions) {
   for (const [field, label] of [
     [critical, "options"],
     [extensions, "extensions"],
@@ -19,3 +19,5 @@ export function validateCertificateOptions(critical, extensions) {
     if (field.length) throw new Error(`unsupported host certificate ${label}`);
   }
 }
+
+export default validateCertificateOptions;

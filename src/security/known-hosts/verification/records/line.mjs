@@ -1,4 +1,4 @@
-export function parseRecordLine(line) {
+function parseRecordLine(line) {
   const fields = line.trim().split(/\s+/);
   const first = fields[0];
   if (!first || first.startsWith("#")) return undefined;
@@ -12,3 +12,5 @@ export function parseRecordLine(line) {
     patterns: patternField.split(","),
   };
 }
+
+export default parseRecordLine;

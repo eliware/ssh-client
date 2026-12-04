@@ -1,11 +1,16 @@
-import { openShell } from "../../shell.mjs";
-import { reusableExec, reusableUpload, reusableDownload } from "../../operations/reusable.mjs";
-import { closeOnTransportFailure } from "./failure-state.mjs";
-import { unavailableOperation } from "./unavailable.mjs";
-import { logCommandResults } from "../../logging/command.mjs";
-import { logRecord, operationMetadata, runLoggedOperation } from "../../logging/operation.mjs";
+import openShell from "../../shell.mjs";
+import reusableExec from "../../operations/reusable.mjs";
+import createReusableClientAdapter from "../adapter/reusable.mjs";
+import upload from "../../transfer/upload.mjs";
+import download from "../../transfer/download.mjs";
+import closeOnTransportFailure from "./failure-state.mjs";
+import unavailableOperation from "./unavailable.mjs";
+import logCommandResults from "../../logging/command.mjs";
+import logRecord from "../../logging/record.mjs";
+import operationMetadata from "../../logging/operation.mjs";
+import runLoggedOperation from "../../logging/run-logged-operation.mjs";
 
-export function createReusableOperations({ client, options, state, close, serialize }) {
+function createReusableOperations({ client, options, state, close, serialize }) {
   const unavailable = unavailableOperation;
   const admit = (operation, action, queued, details, onSuccess) => {
     const metadata = operationMetadata(operation, options, details);
@@ -55,8 +60,22 @@ export function createReusableOperations({ client, options, state, close, serial
         (_session, metadata) => logRecord(options.logger, "verbose", "SSH shell opened", metadata),
       ),
     upload: (transferOptions) =>
-      admit("upload", () => reusableUpload(client, transferOptions), true, {}, undefined),
+      admit(
+        "upload",
+        () => upload(createReusableClientAdapter(client), transferOptions),
+        true,
+        {},
+        undefined,
+      ),
     download: (transferOptions) =>
-      admit("download", () => reusableDownload(client, transferOptions), true, {}, undefined),
+      admit(
+        "download",
+        () => download(createReusableClientAdapter(client), transferOptions),
+        true,
+        {},
+        undefined,
+      ),
   };
 }
+
+export default createReusableOperations;

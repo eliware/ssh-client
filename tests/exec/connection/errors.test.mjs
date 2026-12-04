@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { connectionError } from "../../../src/exec/connection/errors.mjs";
-import { sshExec } from "../../../src/exec/runner/pipeline/execute.mjs";
+import connectionError from "../../../src/exec/connection/errors.mjs";
+import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
 
 test("maps transport error levels to SSH error codes", () => {
   expect(connectionError({ level: "client-authentication", message: "failed" })).toMatchObject({

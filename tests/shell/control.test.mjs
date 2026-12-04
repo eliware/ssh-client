@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createShellControl } from "../../src/shell/control.mjs";
+import createShellControl from "../../src/shell/control.mjs";
 
 test.each([
   ["an aborted signal", 0, "SSH_CANCELLED", (controller) => controller.abort()],

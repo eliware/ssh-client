@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { connect } from "../../../../src/connection/lifecycle/client/connect.mjs";
+import connect from "../../../../src/connection/lifecycle/client/connect.mjs";
 
 test("rejects missing connection options and opens a reusable client", async () => {
   await expect(connect()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });

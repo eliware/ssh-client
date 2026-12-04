@@ -1,5 +1,5 @@
 import { expect, test, jest } from "@jest/globals";
-import { readKeyFile } from "../../src/keys/read-key-file.mjs";
+import readKeyFile from "../../src/keys/read-key-file.mjs";
 
 test("reads the first available key file", async () => {
   const fs = {

@@ -1,4 +1,4 @@
-export function fitBytes(value, limit) {
+function fitBytes(value, limit) {
   if (!Number.isFinite(limit) || limit < 0) return "";
   const bytes = Buffer.from(value);
   for (let size = Math.min(Math.floor(limit), bytes.length); size >= 0; size -= 1) {
@@ -7,3 +7,5 @@ export function fitBytes(value, limit) {
     } catch {}
   }
 }
+
+export default fitBytes;

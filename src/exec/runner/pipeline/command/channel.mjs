@@ -1,8 +1,8 @@
-import { attachChannel } from "../../../commands/channel.mjs";
-import { handleCommandClose } from "./close.mjs";
-import { handleCommandError, handleStderrError } from "./errors.mjs";
+import attachChannel from "../../../commands/channel.mjs";
+import handleCommandClose from "./close.mjs";
+import settleCommandError from "./errors.mjs";
 
-export function attachCommandChannel({
+function attachCommandChannel({
   stream,
   output,
   context,
@@ -30,11 +30,14 @@ export function attachCommandChannel({
   const state = attachChannel(stream, {
     output,
     onClose,
-    onError: (error) => handleCommandError(context, error, isCompleted, markCompleted),
+    onError: (error) =>
+      settleCommandError("command", context, error, commandTimer, isCompleted, markCompleted),
     onStderrError: (error) =>
-      handleStderrError(context, error, commandTimer, isCompleted, markCompleted),
+      settleCommandError("stderr", context, error, commandTimer, isCompleted, markCompleted),
   });
   output.onLimit?.(() => onClose(state.exitCode, state.exitSignal));
   if (stream.destroyed || stream.closed) onClose(state.exitCode, state.exitSignal);
   return state;
 }
+
+export default attachCommandChannel;

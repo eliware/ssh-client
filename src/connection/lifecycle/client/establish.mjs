@@ -1,12 +1,12 @@
-import { SshError } from "../../../errors.mjs";
-import { stopClient } from "../../../connection/transport/stop-client.mjs";
-import { validateClientTransport } from "../../../connection/transport/validate-client.mjs";
-import { createClient } from "../../../connection/transport/create-client.mjs";
-import { startClientEstablishment } from "./establishment.mjs";
+import SshError from "../../../errors.mjs";
+import stopClient from "../../../connection/transport/stop-client.mjs";
+import validateClientTransport from "../../../connection/transport/validate-client.mjs";
+import createClient from "../../../connection/transport/create-client.mjs";
+import startClientEstablishment from "./establishment.mjs";
 
 const errorMessage = (cause) => cause?.message || String(cause);
 
-export function establishClient(ClientClass, config, timeout) {
+function establishClient(ClientClass, config, timeout) {
   let client;
   try {
     client = createClient(ClientClass);
@@ -23,3 +23,5 @@ export function establishClient(ClientClass, config, timeout) {
   }
   return startClientEstablishment(client, config, timeout);
 }
+
+export default establishClient;

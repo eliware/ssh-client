@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { startConnectionLifecycleTimeout } from "../../../src/connection/lifecycle/timeout.mjs";
+import startConnectionLifecycleTimeout from "../../../src/connection/lifecycle/timeout.mjs";
 
 test("starts a lifecycle timeout", () => {
   jest.useFakeTimers();

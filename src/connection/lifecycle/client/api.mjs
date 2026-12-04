@@ -1,9 +1,9 @@
-import { closeConnection } from "./close.mjs";
-import { observeReusableClientState } from "./transport-state.mjs";
-import { createOperationQueue } from "../../reusable/operation-queue.mjs";
-import { createReusableOperations } from "../../reusable/operations.mjs";
+import closeConnection from "./close.mjs";
+import observeReusableClientState from "./transport-state.mjs";
+import createOperationQueue from "../../reusable/operation-queue.mjs";
+import createReusableOperations from "../../reusable/operations.mjs";
 
-export function createReusableClientApi(client, options) {
+function createReusableClientApi(client, options) {
   let closePromise;
   const state = observeReusableClientState(client);
   const close = () => {
@@ -29,3 +29,5 @@ export function createReusableClientApi(client, options) {
     close,
   };
 }
+
+export default createReusableClientApi;

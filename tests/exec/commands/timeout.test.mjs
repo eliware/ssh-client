@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { sshExec } from "../../../src/exec/runner/pipeline/execute.mjs";
-import { startCommandTimeout } from "../../../src/exec/commands/timeout.mjs";
+import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
+import startCommandTimeout from "../../../src/exec/commands/timeout.mjs";
 
 test("reports command timeout and closes the channel", () => {
   jest.useFakeTimers();

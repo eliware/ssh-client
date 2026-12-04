@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { closeOnTransportFailure } from "../../../src/connection/reusable/failure-state.mjs";
+import closeOnTransportFailure from "../../../src/connection/reusable/failure-state.mjs";
 
 test("closes state for transport failure codes", () => {
   const state = {

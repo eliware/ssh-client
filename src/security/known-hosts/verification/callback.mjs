@@ -1,4 +1,4 @@
-export function finishVerification(verification, callback) {
+function finishVerification(verification, callback) {
   if (callback) {
     verification.then((value) => {
       try {
@@ -9,3 +9,5 @@ export function finishVerification(verification, callback) {
   }
   return verification;
 }
+
+export default finishVerification;

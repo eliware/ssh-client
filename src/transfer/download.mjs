@@ -1,8 +1,8 @@
-import { validateTransferOptions } from "./options/validate.mjs";
-import { invokeDownload } from "./session/invoke/download.mjs";
-import { runTransfer } from "./session.mjs";
+import validateTransferOptions from "./options/validate.mjs";
+import invokeDownload from "./session/invoke/download.mjs";
+import runTransfer from "./session.mjs";
 
-export function download(client, config) {
+function download(client, config) {
   try {
     validateTransferOptions(config, "download", ["remotePath", "localPath"]);
   } catch (error) {
@@ -12,3 +12,5 @@ export function download(client, config) {
     invokeDownload(sftp, config, done),
   );
 }
+
+export default download;

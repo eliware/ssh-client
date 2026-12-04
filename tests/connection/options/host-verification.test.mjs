@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { prepareHostVerification } from "../../../src/connection/options/host-verification.mjs";
+import prepareHostVerification from "../../../src/connection/options/host-verification.mjs";
 
 test("adapts a custom host verifier", () => {
   const verifier = prepareHostVerification({ hostVerifier: () => true });

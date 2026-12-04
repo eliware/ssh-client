@@ -1,4 +1,4 @@
-export function adaptHostVerifier(verifier) {
+function adaptHostVerifier(verifier) {
   return (key, callback) => {
     let settled = false;
     const complete = (value) => {
@@ -16,3 +16,5 @@ export function adaptHostVerifier(verifier) {
     return undefined;
   };
 }
+
+export default adaptHostVerifier;

@@ -1,4 +1,4 @@
-export function attachConnectionEvents(client, { onReady, onError, onClosed }) {
+function attachConnectionEvents(client, { onReady, onError, onClosed }) {
   client.on("ready", onReady).on("error", onError).on("end", onClosed).on("close", onClosed);
   return () => {
     client.removeListener?.("ready", onReady);
@@ -7,3 +7,5 @@ export function attachConnectionEvents(client, { onReady, onError, onClosed }) {
     client.removeListener?.("close", onClosed);
   };
 }
+
+export default attachConnectionEvents;

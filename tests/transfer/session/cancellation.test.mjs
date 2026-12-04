@@ -1,8 +1,6 @@
 import { expect, test, jest } from "@jest/globals";
-import {
-  attachTransferCancellation,
-  detachTransferCancellation,
-} from "../../../src/transfer/session/cancellation.mjs";
+import attachTransferCancellation from "../../../src/transfer/session/cancellation.mjs";
+import detachTransferCancellation from "../../../src/transfer/session/detach-cancellation.mjs";
 
 test("attaches and detaches cancellation handlers", () => {
   const controller = new AbortController();

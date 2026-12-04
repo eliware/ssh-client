@@ -1,7 +1,7 @@
-import { SshError } from "../../errors.mjs";
-import { validateTransferOperation } from "./operation.mjs";
+import SshError from "../../errors.mjs";
+import validateTransferOperation from "./operation.mjs";
 
-export function validateTransferOptions(config, operation, fields) {
+function validateTransferOptions(config, operation, fields) {
   if (
     !config ||
     typeof config !== "object" ||
@@ -23,3 +23,5 @@ export function validateTransferOptions(config, operation, fields) {
       { operation, phase: "options" },
     );
 }
+
+export default validateTransferOptions;

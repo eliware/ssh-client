@@ -1,6 +1,6 @@
-import { SshError } from "../../errors.mjs";
+import SshError from "../../errors.mjs";
 
-export function validateOptions({
+function validateOptions({
   host,
   port,
   commands,
@@ -49,3 +49,5 @@ export function validateOptions({
       "SSH_INVALID_OPTIONS",
     );
 }
+
+export default validateOptions;

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { normalizePresentedKey } from "../../../../src/security/known-hosts/verification/normalize-presented-key.mjs";
+import normalizePresentedKey from "../../../../src/security/known-hosts/verification/normalize-presented-key.mjs";
 
 function certificateKey() {
   const field = (value) => {

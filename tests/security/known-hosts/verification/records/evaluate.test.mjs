@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { evaluateRecords } from "../../../../../src/security/known-hosts/verification/records/evaluate.mjs";
+import evaluateRecords from "../../../../../src/security/known-hosts/verification/records/evaluate.mjs";
 
 test("evaluates trusted, revoked, and certificate-authority records", () => {
   const publicKey = { equals: () => true };

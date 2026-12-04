@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createConnectionState } from "../../../src/connection/reusable/state.mjs";
+import createConnectionState from "../../../src/connection/reusable/state.mjs";
 
 test("tracks connection state and open status", () => {
   const state = createConnectionState();

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { renderEnvironment } from "../../src/environment/render-environment.mjs";
+import renderEnvironment from "../../src/environment/render-environment.mjs";
 
 test("renders supported environments and validates values", () => {
   expect(renderEnvironment("run", { A: "x'y" }, "posix")).toContain("export A='x'\\''y'; run");

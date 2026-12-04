@@ -1,6 +1,6 @@
-import { readString } from "../encoding/read/string.mjs";
+import readString from "../encoding/read/string.mjs";
 
-export function readPrincipals(value) {
+function readPrincipals(value) {
   const result = [];
   let offset = 0;
   while (offset < value.length) {
@@ -10,3 +10,5 @@ export function readPrincipals(value) {
   }
   return result;
 }
+
+export default readPrincipals;

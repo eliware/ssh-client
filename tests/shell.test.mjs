@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { openShell } from "../src/shell.mjs";
+import openShell from "../src/shell.mjs";
 
 function makeStream() {
   const handlers = {};

@@ -1,6 +1,6 @@
-import { SshError } from "../../../../errors.mjs";
+import SshError from "../../../../errors.mjs";
 
-export function createTransportCloseHandler({
+function createTransportCloseHandler({
   getConn,
   finish,
   isEnded,
@@ -26,3 +26,5 @@ export function createTransportCloseHandler({
     }
   };
 }
+
+export default createTransportCloseHandler;

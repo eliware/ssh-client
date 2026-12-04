@@ -1,5 +1,5 @@
 import { expect, test, jest } from "@jest/globals";
-import { attachShellCancellation } from "../../../src/shell/lifecycle/cancellation.mjs";
+import attachShellCancellation from "../../../src/shell/lifecycle/cancellation.mjs";
 
 test("attaches and handles shell cancellation", () => {
   const controller = new AbortController();

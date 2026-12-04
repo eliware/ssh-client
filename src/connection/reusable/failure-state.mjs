@@ -6,7 +6,9 @@ const CLOSED_ERRORS = new Set([
   "SSH_SHELL",
 ]);
 
-export function closeOnTransportFailure(state, error) {
+function closeOnTransportFailure(state, error) {
   if (CLOSED_ERRORS.has(error?.code)) state.set("closed");
   return error;
 }
+
+export default closeOnTransportFailure;

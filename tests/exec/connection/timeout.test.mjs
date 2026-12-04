@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { sshExec } from "../../../src/exec/runner/pipeline/execute.mjs";
-import { startConnectionTimeout } from "../../../src/exec/connection/timeout.mjs";
+import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
+import startConnectionTimeout from "../../../src/exec/connection/timeout.mjs";
 
 test("starts a connection timeout with the requested delay", () => {
   jest.useFakeTimers();

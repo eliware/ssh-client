@@ -1,5 +1,7 @@
-import { fallbackKeySources } from "./fallback-sources.mjs";
+import fallbackKeySources from "./fallback-sources.mjs";
 
-export function selectKeySources({ privateKeyPath, homedirFn }) {
+function selectKeySources({ privateKeyPath, homedirFn }) {
   return privateKeyPath ? [privateKeyPath] : fallbackKeySources(homedirFn);
 }
+
+export default selectKeySources;

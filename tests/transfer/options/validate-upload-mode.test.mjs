@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateUploadMode } from "../../../src/transfer/options/validate-upload-mode.mjs";
+import validateUploadMode from "../../../src/transfer/options/validate-upload-mode.mjs";
 
 test("accepts an unset or valid upload permission mode", () => {
   expect(() => validateUploadMode({})).not.toThrow();

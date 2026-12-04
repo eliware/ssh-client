@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { attachChannel } from "../../../src/exec/commands/channel.mjs";
+import attachChannel from "../../../src/exec/commands/channel.mjs";
 
 test("attaches stdout, stderr, exit, close, and error handlers", () => {
   const handlers = {};

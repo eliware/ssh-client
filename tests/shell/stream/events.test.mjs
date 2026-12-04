@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { attachStreamEvents } from "../../../src/shell/stream/events.mjs";
+import attachStreamEvents from "../../../src/shell/stream/events.mjs";
 test("normalizes data and forwards errors", () => {
   const handlers = {};
   const stream = {

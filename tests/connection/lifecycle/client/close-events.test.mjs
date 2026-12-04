@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { attachCloseEvents } from "../../../../src/connection/lifecycle/client/close-events.mjs";
+import attachCloseEvents from "../../../../src/connection/lifecycle/client/close-events.mjs";
 
 test("maps close, end, and error events to settlement", () => {
   const handlers = {};

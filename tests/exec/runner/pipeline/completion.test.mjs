@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { completeExecution } from "../../../../src/exec/runner/pipeline/completion.mjs";
+import completeExecution from "../../../../src/exec/runner/pipeline/completion.mjs";
 
 test("rejects and ends an unfinished transport on error", () => {
   const reject = jest.fn();

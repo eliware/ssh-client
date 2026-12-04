@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createExecutionClient } from "../../../../../src/exec/runner/pipeline/connection/create-execution-client.mjs";
+import createExecutionClient from "../../../../../src/exec/runner/pipeline/connection/create-execution-client.mjs";
 
 test("creates a configured execution transport", () => {
   class Client {

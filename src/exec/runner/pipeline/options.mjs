@@ -1,10 +1,10 @@
 import ssh2 from "@eliware/ssh2";
-import { SshError } from "../../../errors.mjs";
-import { prepareExecutionSecurity } from "../../options/security.mjs";
-import { validateOptions } from "../../options/validation.mjs";
+import SshError from "../../../errors.mjs";
+import prepareExecutionSecurity from "../../options/security.mjs";
+import validateOptions from "../../options/validation.mjs";
 
 const { Client } = ssh2;
-export async function prepareExecution(options) {
+async function prepareExecution(options) {
   const {
     host,
     port = 22,
@@ -62,3 +62,5 @@ export async function prepareExecution(options) {
     keepAlive,
   };
 }
+
+export default prepareExecution;

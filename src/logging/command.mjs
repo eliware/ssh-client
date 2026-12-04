@@ -1,11 +1,6 @@
-import { logRecord, operationMetadata } from "./operation.mjs";
+import logRecord from "./record.mjs";
 
-export function execOperationMetadata(options = {}) {
-  const details = Array.isArray(options?.commands) ? { commandCount: options.commands.length } : {};
-  return operationMetadata("exec", options, details);
-}
-
-export function logCommandResults(logger, metadata, results) {
+export default function logCommandResults(logger, metadata, results) {
   if (!Array.isArray(results)) return;
   results.forEach((result, index) => {
     const succeeded = result.code === 0;

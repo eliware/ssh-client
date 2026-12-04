@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { upload } from "../../src/transfer/upload.mjs";
+import upload from "../../src/transfer/upload.mjs";
 
 test("exposes upload as a function", () => {
   expect(upload).toEqual(expect.any(Function));

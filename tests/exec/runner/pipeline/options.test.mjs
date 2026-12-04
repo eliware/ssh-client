@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { prepareExecution } from "../../../../src/exec/runner/pipeline/options.mjs";
+import prepareExecution from "../../../../src/exec/runner/pipeline/options.mjs";
 
 test("prepares normalized execution defaults and timeout override", async () => {
   const ClientClass = class {};

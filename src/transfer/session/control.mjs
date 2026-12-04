@@ -1,10 +1,13 @@
-import { attachTransferCancellation, detachTransferCancellation } from "./cancellation.mjs";
-import { cancellationError, normalizeTransferError, timeoutError } from "./errors.mjs";
-import { startTransferTimeout } from "./timeout.mjs";
-import { settleTransfer } from "./settlement.mjs";
-import { closeSftp } from "./cleanup.mjs";
+import attachTransferCancellation from "./cancellation.mjs";
+import detachTransferCancellation from "./detach-cancellation.mjs";
+import cancellationError from "./cancellation-error.mjs";
+import normalizeTransferError from "./normalize-error.mjs";
+import timeoutError from "./timeout-error.mjs";
+import startTransferTimeout from "./timeout.mjs";
+import settleTransfer from "./settlement.mjs";
+import closeSftp from "./cleanup.mjs";
 
-export function createTransferControl({ signal, timeout, operation, resolve, reject }) {
+function createTransferControl({ signal, timeout, operation, resolve, reject }) {
   let timer;
   let settled = false;
   let sftp;
@@ -45,3 +48,5 @@ export function createTransferControl({ signal, timeout, operation, resolve, rej
     },
   };
 }
+
+export default createTransferControl;

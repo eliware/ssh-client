@@ -1,6 +1,6 @@
 import { expect, test, jest } from "@jest/globals";
-import { normalizeTransferError } from "../../../src/transfer/session/errors.mjs";
-import { settleTransfer } from "../../../src/transfer/session/settlement.mjs";
+import normalizeTransferError from "../../../src/transfer/session/normalize-error.mjs";
+import settleTransfer from "../../../src/transfer/session/settlement.mjs";
 
 test("settles success and rejects cleanup failures", () => {
   const state = { settled: false };

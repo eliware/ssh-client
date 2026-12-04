@@ -1,9 +1,9 @@
-import { buildCommand } from "../../commands/environment/command.mjs";
-import { createOutputCollector } from "../../commands/output/collector.mjs";
-import { invokeCommand } from "../../commands/invoke.mjs";
-import { createCommandCallback } from "./command/callback.mjs";
+import buildCommand from "../../commands/environment/command.mjs";
+import createOutputCollector from "../../commands/output/collector.mjs";
+import invokeCommand from "../../commands/invoke.mjs";
+import createCommandCallback from "./command/callback.mjs";
 
-export function runCommand(context, command, next) {
+function runCommand(context, command, next) {
   const started = Date.now();
   const channel = { value: undefined };
   const output = createOutputCollector(context.maxOutput, () => channel.value);
@@ -25,3 +25,5 @@ export function runCommand(context, command, next) {
   }
   callback.finishInvocation();
 }
+
+export default runCommand;

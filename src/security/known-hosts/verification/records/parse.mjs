@@ -1,4 +1,4 @@
-export function validateRecordFields(record, utils) {
+function validateRecordFields(record, utils) {
   const { fields, marker, marked } = record;
   if (marked) {
     if (fields.length < 4) return { invalid: true };
@@ -20,3 +20,5 @@ export function validateRecordFields(record, utils) {
   }
   return { invalid: false, keyRecord };
 }
+
+export default validateRecordFields;

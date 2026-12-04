@@ -1,6 +1,6 @@
-import { SshError } from "../../errors.mjs";
+import SshError from "../../errors.mjs";
 
-export function connectionError(error) {
+function connectionError(error) {
   const code =
     error?.level === "client-authentication"
       ? "SSH_AUTHENTICATION"
@@ -19,3 +19,5 @@ export function connectionError(error) {
     error,
   );
 }
+
+export default connectionError;

@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { buildCommand } from "../../../../src/exec/commands/environment/command.mjs";
-import { sshExec } from "../../../../src/exec/runner/pipeline/execute.mjs";
+import buildCommand from "../../../../src/exec/commands/environment/command.mjs";
+import sshExec from "../../../../src/exec/runner/pipeline/execute.mjs";
 
 test("builds commands with environment fallbacks and safe quoting", () => {
   expect(buildCommand("run", { env: { KNIT_TEST: "a'b" }, envFallback: "posix" })).toContain(

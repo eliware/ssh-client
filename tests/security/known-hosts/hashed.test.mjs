@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { createHmac } from "node:crypto";
-import { matchesHashed } from "../../../src/security/known-hosts/hashed.mjs";
+import matchesHashed from "../../../src/security/known-hosts/hashed.mjs";
 
 test("matches valid hashed hosts and rejects malformed or incorrect hashes", () => {
   const saltBytes = Buffer.alloc(20, 7);

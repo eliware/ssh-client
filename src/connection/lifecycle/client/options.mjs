@@ -1,10 +1,10 @@
 import ssh2 from "@eliware/ssh2";
-import { validateConnectionOptions } from "../../options/validate.mjs";
-import { defaultConnectionTimeout } from "../../options/defaults.mjs";
-import { prepareConnectionSecurity } from "../../options/prepare-connection-security.mjs";
+import validateConnectionOptions from "../../options/validate.mjs";
+import defaultConnectionTimeout from "../../options/default-timeout.mjs";
+import prepareConnectionSecurity from "../../options/prepare-connection-security.mjs";
 
 const { Client } = ssh2;
-export async function prepareConnection(options = {}) {
+async function prepareConnection(options = {}) {
   const {
     host,
     port = 22,
@@ -41,3 +41,5 @@ export async function prepareConnection(options = {}) {
     },
   };
 }
+
+export default prepareConnection;

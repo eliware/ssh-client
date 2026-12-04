@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export function matchesHashed(pattern, hosts) {
+function matchesHashed(pattern, hosts) {
   const [, , salt, digest] = pattern.split("|");
   if (!salt || !digest) return false;
   const canonical = (value) =>
@@ -15,3 +15,5 @@ export function matchesHashed(pattern, hosts) {
     timingSafeEqual(expected, createHmac("sha1", saltBytes).update(host).digest()),
   );
 }
+
+export default matchesHashed;

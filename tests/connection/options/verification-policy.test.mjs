@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateHostVerificationPolicy } from "../../../src/connection/options/verification-policy.mjs";
+import validateHostVerificationPolicy from "../../../src/connection/options/verification-policy.mjs";
 
 test("rejects non-function host verifiers", () => {
   expect(() => validateHostVerificationPolicy({ hostVerifier: "invalid" })).toThrow("hostVerifier");

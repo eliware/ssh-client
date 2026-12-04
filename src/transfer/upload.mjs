@@ -1,8 +1,8 @@
-import { validateTransferOptions } from "./options/validate.mjs";
-import { invokeUpload } from "./session/invoke/upload.mjs";
-import { runTransfer } from "./session.mjs";
+import validateTransferOptions from "./options/validate.mjs";
+import invokeUpload from "./session/invoke/upload.mjs";
+import runTransfer from "./session.mjs";
 
-export function upload(client, config) {
+function upload(client, config) {
   try {
     validateTransferOptions(config, "upload", ["localPath", "remotePath"]);
   } catch (error) {
@@ -10,3 +10,5 @@ export function upload(client, config) {
   }
   return runTransfer(client, config, "upload", (sftp, done) => invokeUpload(sftp, config, done));
 }
+
+export default upload;

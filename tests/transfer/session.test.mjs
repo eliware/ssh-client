@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { upload } from "../../src/transfer/upload.mjs";
-import { download } from "../../src/transfer/download.mjs";
-import { runTransfer } from "../../src/transfer/session.mjs";
+import upload from "../../src/transfer/upload.mjs";
+import download from "../../src/transfer/download.mjs";
+import runTransfer from "../../src/transfer/session.mjs";
 
 test("runTransfer resolves results and reports setup errors", async () => {
   const handle = {

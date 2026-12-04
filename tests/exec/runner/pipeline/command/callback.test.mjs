@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createCommandCallback } from "../../../../../src/exec/runner/pipeline/command/callback.mjs";
+import createCommandCallback from "../../../../../src/exec/runner/pipeline/command/callback.mjs";
 
 function makeContext(overrides = {}) {
   return {

@@ -1,6 +1,6 @@
-import { createCommandResult } from "../../../commands/result.mjs";
+import createCommandResult from "../../../commands/result.mjs";
 
-export function handleCommandClose({
+function handleCommandClose({
   context,
   output,
   command,
@@ -38,3 +38,5 @@ export function handleCommandClose({
     next();
   });
 }
+
+export default handleCommandClose;

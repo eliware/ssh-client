@@ -3,7 +3,7 @@ import { expect, test, jest } from "@jest/globals";
 const readFile = jest.fn().mockRejectedValue(Error("missing"));
 jest.unstable_mockModule("node:fs", () => ({ promises: { readFile } }));
 
-const { loadKey } = await import("../../src/keys/load-key.mjs");
+const { default: loadKey } = await import("../../src/keys/load-key.mjs");
 
 test("returns inline keys without reading files", async () => {
   const fs = { readFile: jest.fn() };

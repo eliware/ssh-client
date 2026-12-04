@@ -1,9 +1,11 @@
-import { createClientEventAdapter } from "./event-adapter.mjs";
-import { createClientOperationAdapter } from "./operation-adapter.mjs";
+import createClientEventAdapter from "./event-adapter.mjs";
+import createClientOperationAdapter from "./operation-adapter.mjs";
 
-export function createReusableClientAdapter(client) {
+function createReusableClientAdapter(client) {
   return {
     ...createClientEventAdapter(client),
     ...createClientOperationAdapter(client),
   };
 }
+
+export default createReusableClientAdapter;

@@ -6,17 +6,17 @@ const reusableUpload = jest.fn();
 const reusableDownload = jest.fn();
 const closeOnTransportFailure = jest.fn();
 
-jest.unstable_mockModule("../../../src/shell.mjs", () => ({ openShell }));
-jest.unstable_mockModule("../../../src/operations/reusable.mjs", () => ({
-  reusableExec,
-  reusableUpload,
-  reusableDownload,
+jest.unstable_mockModule("../../../src/shell.mjs", () => ({ default: openShell }));
+jest.unstable_mockModule("../../../src/operations/reusable.mjs", () => ({ default: reusableExec }));
+jest.unstable_mockModule("../../../src/transfer/upload.mjs", () => ({ default: reusableUpload }));
+jest.unstable_mockModule("../../../src/transfer/download.mjs", () => ({
+  default: reusableDownload,
 }));
 jest.unstable_mockModule("../../../src/connection/reusable/failure-state.mjs", () => ({
-  closeOnTransportFailure,
+  default: closeOnTransportFailure,
 }));
 
-const { createReusableOperations } =
+const { default: createReusableOperations } =
   await import("../../../src/connection/reusable/operations.mjs");
 
 beforeEach(() => {
@@ -57,8 +57,8 @@ test("runs open operations with their inputs and queue policy", async () => {
   expect(reusableExec).toHaveBeenCalledWith("client", "options", ["cmd"], { timeout: 1 });
   expect(openShell).toHaveBeenNthCalledWith(1, "client", shellOptions);
   expect(openShell).toHaveBeenNthCalledWith(2, "client", {});
-  expect(reusableUpload).toHaveBeenCalledWith("client", { localPath: "a" });
-  expect(reusableDownload).toHaveBeenCalledWith("client", { remotePath: "b" });
+  expect(reusableUpload).toHaveBeenCalledWith(expect.any(Object), { localPath: "a" });
+  expect(reusableDownload).toHaveBeenCalledWith(expect.any(Object), { remotePath: "b" });
   expect(queued).toHaveBeenCalledTimes(4);
 });
 

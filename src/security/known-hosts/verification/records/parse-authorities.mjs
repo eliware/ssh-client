@@ -1,4 +1,4 @@
-export function parseAuthorities(text, utils) {
+function parseAuthorities(text, utils) {
   return text
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -13,3 +13,5 @@ export function parseAuthorities(text, utils) {
       }
     });
 }
+
+export default parseAuthorities;

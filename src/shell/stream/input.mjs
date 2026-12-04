@@ -1,5 +1,5 @@
-import { SshError } from "../../errors.mjs";
-export function attachStreamInput(stream, onInput) {
+import SshError from "../../errors.mjs";
+function attachStreamInput(stream, onInput) {
   try {
     onInput?.(stream);
   } catch (cause) {
@@ -12,3 +12,5 @@ export function attachStreamInput(stream, onInput) {
     );
   }
 }
+
+export default attachStreamInput;

@@ -1,18 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { execOperationMetadata, logCommandResults } from "../../src/logging/command.mjs";
+import logCommandResults from "../../src/logging/command.mjs";
 
 const createLogger = () => Object.fromEntries(["warn", "http"].map((level) => [level, jest.fn()]));
-
-test("builds execution metadata with a command count when commands are an array", () => {
-  expect(execOperationMetadata({ host: "router", commands: ["one", "two"] })).toEqual({
-    operation: "exec",
-    host: "router",
-    port: 22,
-    commandCount: 2,
-  });
-  expect(execOperationMetadata({ commands: "one" })).toEqual({ operation: "exec", port: 22 });
-  expect(execOperationMetadata()).toEqual({ operation: "exec", port: 22 });
-});
 
 test("logs command results without command text", () => {
   const logger = createLogger();

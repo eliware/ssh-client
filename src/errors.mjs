@@ -1,6 +1,6 @@
-import { createErrorContext } from "./errors/context.mjs";
+import createErrorContext from "./errors/context.mjs";
 
-export class SshError extends Error {
+class SshError extends Error {
   constructor(message, code, cause, context = {}) {
     super(message, { cause });
     this.name = "SshError";
@@ -9,3 +9,5 @@ export class SshError extends Error {
     this.context = createErrorContext(context);
   }
 }
+
+export default SshError;

@@ -1,10 +1,11 @@
-import { validateShellPty, validateShellTimeout } from "./shell/validation.mjs";
-import { attachShellStream } from "./shell/stream.mjs";
-import { createShellControl } from "./shell/control.mjs";
-import { completeShellSetup } from "./shell/completion.mjs";
-import { requestShell } from "./shell/request.mjs";
+import validateShellTimeout from "./shell/validation.mjs";
+import validateShellPty from "./shell/validate-pty.mjs";
+import attachShellStream from "./shell/stream.mjs";
+import createShellControl from "./shell/control.mjs";
+import completeShellSetup from "./shell/completion.mjs";
+import requestShell from "./shell/request.mjs";
 
-export function openShell(
+function openShell(
   client,
   { onData = () => {}, onInput, signal, timeout = 0, term, cols, rows } = {},
 ) {
@@ -62,3 +63,5 @@ export function openShell(
     });
   });
 }
+
+export default openShell;

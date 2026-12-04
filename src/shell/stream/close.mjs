@@ -1,4 +1,4 @@
-export function wrapStreamClose(stream, closeStream = stream.close?.bind(stream)) {
+function wrapStreamClose(stream, closeStream = stream.close?.bind(stream)) {
   return () => {
     stream.close = () => {
       try {
@@ -8,3 +8,5 @@ export function wrapStreamClose(stream, closeStream = stream.close?.bind(stream)
     };
   };
 }
+
+export default wrapStreamClose;

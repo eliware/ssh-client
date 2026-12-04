@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createClient } from "../../../src/connection/transport/create-client.mjs";
+import createClient from "../../../src/connection/transport/create-client.mjs";
 
 test("constructs the configured client class", () => {
   class Client {

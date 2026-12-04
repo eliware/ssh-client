@@ -1,7 +1,7 @@
-import { readString } from "../encoding/read/string.mjs";
+import readString from "../encoding/read/string.mjs";
 
 const MAX_TIME = 0xffffffffffffffffn;
-export function verifyCertificate(
+function verifyCertificate(
   cert,
   caText,
   utils,
@@ -38,3 +38,5 @@ export function verifyCertificate(
   const hash = ecdsaHash[name];
   return ca.verify(cert.signed, signature.value, hash) === true;
 }
+
+export default verifyCertificate;

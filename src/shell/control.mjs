@@ -1,9 +1,9 @@
-import { SshError } from "../errors.mjs";
-import { attachShellCancellation } from "./lifecycle/cancellation.mjs";
-import { clearShellControl } from "./lifecycle/cleanup.mjs";
-import { startShellTimeout } from "./lifecycle/timeout.mjs";
+import SshError from "../errors.mjs";
+import attachShellCancellation from "./lifecycle/cancellation.mjs";
+import clearShellControl from "./lifecycle/cleanup.mjs";
+import startShellTimeout from "./lifecycle/timeout.mjs";
 
-export function createShellControl(client, signal, timeout, onCancel) {
+function createShellControl(client, signal, timeout, onCancel) {
   let timer;
   let settled = false;
   const abort = () => cancel("SSH_CANCELLED", "SSH shell cancelled");
@@ -33,3 +33,5 @@ export function createShellControl(client, signal, timeout, onCancel) {
     },
   };
 }
+
+export default createShellControl;

@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { openShell } from "../../src/shell.mjs";
-import { attachShellStream } from "../../src/shell/stream.mjs";
+import openShell from "../../src/shell.mjs";
+import attachShellStream from "../../src/shell/stream.mjs";
 
 test("attaches stream callbacks and resolves shell completion", async () => {
   const handlers = {};

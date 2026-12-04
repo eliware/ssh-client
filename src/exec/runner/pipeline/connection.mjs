@@ -1,9 +1,9 @@
-import { SshError } from "../../../errors.mjs";
-import { attachConnectionEvents } from "../../connection/events.mjs";
-import { startConnectionTimeout } from "../../connection/timeout.mjs";
-import { createExecutionClient } from "./connection/create-execution-client.mjs";
+import SshError from "../../../errors.mjs";
+import attachConnectionEvents from "../../connection/events.mjs";
+import startConnectionTimeout from "../../connection/timeout.mjs";
+import createExecutionClient from "./connection/create-execution-client.mjs";
 
-export function startExecutionConnection(config, handlers) {
+function startExecutionConnection(config, handlers) {
   const {
     ClientClass,
     host,
@@ -47,3 +47,5 @@ export function startExecutionConnection(config, handlers) {
   };
   return { conn, timer, connect, detach };
 }
+
+export default startExecutionConnection;

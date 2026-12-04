@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { signalReady } from "../../../src/connection/adapter/signal-ready.mjs";
+import signalReady from "../../../src/connection/adapter/signal-ready.mjs";
 
 test("signals readiness when the client supports events", () => {
   const emit = jest.fn();

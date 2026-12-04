@@ -1,6 +1,6 @@
-import { SshError } from "../errors.mjs";
+import SshError from "../errors.mjs";
 
-export function completeShellSetup({ error, stream, settled, stop, attach, resolve, reject }) {
+function completeShellSetup({ error, stream, settled, stop, attach, resolve, reject }) {
   if (settled()) {
     stream?.close?.();
     return false;
@@ -35,3 +35,5 @@ export function completeShellSetup({ error, stream, settled, stop, attach, resol
     return false;
   }
 }
+
+export default completeShellSetup;

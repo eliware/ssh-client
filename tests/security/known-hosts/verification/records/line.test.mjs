@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { parseRecordLine } from "../../../../../src/security/known-hosts/verification/records/line.mjs";
+import parseRecordLine from "../../../../../src/security/known-hosts/verification/records/line.mjs";
 
 test("parses plain and marked record lines", () => {
   expect(parseRecordLine("router.example ssh-ed25519 key")).toMatchObject({

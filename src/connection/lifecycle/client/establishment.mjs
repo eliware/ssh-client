@@ -1,11 +1,12 @@
-import { SshError } from "../../../errors.mjs";
-import { attachConnectionLifecycle, detachConnectionLifecycle } from "../events.mjs";
-import { startConnectionLifecycleTimeout } from "../timeout.mjs";
-import { stopClient } from "../../../connection/transport/stop-client.mjs";
+import SshError from "../../../errors.mjs";
+import attachConnectionLifecycle from "../events.mjs";
+import detachConnectionLifecycle from "../detach-events.mjs";
+import startConnectionLifecycleTimeout from "../timeout.mjs";
+import stopClient from "../../../connection/transport/stop-client.mjs";
 
 const errorMessage = (cause) => cause?.message || String(cause);
 
-export function startClientEstablishment(client, config, timeout) {
+function startClientEstablishment(client, config, timeout) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let connecting = false;
@@ -79,3 +80,5 @@ export function startClientEstablishment(client, config, timeout) {
     }
   });
 }
+
+export default startClientEstablishment;

@@ -1,6 +1,6 @@
-import { fitBytes } from "./decode.mjs";
+import fitBytes from "./decode.mjs";
 
-export function appendOutput(state, target, data, maxOutput, getChannel) {
+function appendOutput(state, target, data, maxOutput, getChannel) {
   if (state.truncated) return;
   const bytes = Buffer.from(data);
   const current = state.stdoutBytes + state.stderrBytes;
@@ -25,3 +25,5 @@ export function appendOutput(state, target, data, maxOutput, getChannel) {
     getChannel()?.close?.();
   }
 }
+
+export default appendOutput;

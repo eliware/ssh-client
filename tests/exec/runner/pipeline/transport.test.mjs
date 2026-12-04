@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { resolveClientClass } from "../../../../src/exec/runner/pipeline/transport.mjs";
+import resolveClientClass from "../../../../src/exec/runner/pipeline/transport.mjs";
 
 test("returns an injected client class", () => {
   const ClientClass = class {};

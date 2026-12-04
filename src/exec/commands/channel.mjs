@@ -1,4 +1,4 @@
-export function attachChannel(stream, { output, onClose, onError, onStderrError }) {
+function attachChannel(stream, { output, onClose, onError, onStderrError }) {
   let exitCode;
   let exitSignal;
   stream.on?.("exit", (code, signal) => {
@@ -21,3 +21,5 @@ export function attachChannel(stream, { output, onClose, onError, onStderrError 
     },
   };
 }
+
+export default attachChannel;

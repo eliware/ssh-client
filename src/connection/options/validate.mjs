@@ -1,7 +1,7 @@
-import { SshError } from "../../errors.mjs";
-import { defaultConnectionPort } from "./defaults.mjs";
+import SshError from "../../errors.mjs";
+import defaultConnectionPort from "./defaults.mjs";
 
-export function validateConnectionOptions(options, connectTimeout) {
+function validateConnectionOptions(options, connectTimeout) {
   if (!options.host) throw new SshError("host is required", "SSH_INVALID_OPTIONS");
   const port = defaultConnectionPort(options.port);
   if (!Number.isInteger(port) || port < 1 || port > 65535)
@@ -9,3 +9,5 @@ export function validateConnectionOptions(options, connectTimeout) {
   if (!Number.isFinite(connectTimeout) || connectTimeout <= 0)
     throw new SshError("connectTimeout must be positive", "SSH_INVALID_OPTIONS");
 }
+
+export default validateConnectionOptions;

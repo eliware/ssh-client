@@ -1,8 +1,8 @@
 import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { openShell } from "../../src/shell.mjs";
-import { connect } from "../../src/connection/lifecycle/client/connect.mjs";
-import { validateShellTimeout } from "../../src/shell/validation.mjs";
+import openShell from "../../src/shell.mjs";
+import connect from "../../src/connection/lifecycle/client/connect.mjs";
+import validateShellTimeout from "../../src/shell/validation.mjs";
 
 test("validates shell options and setup failures", async () => {
   const controller = new AbortController();

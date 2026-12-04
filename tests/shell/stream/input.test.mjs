@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { attachStreamInput } from "../../../src/shell/stream/input.mjs";
+import attachStreamInput from "../../../src/shell/stream/input.mjs";
 test("invokes input setup", () => {
   const stream = {};
   const input = jest.fn();

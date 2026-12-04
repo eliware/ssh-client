@@ -1,6 +1,6 @@
-import { createClientReadyAdapter } from "./ready.mjs";
+import createClientReadyAdapter from "./ready.mjs";
 
-export function createClientEventAdapter(client) {
+function createClientEventAdapter(client) {
   return {
     ...createClientReadyAdapter(client),
     on(...args) {
@@ -21,3 +21,5 @@ export function createClientEventAdapter(client) {
     },
   };
 }
+
+export default createClientEventAdapter;

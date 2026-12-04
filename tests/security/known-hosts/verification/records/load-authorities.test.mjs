@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { readAuthorities } from "../../../../../src/security/known-hosts/verification/records/load-authorities.mjs";
+import readAuthorities from "../../../../../src/security/known-hosts/verification/records/load-authorities.mjs";
 
 test("loads and validates host authority records", async () => {
   const utils = { parseKey: (value) => ({ getPublicSSH: () => Buffer.from(value) }) };

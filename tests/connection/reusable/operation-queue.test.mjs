@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createOperationQueue } from "../../../src/connection/reusable/operation-queue.mjs";
+import createOperationQueue from "../../../src/connection/reusable/operation-queue.mjs";
 
 test("serializes operations after success and failure", async () => {
   const queue = createOperationQueue();

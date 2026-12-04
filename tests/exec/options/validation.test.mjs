@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { sshExec } from "../../../src/exec/runner/pipeline/execute.mjs";
-import { validateOptions } from "../../../src/exec/options/validation.mjs";
+import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
+import validateOptions from "../../../src/exec/options/validation.mjs";
 
 test("validateOptions rejects missing host and commands", () => {
   expect(() => validateOptions({})).toThrow("host and commands[] are required");

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { createOutputCollector } from "../../../../src/exec/commands/output/collector.mjs";
+import createOutputCollector from "../../../../src/exec/commands/output/collector.mjs";
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());

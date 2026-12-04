@@ -1,7 +1,7 @@
-import { claimTransferSettlement } from "./state.mjs";
-import { SshError } from "../../errors.mjs";
+import claimTransferSettlement from "./state.mjs";
+import SshError from "../../errors.mjs";
 
-export function settleTransfer({
+function settleTransfer({
   state,
   cleanup,
   sftp,
@@ -32,3 +32,5 @@ export function settleTransfer({
   else finish(closeResult);
   return true;
 }
+
+export default settleTransfer;

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createClientEventAdapter } from "../../../src/connection/adapter/event-adapter.mjs";
+import createClientEventAdapter from "../../../src/connection/adapter/event-adapter.mjs";
 
 test("forwards transport event methods", () => {
   const calls = [];

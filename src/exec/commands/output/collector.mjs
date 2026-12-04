@@ -1,7 +1,7 @@
-import { createOutputState } from "./state.mjs";
-import { appendOutput } from "./append.mjs";
+import createOutputState from "./state.mjs";
+import appendOutput from "./append.mjs";
 
-export function createOutputCollector(maxOutput, getChannel) {
+function createOutputCollector(maxOutput, getChannel) {
   const state = createOutputState();
   let onLimit;
   return {
@@ -28,3 +28,5 @@ export function createOutputCollector(maxOutput, getChannel) {
     },
   };
 }
+
+export default createOutputCollector;

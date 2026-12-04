@@ -1,3 +1,5 @@
-export function expandHomePath(value, homedirFn) {
+function expandHomePath(value, homedirFn) {
   return value?.replace(/^~(?=\\|\/|$)/, homedirFn());
 }
+
+export default expandHomePath;

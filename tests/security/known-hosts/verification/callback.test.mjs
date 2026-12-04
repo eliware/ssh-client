@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { finishVerification } from "../../../../src/security/known-hosts/verification/callback.mjs";
+import finishVerification from "../../../../src/security/known-hosts/verification/callback.mjs";
 
 test("returns promises directly and forwards callback results", async () => {
   const verification = Promise.resolve(true);

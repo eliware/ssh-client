@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { prepareConnectionSecurity } from "../../../src/connection/options/prepare-connection-security.mjs";
+import prepareConnectionSecurity from "../../../src/connection/options/prepare-connection-security.mjs";
 
 test("prepares security for a custom client class", async () => {
   class DefaultClient {}

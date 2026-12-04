@@ -1,7 +1,8 @@
-import { connect as connectImpl } from "../connection/lifecycle/client/connect.mjs";
-import { operationMetadata, runLoggedOperation } from "../logging/operation.mjs";
+import connectImpl from "../connection/lifecycle/client/connect.mjs";
+import operationMetadata from "../logging/operation.mjs";
+import runLoggedOperation from "../logging/run-logged-operation.mjs";
 
-export function singleTransfer(operation, options, connect = connectImpl) {
+function singleTransfer(operation, options, connect = connectImpl) {
   const config = options ?? {};
   const { logger, ...connectionOptions } = config;
   const metadata = operationMetadata(operation, config);
@@ -14,3 +15,5 @@ export function singleTransfer(operation, options, connect = connectImpl) {
     }
   });
 }
+
+export default singleTransfer;

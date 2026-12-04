@@ -1,6 +1,6 @@
-import { SshError } from "../../errors.mjs";
+import SshError from "../../errors.mjs";
 
-export function validateHostVerificationPolicy({
+function validateHostVerificationPolicy({
   hostVerifier,
   knownHosts,
   knownHostsPath,
@@ -20,3 +20,5 @@ export function validateHostVerificationPolicy({
   )
     throw new SshError("host verification configuration is required", "SSH_INVALID_OPTIONS");
 }
+
+export default validateHostVerificationPolicy;

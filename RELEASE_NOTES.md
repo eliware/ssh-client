@@ -1,5 +1,11 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-04
+
+### Changed
+
+- Update the package to use Eliware Test 17 and its current repository validation rules.
+
 ## 15.0.1 — 2026-10-26
 
 ### Fixed

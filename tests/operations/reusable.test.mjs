@@ -1,8 +1,8 @@
 import { expect, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { reusableExec, reusableUpload, reusableDownload } from "../../src/operations/reusable.mjs";
-import { sshExec } from "../../src/exec/runner/pipeline/execute.mjs";
-import { createReusableClientAdapter } from "../../src/connection/adapter/reusable.mjs";
+import reusableExec from "../../src/operations/reusable.mjs";
+import sshExec from "../../src/exec/runner/pipeline/execute.mjs";
+import createReusableClientAdapter from "../../src/connection/adapter/reusable.mjs";
 
 test("handles optional transport methods and synchronous shutdown failures", () => {
   const calls = [];
@@ -22,7 +22,7 @@ test("handles optional transport methods and synchronous shutdown failures", () 
   expect(calls).toEqual([]);
 });
 
-test("delegates reusable command and transfer operations", async () => {
+test("delegates reusable command operations", async () => {
   const client = {
     on: () => client,
     once: (event, callback) => {
@@ -52,12 +52,6 @@ test("delegates reusable command and transfer operations", async () => {
   await expect(
     reusableExec(stalled, { host: "router", privateKey: "KEY", connectTimeout: 1 }, ["true"]),
   ).rejects.toMatchObject({ code: "SSH_TIMEOUT" });
-  await expect(
-    reusableUpload(client, { localPath: "local", remotePath: "remote" }),
-  ).resolves.toBeUndefined();
-  await expect(
-    reusableDownload(client, { remotePath: "remote", localPath: "local" }),
-  ).resolves.toBeUndefined();
 });
 
 test("removes connection listeners after reusable exec success and failure", async () => {

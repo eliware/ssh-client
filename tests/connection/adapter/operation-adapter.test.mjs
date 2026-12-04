@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createClientOperationAdapter } from "../../../src/connection/adapter/operation-adapter.mjs";
+import createClientOperationAdapter from "../../../src/connection/adapter/operation-adapter.mjs";
 
 test("forwards transport operation methods", () => {
   const calls = [];

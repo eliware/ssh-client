@@ -1,10 +1,8 @@
 import { expect, test } from "@jest/globals";
-import {
-  cancellationError,
-  normalizeTransferError,
-  timeoutError,
-  transferSetupError,
-} from "../../../src/transfer/session/errors.mjs";
+import transferSetupError from "../../../src/transfer/session/errors.mjs";
+import normalizeTransferError from "../../../src/transfer/session/normalize-error.mjs";
+import cancellationError from "../../../src/transfer/session/cancellation-error.mjs";
+import timeoutError from "../../../src/transfer/session/timeout-error.mjs";
 
 test("normalizes setup, transfer, cancellation, and timeout errors", () => {
   expect(transferSetupError("upload", undefined, undefined)).toMatchObject({ code: "SSH_SFTP" });

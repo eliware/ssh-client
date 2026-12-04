@@ -1,8 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import {
-  createStreamCompletion,
-  prepareStreamCompletion,
-} from "../../../src/shell/stream/completion.mjs";
+import createStreamCompletion from "../../../src/shell/stream/completion.mjs";
+import prepareStreamCompletion from "../../../src/shell/stream/prepare-completion.mjs";
 test("resolves close once", async () => {
   const handlers = {};
   const stream = {

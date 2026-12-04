@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { createReusableClientApi } from "../../../../src/connection/lifecycle/client/api.mjs";
+import createReusableClientApi from "../../../../src/connection/lifecycle/client/api.mjs";
 
 test("exposes open state and rejects operations after close", async () => {
   const client = {

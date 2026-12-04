@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { wrapStreamClose } from "../../../src/shell/stream/close.mjs";
+import wrapStreamClose from "../../../src/shell/stream/close.mjs";
 
 test("wraps stream close and ends the stream", () => {
   const close = jest.fn();

@@ -1,6 +1,6 @@
-import { createCommandQueue } from "../queue.mjs";
+import createCommandQueue from "../queue.mjs";
 
-export function createExecutionQueue(config, state, finish) {
+function createExecutionQueue(config, state, finish) {
   return createCommandQueue({
     commands: config.commands,
     maxOutput: config.maxOutput,
@@ -28,3 +28,5 @@ export function createExecutionQueue(config, state, finish) {
     },
   });
 }
+
+export default createExecutionQueue;

@@ -1,9 +1,11 @@
-import { signalReady } from "./signal-ready.mjs";
+import signalReady from "./signal-ready.mjs";
 
-export function createClientReadyAdapter(client) {
+function createClientReadyAdapter(client) {
   return {
     connect() {
       signalReady(client);
     },
   };
 }
+
+export default createClientReadyAdapter;

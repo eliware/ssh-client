@@ -1,6 +1,6 @@
-import { SshError } from "../../errors.mjs";
+import SshError from "../../errors.mjs";
 
-export function unavailableOperation(operation) {
+function unavailableOperation(operation) {
   return Promise.reject(
     new SshError("connection is not open", "SSH_CONNECTION", undefined, {
       operation,
@@ -8,3 +8,5 @@ export function unavailableOperation(operation) {
     }),
   );
 }
+
+export default unavailableOperation;

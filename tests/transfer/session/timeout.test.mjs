@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { startTransferTimeout } from "../../../src/transfer/session/timeout.mjs";
+import startTransferTimeout from "../../../src/transfer/session/timeout.mjs";
 
 test("starts timers only for positive timeouts", () => {
   expect(startTransferTimeout(0, () => {})).toBeUndefined();

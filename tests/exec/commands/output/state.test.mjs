@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createOutputState } from "../../../../src/exec/commands/output/state.mjs";
+import createOutputState from "../../../../src/exec/commands/output/state.mjs";
 test("creates empty output state", () => {
   expect(createOutputState()).toEqual({
     stdout: "",

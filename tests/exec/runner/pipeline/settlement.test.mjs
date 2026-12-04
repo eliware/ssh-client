@@ -1,13 +1,13 @@
 import { expect, test } from "@jest/globals";
-import { claimSettlement } from "../../../../src/exec/runner/pipeline/settlement.mjs";
+import claimSettlement from "../../../../src/exec/runner/pipeline/settlement.mjs";
 
 test("claims an unsettled operation once", () => {
-  const state = { value: false };
+  const state = { settled: false };
   expect(claimSettlement(state)).toBe(true);
-  expect(state.value).toBe(true);
+  expect(state.settled).toBe(true);
 });
 
 test("rejects a second settlement claim", () => {
-  const state = { value: true };
+  const state = { settled: true };
   expect(claimSettlement(state)).toBe(false);
 });

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { sameKey } from "../../../../src/security/known-hosts/verification/keys.mjs";
+import sameKey from "../../../../src/security/known-hosts/verification/keys.mjs";
 
 test("compares parsed public keys and fails closed on invalid records", () => {
   const publicKey = {};

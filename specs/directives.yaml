@@ -1,7 +1,7 @@
-version: "15.0"
+version: "17.0"
 description: Lists requirements for the SSH client library.
 directives:
-  - id: E-250.0
+  - id: E-210.0
     dos:
       - Expose SSH command, shell, and SFTP operations through the public library API.
       - Verify SSH hosts with known-host records or an approved host certificate authority.

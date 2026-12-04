@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createTransportErrorHandler } from "../../../../../src/exec/runner/pipeline/connection-events/error.mjs";
+import createTransportErrorHandler from "../../../../../src/exec/runner/pipeline/connection-events/error.mjs";
 
 test("normalizes an active transport error", () => {
   const finish = jest.fn();

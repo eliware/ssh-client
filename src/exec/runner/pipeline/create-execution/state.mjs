@@ -1,11 +1,5 @@
-export function createExecutionState() {
+function createExecutionState() {
   return {
-    get value() {
-      return this.settled;
-    },
-    set value(value) {
-      this.settled = value;
-    },
     results: [],
     ended: false,
     commandStarting: false,
@@ -15,3 +9,5 @@ export function createExecutionState() {
     readyHandled: false,
   };
 }
+
+export default createExecutionState;

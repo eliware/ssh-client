@@ -1,8 +1,8 @@
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
-import { loadKey } from "../../keys/load-key.mjs";
+import loadKey from "../../keys/load-key.mjs";
 
-export async function prepareAuthentication({
+async function prepareAuthentication({
   privateKey,
   privateKeyPath,
   passphrase,
@@ -20,3 +20,5 @@ export async function prepareAuthentication({
     : undefined;
   return { key, passphrase, password, agent };
 }
+
+export default prepareAuthentication;

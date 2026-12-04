@@ -1,4 +1,4 @@
-export function attachShellCancellation(signal, onCancel) {
+function attachShellCancellation(signal, onCancel) {
   if (signal?.aborted) {
     onCancel();
     return false;
@@ -6,3 +6,5 @@ export function attachShellCancellation(signal, onCancel) {
   signal?.addEventListener("abort", onCancel, { once: true });
   return true;
 }
+
+export default attachShellCancellation;

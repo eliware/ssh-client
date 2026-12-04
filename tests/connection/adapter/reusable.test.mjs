@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { connect } from "../../../src/connection/lifecycle/client/connect.mjs";
+import connect from "../../../src/connection/lifecycle/client/connect.mjs";
 
 test("exercises reusable transport adapters and shell completion", async () => {
   class FullClient {

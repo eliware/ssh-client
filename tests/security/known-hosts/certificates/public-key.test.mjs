@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { extractCertificatePublicKey } from "../../../../src/security/known-hosts/certificates/public-key.mjs";
+import extractCertificatePublicKey from "../../../../src/security/known-hosts/certificates/public-key.mjs";
 
 function string(value) {
   const bytes = Buffer.from(value);

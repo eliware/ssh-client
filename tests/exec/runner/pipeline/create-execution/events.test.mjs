@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { createExecutionEvents } from "../../../../../src/exec/runner/pipeline/create-execution/events.mjs";
+import createExecutionEvents from "../../../../../src/exec/runner/pipeline/create-execution/events.mjs";
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());

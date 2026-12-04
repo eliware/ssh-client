@@ -1,4 +1,4 @@
-export function createConnectionState() {
+function createConnectionState() {
   let state = "open";
   return {
     get value() {
@@ -12,3 +12,5 @@ export function createConnectionState() {
     },
   };
 }
+
+export default createConnectionState;

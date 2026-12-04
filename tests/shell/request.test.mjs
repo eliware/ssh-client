@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { requestShell } from "../../src/shell/request.mjs";
+import requestShell from "../../src/shell/request.mjs";
 
 test("requests a shell with PTY options and normalizes synchronous failures", () => {
   let args;

@@ -1,6 +1,6 @@
-import { createExecutionConnectionEvents } from "../connection-events.mjs";
+import createExecutionConnectionEvents from "../connection-events.mjs";
 
-export function createExecutionEvents(state, finish) {
+function createExecutionEvents(state, finish) {
   return createExecutionConnectionEvents({
     getConn: () => state.conn,
     finish,
@@ -16,3 +16,5 @@ export function createExecutionEvents(state, finish) {
     },
   });
 }
+
+export default createExecutionEvents;

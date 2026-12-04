@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { startClientEstablishment } from "../../../../src/connection/lifecycle/client/establishment.mjs";
+import startClientEstablishment from "../../../../src/connection/lifecycle/client/establishment.mjs";
 
 class EventClient {
   handlers = new Map();

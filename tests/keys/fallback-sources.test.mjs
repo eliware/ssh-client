@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
 import { join } from "node:path";
-import { fallbackKeySources } from "../../src/keys/fallback-sources.mjs";
+import fallbackKeySources from "../../src/keys/fallback-sources.mjs";
 
 test("uses the environment path before default home key paths", () => {
   const previous = process.env.SSH_PRIVATE_KEY_PATH;

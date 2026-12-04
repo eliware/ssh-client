@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
-import { attachConnectionEvents } from "../../../src/exec/connection/events.mjs";
-import { sshExec } from "../../../src/exec/runner/pipeline/execute.mjs";
+import attachConnectionEvents from "../../../src/exec/connection/events.mjs";
+import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
 
 test("attaches ready, error, end, and close handlers", () => {
   const calls = [];

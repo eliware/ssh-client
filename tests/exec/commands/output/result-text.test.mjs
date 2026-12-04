@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { normalizeResultText } from "../../../../src/exec/commands/output/result-text.mjs";
+import normalizeResultText from "../../../../src/exec/commands/output/result-text.mjs";
 
 test("normalizes merged output to the byte limit", () => {
   expect(normalizeResultText("hello", 3)).toBe("hel");
