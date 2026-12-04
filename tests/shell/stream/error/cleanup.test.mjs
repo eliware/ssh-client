@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import cleanupShellStreamOnError from "../../../src/shell/stream/error-cleanup.mjs";
+import cleanupShellStreamOnError from "../../../../src/shell/stream/error/cleanup.mjs";
 
 test("closes and ends the stream after an error", () => {
   const close = jest.fn();

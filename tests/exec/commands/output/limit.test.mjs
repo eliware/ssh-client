@@ -30,3 +30,10 @@ test("keeps output below its byte limit open", () => {
   expect(state.truncated).toBe(false);
   expect(close).not.toHaveBeenCalled();
 });
+
+test("keeps output state untruncated below its limit", () => {
+  const state = { stdoutBytes: 1, stderrBytes: 0, truncated: false };
+  const remaining = enforceOutputLimit({ state, maxOutput: 3, current: 1 });
+  expect(remaining).toBe(2);
+  expect(state.truncated).toBe(false);
+});

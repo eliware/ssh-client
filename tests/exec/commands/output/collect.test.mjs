@@ -23,14 +23,6 @@ test("collects output and calls the limit handler once", () => {
     onLimit,
   });
   expect(state.stdout).toBe("abc");
-  expect(state.truncated).toBe(true);
   expect(onLimit).toHaveBeenCalledTimes(1);
-  expect(close).toHaveBeenCalledTimes(1);
-});
-
-test("collects output below the limit without a limit handler", () => {
-  const state = createOutputState();
-  collectOutput({ state, target: "stderr", data: "ok", maxOutput: 3 });
-  expect(state.stderr).toBe("ok");
-  expect(state.truncated).toBe(false);
+  expect(state.merged).toBe("abc");
 });

@@ -1,5 +1,6 @@
 import attachShellStream from "../stream.mjs";
 import completeShellSetup from "../completion.mjs";
+import createShellStreamErrorHandler from "./error/handler.mjs";
 
 function createShellSetupHandler({ onData, onInput, control, resolve, reject }) {
   let settled = false;
@@ -17,12 +18,13 @@ function createShellSetupHandler({ onData, onInput, control, resolve, reject }) 
         attachShellStream(value, {
           onData,
           onInput,
-          onError: (cause) => {
-            if (!settled) {
+          onError: createShellStreamErrorHandler({
+            isSettled: () => settled,
+            settle: () => {
               settled = true;
-              reject(cause);
-            }
-          },
+            },
+            reject,
+          }),
         }),
       resolve: (value) => {
         settled = true;
