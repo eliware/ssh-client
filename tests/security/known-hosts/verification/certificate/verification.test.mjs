@@ -48,9 +48,9 @@ test("rejects certificates without a usable CA or matching validity", () => {
     signature: Buffer.alloc(0),
     signed: Buffer.from("signed"),
   };
-  expect(verifyCertificate(cert, "ca", { parseKey: () => null }, "router", 10n)).toBe(false);
+  expect(verifyCertificate(cert, "ca", { parseKey: () => null }, ["router"], 10n)).toBe(false);
   const ca = { getPublicSSH: () => Buffer.from("other"), verify: () => true };
-  expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, "router", 10n)).toBe(false);
+  expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, ["router"], 10n)).toBe(false);
 });
 
 test("rejects expired, unauthorized, and malformed certificate signatures", () => {
@@ -66,32 +66,32 @@ test("rejects expired, unauthorized, and malformed certificate signatures", () =
   };
   const ca = { getPublicSSH: () => Buffer.from("ca"), verify: () => true };
   const utils = { parseKey: () => ca };
-  expect(verifyCertificate(cert, "ca", utils, "router", 10n)).toBe(false);
+  expect(verifyCertificate(cert, "ca", utils, ["router"], 10n)).toBe(false);
   cert.after = 0n;
   cert.principals = ["other"];
-  expect(verifyCertificate(cert, "ca", utils, "router", 10n)).toBe(false);
+  expect(verifyCertificate(cert, "ca", utils, ["router"], 10n)).toBe(false);
 });
 
 test("rejects invalid CA, validity, principal, and signature data", () => {
   const ca = createCa();
   const cases = [
-    [validCertificate(), {}, "router", 10n],
-    [validCertificate(), { getPublicSSH: () => Buffer.from("ca") }, "router", 10n],
-    [validCertificate(), ca, "router", 10n, { kind: 1 }],
-    [validCertificate(), ca, "router", 10n, { before: 10n }],
-    [validCertificate(), ca, "", 10n],
+    [validCertificate(), {}, ["router"], 10n],
+    [validCertificate(), { getPublicSSH: () => Buffer.from("ca") }, ["router"], 10n],
+    [validCertificate(), ca, ["router"], 10n, { kind: 1 }],
+    [validCertificate(), ca, ["router"], 10n, { before: 10n }],
+    [validCertificate(), ca, [], 10n],
     [
       validCertificate("ssh-ed25519", {
         signature: Buffer.concat([wireString("ssh-ed25519"), wireString("sig"), Buffer.from([0])]),
       }),
       ca,
-      "router",
+      ["router"],
       10n,
     ],
-    [validCertificate("rsa-sha2-256", { base: "ssh-dss" }), ca, "router", 10n],
-    [validCertificate("ssh-rsa", { base: "ssh-rsa" }), ca, "router", 10n],
-    [validCertificate("ecdsa-sha2-nistp256", { base: "ecdsa-sha2-nistp384" }), ca, "router", 10n],
-    [validCertificate("unknown-algorithm"), ca, "router", 10n],
+    [validCertificate("rsa-sha2-256", { base: "ssh-dss" }), ca, ["router"], 10n],
+    [validCertificate("ssh-rsa", { base: "ssh-rsa" }), ca, ["router"], 10n],
+    [validCertificate("ecdsa-sha2-nistp256", { base: "ecdsa-sha2-nistp384" }), ca, ["router"], 10n],
+    [validCertificate("unknown-algorithm"), ca, ["router"], 10n],
   ];
   for (const [cert, authority, host, now, changes] of cases) {
     expect(
@@ -99,7 +99,13 @@ test("rejects invalid CA, validity, principal, and signature data", () => {
     ).toBe(false);
   }
   expect(
-    verifyCertificate(validCertificate(), "ca", { parseKey: () => createCa(false) }, "router", 10n),
+    verifyCertificate(
+      validCertificate(),
+      "ca",
+      { parseKey: () => createCa(false) },
+      ["router"],
+      10n,
+    ),
   ).toBe(false);
 });
 
@@ -110,7 +116,7 @@ test("verifies supported certificate signature families", () => {
   ]) {
     const ca = createCa(true, keyType);
     const cert = validCertificate(algorithm);
-    expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, "router", 10n)).toBe(true);
+    expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, ["router"], 10n)).toBe(true);
     if (hash) expect(ca.verify).toHaveBeenCalledWith(cert.signed, expect.any(Buffer), hash);
     else expect(ca.verify).toHaveBeenCalledWith(cert.signed, expect.any(Buffer));
   }
@@ -121,7 +127,7 @@ test("rejects an unsupported ECDSA algorithm before CA verification", () => {
   const cert = validCertificate("ecdsa-sha2-custom-nistp256", {
     base: "ecdsa-sha2-nistp256",
   });
-  expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, "router", 10n)).toBe(false);
+  expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, ["router"], 10n)).toBe(false);
   expect(ca.verify).not.toHaveBeenCalled();
 });
 
@@ -130,13 +136,20 @@ test("rejects a certificate signature from an incompatible CA type", () => {
   const cert = validCertificate("ecdsa-sha2-nistp256", {
     base: "ssh-ed25519",
   });
-  expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, "router", 10n)).toBe(false);
+  expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, ["router"], 10n)).toBe(false);
   expect(ca.verify).not.toHaveBeenCalled();
 });
 
 test("accepts an unlimited certificate end time and default clock", () => {
   const cert = validCertificate("ssh-ed25519", { before: 0xffffffffffffffffn });
-  expect(verifyCertificate(cert, "ca", { parseKey: () => createCa() }, "router")).toBe(true);
+  expect(verifyCertificate(cert, "ca", { parseKey: () => createCa() }, ["router"])).toBe(true);
+});
+
+test("matches an endpoint identity on a non-default port", () => {
+  const cert = validCertificate("ssh-ed25519", { principals: ["[router]:2222"] });
+  expect(
+    verifyCertificate(cert, "ca", { parseKey: () => createCa() }, ["router", "[router]:2222"], 10n),
+  ).toBe(true);
 });
 
 test("checks a configured host certificate against its CA", async () => {

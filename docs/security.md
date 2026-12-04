@@ -30,8 +30,10 @@ Use an `@cert-authority` record in a known-host file, or set `hostCaPath` to a f
 Use one public key record on each line in a CA file.
 Use `knownHosts` or `knownHostsPath` to trust ordinary host keys.
 Use `hostCaPath` to trust host certificates signed by a listed CA.
+
 Trust a certificate only when a trusted CA signed it.
-Match its host name, regardless of the endpoint number.
+Match the host name in the certificate.
+For a non-default endpoint number, also accept `[host]:<number>` as its identity.
 
 Check that its valid period includes the current time.
 The client rejects certificates with unsupported options or extensions because it does not apply them.

@@ -15,6 +15,7 @@ export default async function evaluateHostTrust(
     const records = evaluateRecords(text, hosts, utils);
     const decision = decideRecordTrust(records, actual, certificate, utils);
     if (decision.rejected) return false;
+    const hostIdentities = [...new Set([host, ...hosts])];
     return Boolean(
       decision.accepted ||
       (certificate &&
@@ -24,7 +25,7 @@ export default async function evaluateHostTrust(
           homedirFn,
           utils,
           hosts,
-          host,
+          hostIdentities,
         }))),
     );
   });
