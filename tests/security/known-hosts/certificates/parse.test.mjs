@@ -15,7 +15,7 @@ function certificate(
   {
     principals = ["router"],
     signingKey = "ca",
-    signature = "sig",
+    signature = Buffer.concat([string("ssh-ed25519"), string("signature")]),
     critical = Buffer.alloc(0),
     extensions = Buffer.alloc(0),
     reserved = "",
@@ -75,7 +75,7 @@ test.each([
     before: 200n,
     principals: ["router"],
     signingKey: Buffer.from("ca"),
-    signature: Buffer.from("sig"),
+    signature: Buffer.concat([string("ssh-ed25519"), string("signature")]),
   });
   expect(parsed.signed.length).toBeLessThan(certificate(type, fields).length);
 });
@@ -108,4 +108,18 @@ test("rejects unsupported extensions and ignores the reserved field", () => {
   expect(parseCertificate(certificate(type, ["key"], { reserved: "reserved" }))).toMatchObject({
     base: "ssh-ed25519",
   });
+});
+
+test.each([
+  ["truncated signature fields", Buffer.from([0, 0, 0, 3, 0])],
+  ["empty signature algorithm", Buffer.concat([string(""), string("signature")])],
+  ["empty signature payload", Buffer.concat([string("ssh-ed25519"), string("")])],
+  [
+    "trailing signature data",
+    Buffer.concat([string("ssh-ed25519"), string("signature"), Buffer.from([0])]),
+  ],
+])("rejects %s", (_name, signature) => {
+  expect(() =>
+    parseCertificate(certificate("ssh-ed25519-cert-v01@openssh.com", ["key"], { signature })),
+  ).toThrow(/invalid host certificate signature fields|truncated SSH string/);
 });

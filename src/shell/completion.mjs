@@ -1,6 +1,15 @@
 import SshError from "../errors/ssh-error.mjs";
 
-function completeShellSetup({ error, stream, settled, stop, attach, resolve, reject }) {
+function completeShellSetup({
+  error,
+  stream,
+  settled,
+  stop,
+  attach,
+  resolve,
+  reject,
+  rejectAttach = reject,
+}) {
   if (settled()) {
     stream?.close?.();
     return false;
@@ -31,7 +40,7 @@ function completeShellSetup({ error, stream, settled, stop, attach, resolve, rej
     resolve(stream);
     return true;
   } catch (cause) {
-    reject(cause);
+    rejectAttach(cause);
     return false;
   }
 }

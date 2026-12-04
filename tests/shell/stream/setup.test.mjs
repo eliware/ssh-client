@@ -97,3 +97,23 @@ test("closes streams when setup control has already settled", () => {
   handlers.onResult(null, { close });
   expect(close).toHaveBeenCalledTimes(1);
 });
+
+test("settles setup and closes a stream when attachment fails", () => {
+  const control = createControl();
+  const reject = jest.fn();
+  const close = jest.fn();
+  const handlers = createShellSetupHandler({ control, resolve: jest.fn(), reject });
+  handlers.onResult(null, {
+    on() {
+      throw Error("attach failed");
+    },
+    close,
+  });
+  expect(close).toHaveBeenCalledTimes(1);
+  expect(control.settle).toHaveBeenCalledTimes(1);
+  expect(reject).toHaveBeenCalledWith(expect.objectContaining({ message: "attach failed" }));
+  const lateClose = jest.fn();
+  handlers.onResult(null, { close: lateClose });
+  expect(lateClose).toHaveBeenCalledTimes(1);
+  expect(reject).toHaveBeenCalledTimes(1);
+});

@@ -25,7 +25,7 @@ function certificateKey() {
     field(""),
     field(""),
     field("ca"),
-    field("signature"),
+    field(Buffer.concat([field("ssh-ed25519"), field("signature")])),
   ]);
 }
 

@@ -35,6 +35,12 @@ function createShellSetupHandler({ onData, onInput, control, resolve, reject }) 
         settled = true;
         reject(cause);
       },
+      rejectAttach: (cause) => {
+        settled = true;
+        stream?.close?.();
+        control.settle();
+        reject(cause);
+      },
     });
   };
   const onRequestError = (error) => {
