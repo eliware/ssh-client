@@ -1,5 +1,5 @@
-import prepareAuthentication from "./authentication.mjs";
-import prepareHostVerification from "./host-verification.mjs";
+import prepareAuthentication from "./security/authentication.mjs";
+import prepareHostVerification from "./security/host-verification.mjs";
 
 async function prepareSecurity(options) {
   const verifier = prepareHostVerification(options);

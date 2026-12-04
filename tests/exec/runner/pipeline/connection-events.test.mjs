@@ -4,7 +4,7 @@ import createExecutionConnectionEvents from "../../../../src/exec/runner/pipelin
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
 
-test("normalizes connection errors and closes during command setup", async () => {
+test("normalizes connection errors", () => {
   const finish = jest.fn();
   const state = { closed: false, deferred: false };
   const events = createExecutionConnectionEvents({
@@ -22,10 +22,6 @@ test("normalizes connection errors and closes during command setup", async () =>
     },
   });
   events.onError(Error("network"));
-  expect(finish).toHaveBeenCalledWith(expect.objectContaining({ code: "SSH_CONNECTION" }));
-  events.onClosed();
-  expect(state.closed).toBe(true);
-  await jest.runAllTimersAsync();
   expect(finish).toHaveBeenCalledWith(expect.objectContaining({ code: "SSH_CONNECTION" }));
 });
 

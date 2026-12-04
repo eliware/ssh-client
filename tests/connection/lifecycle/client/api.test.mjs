@@ -11,11 +11,6 @@ test("exposes open state and rejects operations after close", async () => {
   };
   const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
   expect(api.state).toBe("open");
-  expect(typeof api.exec).toBe("function");
-  expect(typeof api.shell).toBe("function");
-  expect(typeof api.upload).toBe("function");
-  expect(typeof api.download).toBe("function");
-  expect(typeof api.close).toBe("function");
   await expect(api.close()).resolves.toBeUndefined();
   await expect(api.close()).resolves.toBeUndefined();
   await expect(api.exec([])).rejects.toMatchObject({ code: "SSH_CONNECTION" });

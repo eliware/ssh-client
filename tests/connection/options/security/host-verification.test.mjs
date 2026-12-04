@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import prepareHostVerification from "../../../src/connection/options/host-verification.mjs";
+import prepareHostVerification from "../../../../src/connection/options/security/host-verification.mjs";
 
 test("uses the configured known-host source for the default verifier", async () => {
   jest.useFakeTimers();
