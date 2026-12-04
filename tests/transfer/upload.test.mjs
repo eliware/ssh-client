@@ -12,3 +12,7 @@ test("starts an upload with a valid options object", async () => {
     ),
   ).resolves.toBeUndefined();
 });
+
+test("rejects upload options without required paths", async () => {
+  await expect(upload({}, {})).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
+});

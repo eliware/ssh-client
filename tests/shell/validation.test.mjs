@@ -25,7 +25,12 @@ test("passes terminal settings through the reusable connection API", async () =>
       });
     }
   }
-  const api = await connect({ host: "router", privateKey: "KEY", ClientClass: PtyShell });
+  const api = await connect({
+    host: "router",
+    privateKey: "KEY",
+    hostVerifier: () => true,
+    ClientClass: PtyShell,
+  });
   await api.shell({ term: "xterm", cols: 160, rows: 48 });
   expect(transport.pty).toEqual({ term: "xterm", cols: 160, rows: 48 });
   await api.close();
@@ -61,7 +66,12 @@ test("completes a connected shell stream", async () => {
       });
     }
   }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: ShellClient });
+  const client = await connect({
+    host: "router",
+    privateKey: "KEY",
+    hostVerifier: () => true,
+    ClientClass: ShellClient,
+  });
   const session = await client.shell();
 
   await expect(session.completion).resolves.toMatchObject({ code: 0 });

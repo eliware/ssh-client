@@ -33,7 +33,6 @@ function prepareConnectionSecurity(options, defaultClient) {
     knownHostsPath,
     hostCaPath,
     requireVerification: true,
-    clientIsDefault: ClientClass === defaultClient,
   });
 }
 

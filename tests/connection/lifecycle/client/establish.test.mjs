@@ -7,6 +7,7 @@ test("rejects when client construction throws", async () => {
     connect({
       host: "router",
       privateKey: "KEY",
+      hostVerifier: () => true,
       ClientClass: class {
         constructor() {
           throw Error("construct");
@@ -21,6 +22,7 @@ test("normalizes null thrown by the transport constructor", async () => {
     connect({
       host: "router",
       privateKey: "KEY",
+      hostVerifier: () => true,
       ClientClass: class {
         constructor() {
           throw null;

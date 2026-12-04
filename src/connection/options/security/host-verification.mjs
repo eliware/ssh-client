@@ -7,7 +7,6 @@ function prepareHostVerification(options) {
     knownHosts: options.knownHosts,
     knownHostsPath: options.knownHostsPath,
     hostCaPath: options.hostCaPath,
-    clientIsDefault: options.clientIsDefault,
     requireVerification: options.requireVerification,
   });
   return prepareHostVerifier(options);

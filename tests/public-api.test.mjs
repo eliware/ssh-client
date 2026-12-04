@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
+import ssh2 from "@eliware/ssh2";
 import {
   SshError,
   loadKey,
@@ -20,6 +21,16 @@ test("exports the public API and rejects missing operation options", async () =>
     await expect(operation()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
   for (const operation of [upload, download])
     await expect(operation(null)).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
+});
+
+test("creates a working public host verifier with default SSH utilities", async () => {
+  expect(createHostVerifier()(Buffer.alloc(0))).toBe(false);
+  const keys = ssh2.utils.generateKeyPairSync("ed25519");
+  const parsed = ssh2.utils.parseKey(keys.public);
+  const key = parsed.getPublicSSH();
+  const record = `router ${parsed.type} ${key.toString("base64")}`;
+  const verify = createHostVerifier({ host: "router", knownHosts: record });
+  await expect(verify(key)).resolves.toBe(true);
 });
 
 test("rejects invalid transfer paths through the public API", async () => {
@@ -61,6 +72,7 @@ test("injects a logger and writes records without credentials or command text", 
   const connection = await connect({
     host: "router",
     privateKey: "private-secret",
+    hostVerifier: () => true,
     ClientClass: Client,
     logger,
   });
@@ -120,6 +132,7 @@ test("logs one-shot file copies through the public API", async () => {
   const options = {
     host: "router",
     privateKey: "private-secret",
+    hostVerifier: () => true,
     ClientClass: Client,
     logger,
   };

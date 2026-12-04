@@ -5,10 +5,10 @@ test("rejects non-function host verifiers", () => {
   expect(() => validateHostVerificationPolicy({ hostVerifier: "invalid" })).toThrow("hostVerifier");
 });
 
-test("requires a trust source for the default client when required", () => {
-  expect(() =>
-    validateHostVerificationPolicy({ clientIsDefault: true, requireVerification: true }),
-  ).toThrow("host verification");
+test("requires a trust source when verification is required", () => {
+  expect(() => validateHostVerificationPolicy({ requireVerification: true })).toThrow(
+    "host verification",
+  );
 });
 
 test.each([
@@ -20,20 +20,17 @@ test.each([
   expect(() =>
     validateHostVerificationPolicy({
       ...source,
-      clientIsDefault: true,
       requireVerification: true,
     }),
   ).not.toThrow();
 });
 
-test("does not require a built-in trust source for custom clients", () => {
-  expect(() =>
-    validateHostVerificationPolicy({ clientIsDefault: false, requireVerification: true }),
-  ).not.toThrow();
+test("requires a trust source for custom clients", () => {
+  expect(() => validateHostVerificationPolicy({ requireVerification: true })).toThrow(
+    "host verification",
+  );
 });
 
 test("does not require trust when verification is optional", () => {
-  expect(() =>
-    validateHostVerificationPolicy({ clientIsDefault: true, requireVerification: false }),
-  ).not.toThrow();
+  expect(() => validateHostVerificationPolicy({ requireVerification: false })).not.toThrow();
 });

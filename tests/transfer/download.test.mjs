@@ -12,3 +12,7 @@ test("starts a download with a valid options object", async () => {
     ),
   ).resolves.toBeUndefined();
 });
+
+test("rejects download options without required paths", async () => {
+  await expect(download({}, {})).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
+});

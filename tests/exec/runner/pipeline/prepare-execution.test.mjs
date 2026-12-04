@@ -30,6 +30,7 @@ test("rejects when cancellation arrives during preparation", async () => {
       host: "router",
       commands: [],
       privateKey: "KEY",
+      hostVerifier: () => true,
       ClientClass: class {},
       signal,
     }),

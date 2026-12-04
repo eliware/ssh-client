@@ -28,6 +28,7 @@ test("logs a one-shot command without credentials or command text", async () => 
     sshExec({
       host: "router",
       privateKey: "private-secret",
+      hostVerifier: () => true,
       commands: ["echo command-secret"],
       ClientClass: Client,
       logger,

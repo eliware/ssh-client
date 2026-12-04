@@ -126,6 +126,7 @@ test("reports a remote command timeout through the execution pipeline", async ()
       host: "x",
       commands: ["hang"],
       privateKey: "KEY",
+      hostVerifier: () => true,
       commandTimeout: 1,
       ClientClass: Client,
     }),

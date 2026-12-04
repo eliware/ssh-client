@@ -30,6 +30,7 @@ test("cancels after the command has started", async () => {
     host: "x",
     commands: ["x"],
     password: "secret",
+    hostVerifier: () => true,
     signal: controller.signal,
     ClientClass: PendingClient,
   });

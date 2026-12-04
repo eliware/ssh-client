@@ -45,7 +45,11 @@ test("delegates reusable command operations", async () => {
   await expect(reusableExec(client, {}, [])).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
   const stalled = { on: () => stalled, once: () => stalled, end: () => {} };
   await expect(
-    reusableExec(stalled, { host: "router", privateKey: "KEY", connectTimeout: 1 }, ["true"]),
+    reusableExec(
+      stalled,
+      { host: "router", privateKey: "KEY", hostVerifier: () => true, connectTimeout: 1 },
+      ["true"],
+    ),
   ).rejects.toMatchObject({ code: "SSH_TIMEOUT" });
 });
 
@@ -69,7 +73,7 @@ test("removes connection listeners after reusable exec success and failure", asy
   }
 
   const client = new ReusableClient();
-  const options = { host: "router", privateKey: "KEY" };
+  const options = { host: "router", privateKey: "KEY", hostVerifier: () => true };
   await reusableExec(client, options, ["one"]);
   expect(client.listenerCount("ready")).toBe(0);
   expect(client.listenerCount("error")).toBe(0);
@@ -110,6 +114,7 @@ test("keeps reusable transport alive after command timeout", async () => {
       host: "x",
       commands: ["x"],
       privateKey: "KEY",
+      hostVerifier: () => true,
       keepAlive: true,
       timeout: 1,
       ClientClass: ReusableTimeoutClient,
@@ -138,8 +143,12 @@ test("removes transport listeners after each reusable command", async () => {
     }
   }
   const client = new ReusableClient();
-  await reusableExec(client, { host: "router", privateKey: "KEY" }, ["one"]);
-  await reusableExec(client, { host: "router", privateKey: "KEY" }, ["two"]);
+  await reusableExec(client, { host: "router", privateKey: "KEY", hostVerifier: () => true }, [
+    "one",
+  ]);
+  await reusableExec(client, { host: "router", privateKey: "KEY", hostVerifier: () => true }, [
+    "two",
+  ]);
   expect(client.listenerCount("ready")).toBe(0);
   expect(client.listenerCount("error")).toBe(0);
   expect(client.listenerCount("end")).toBe(0);

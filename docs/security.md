@@ -3,9 +3,9 @@
 ## Verify every host
 
 Set `knownHosts`, `knownHostsPath`, `hostCaPath`, or `hostVerifier`.
-The default SSH client rejects a connection without a host verification option.
+The client rejects a connection without a host verification option.
 Do not accept a host key from an untrusted source.
-Set one verification option for each connection that uses the default SSH client.
+Set one verification option for each connection.
 
 ## Use known-host records
 

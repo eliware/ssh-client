@@ -67,6 +67,7 @@ test("forwards environment requests without shell fallback", async () => {
       commands: ["env"],
       env: { TEST_VALUE: "yes" },
       privateKey: "KEY",
+      hostVerifier: () => true,
       ClientClass: EnvironmentClient,
     }),
   ).resolves.toHaveLength(1);

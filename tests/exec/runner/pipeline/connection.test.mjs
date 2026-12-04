@@ -72,6 +72,7 @@ test("aborts an active connection", async () => {
     host: "router",
     commands: ["true"],
     privateKey: "KEY",
+    hostVerifier: () => true,
     signal: controller.signal,
     ClientClass: PendingClient,
   });
@@ -94,6 +95,7 @@ test("reports an execution connection timeout", async () => {
       host: "router",
       commands: [],
       privateKey: "KEY",
+      hostVerifier: () => true,
       connectTimeout: 5,
       ClientClass: PendingClient,
     });
@@ -121,6 +123,12 @@ test("starts the shared connection timeout", () => {
 
 test("rejects when execution transport setup throws", async () => {
   await expect(
-    sshExec({ host: "router", commands: [], privateKey: "KEY", ClientClass: class {} }),
+    sshExec({
+      host: "router",
+      commands: [],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: class {},
+    }),
   ).rejects.toMatchObject({ code: "SSH_CONNECTION" });
 });

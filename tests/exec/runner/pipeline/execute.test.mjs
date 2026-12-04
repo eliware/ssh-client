@@ -1,6 +1,9 @@
 import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
+import outputBranches from "../../../../test-fixtures/exec/runner/pipeline/output-branches.mjs";
 import sshExec from "../../../../src/exec/runner/pipeline/execute.mjs";
+
+const trustedHost = { hostVerifier: () => true };
 
 test("maps pipeline output and result metadata", async () => {
   class OutputClient {
@@ -39,6 +42,7 @@ test("maps pipeline output and result metadata", async () => {
       host: "x",
       commands: ["run"],
       privateKey: "KEY",
+      ...trustedHost,
       maxOutput: 3,
       ClientClass: OutputClient,
     }),
@@ -77,7 +81,13 @@ test("returns output from a mocked SSH command", async () => {
     }
   }
   await expect(
-    sshExec({ host: "router", commands: ["true"], privateKey: "KEY", ClientClass: Client }),
+    sshExec({
+      host: "router",
+      commands: ["true"],
+      privateKey: "KEY",
+      ...trustedHost,
+      ClientClass: Client,
+    }),
   ).resolves.toMatchObject([{ stdout: "ok", code: 0 }]);
 });
 
@@ -116,6 +126,7 @@ test("caps pipeline output at maxOutput", async () => {
     host: "x",
     commands: ["out"],
     privateKey: "KEY",
+    ...trustedHost,
     maxOutput: 4,
     ClientClass: ClientMock,
   });
@@ -145,73 +156,14 @@ test("returns a partial result when the output limit closes a silent channel", a
     host: "x",
     commands: ["out"],
     privateKey: "KEY",
+    ...trustedHost,
     maxOutput: 4,
     ClientClass: ClientMock,
   });
   expect(result).toMatchObject({ stdout: "1234", truncated: true, code: null });
 });
 
-test("covers channel output limits and stderr failures", async () => {
-  jest.useFakeTimers();
-  try {
-    let streamHandlers;
-    let stderrHandlers;
-    let callback;
-    class BranchClient {
-      on(event, fn) {
-        this.handlers ??= {};
-        this.handlers[event] = fn;
-        return this;
-      }
-      connect() {
-        this.handlers.ready();
-      }
-      end() {}
-      exec(_, cb) {
-        callback = cb;
-        streamHandlers = {};
-        stderrHandlers = {};
-        cb(null, {
-          on(event, fn) {
-            streamHandlers[event] = fn;
-            return this;
-          },
-          stderr: {
-            on(event, fn) {
-              stderrHandlers[event] = fn;
-              return this;
-            },
-          },
-          close: jest.fn(),
-        });
-      }
-    }
-    const running = sshExec({
-      host: "x",
-      commands: ["x"],
-      privateKey: "KEY",
-      maxOutput: 1,
-      ClientClass: BranchClient,
-    });
-    await jest.runAllTimersAsync();
-    streamHandlers.data(Buffer.from("x"));
-    streamHandlers.data(Buffer.from("late"));
-    streamHandlers.close();
-    await expect(running).resolves.toMatchObject([{ truncated: true }]);
-    const failed = sshExec({
-      host: "x",
-      commands: ["x"],
-      privateKey: "KEY",
-      ClientClass: BranchClient,
-    });
-    await jest.runAllTimersAsync();
-    stderrHandlers.error({});
-    await expect(failed).rejects.toMatchObject({ code: "SSH_EXEC" });
-    callback?.(null, { close: jest.fn() });
-  } finally {
-    jest.useRealTimers();
-  }
-});
+test("covers channel output limits and stderr failures", outputBranches);
 
 test("loads a private key path for an execution", async () => {
   const fsLib = { readFile: jest.fn().mockResolvedValue("KEY") };
@@ -230,6 +182,7 @@ test("loads a private key path for an execution", async () => {
       host: "router",
       commands: [],
       privateKeyPath: "/key",
+      ...trustedHost,
       fsLib,
       ClientClass: Client,
     }),
@@ -239,7 +192,7 @@ test("loads a private key path for an execution", async () => {
 
 test("covers connection errors and cleanup failures through execution", async () => {
   const execute = (ClientClass, commands = []) =>
-    sshExec({ host: "x", commands, privateKey: "KEY", ClientClass });
+    sshExec({ host: "x", commands, privateKey: "KEY", ...trustedHost, ClientClass });
   class FailingClient {
     on(event, fn) {
       this.handlers ??= {};
@@ -287,6 +240,7 @@ test("covers connection errors and cleanup failures through execution", async ()
       host: "x",
       commands: [],
       privateKey: "KEY",
+      ...trustedHost,
       ClientClass: class extends CleanupClient {
         constructor() {
           super();

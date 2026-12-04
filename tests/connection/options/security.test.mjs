@@ -21,9 +21,14 @@ test("prepares security for a custom client class", async () => {
   class DefaultClient {}
   class CustomClient {}
   const security = await prepareConnectionSecurity(
-    { host: "router", privateKey: "KEY", ClientClass: CustomClient },
+    {
+      host: "router",
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: CustomClient,
+    },
     DefaultClient,
   );
   expect(security.key).toBe("KEY");
-  expect(security.verifier).toBeUndefined();
+  expect(security.verifier).toEqual(expect.any(Function));
 });

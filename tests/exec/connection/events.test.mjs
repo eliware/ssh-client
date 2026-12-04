@@ -48,7 +48,13 @@ test("handles settled stream and transport events", async () => {
     }
   }
   await expect(
-    sshExec({ host: "x", commands: ["x"], privateKey: "KEY", ClientClass: CompletedClient }),
+    sshExec({
+      host: "x",
+      commands: ["x"],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: CompletedClient,
+    }),
   ).resolves.toHaveLength(1);
   error?.(Error("late stream error"));
   let connection;
@@ -67,7 +73,13 @@ test("handles settled stream and transport events", async () => {
     end() {}
   }
   await expect(
-    sshExec({ host: "x", commands: [], privateKey: "KEY", ClientClass: SettledClient }),
+    sshExec({
+      host: "x",
+      commands: [],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: SettledClient,
+    }),
   ).resolves.toEqual([]);
   connection.handlers.error({ level: "other", message: "late" });
   class NeverReady {
@@ -82,6 +94,7 @@ test("handles settled stream and transport events", async () => {
       host: "x",
       commands: [],
       privateKey: "KEY",
+      hostVerifier: () => true,
       connectTimeout: 1,
       ClientClass: NeverReady,
     }),
@@ -100,7 +113,13 @@ test("ignores duplicate ready notifications and destroys failed cleanup", async 
     end() {}
   }
   await expect(
-    sshExec({ host: "x", commands: [], privateKey: "KEY", ClientClass: DuplicateReady }),
+    sshExec({
+      host: "x",
+      commands: [],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: DuplicateReady,
+    }),
   ).resolves.toEqual([]);
   class FailedCleanup {
     on(event, fn) {
@@ -119,7 +138,13 @@ test("ignores duplicate ready notifications and destroys failed cleanup", async 
     }
   }
   await expect(
-    sshExec({ host: "x", commands: ["x"], privateKey: "KEY", ClientClass: FailedCleanup }),
+    sshExec({
+      host: "x",
+      commands: ["x"],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: FailedCleanup,
+    }),
   ).rejects.toMatchObject({ code: "SSH_EXEC" });
 });
 test("ends the transport when execution fails before cleanup", async () => {
@@ -142,6 +167,7 @@ test("ends the transport when execution fails before cleanup", async () => {
       host: "x",
       commands: ["x"],
       privateKey: "KEY",
+      hostVerifier: () => true,
       keepAlive: false,
       ClientClass: class extends ErrorClient {
         constructor() {
@@ -170,6 +196,12 @@ test("ignores a repeated connection close after settlement", async () => {
     }
   }
   await expect(
-    sshExec({ host: "x", commands: ["x"], privateKey: "KEY", ClientClass: DoubleClose }),
+    sshExec({
+      host: "x",
+      commands: ["x"],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      ClientClass: DoubleClose,
+    }),
   ).rejects.toMatchObject({ code: "SSH_CONNECTION" });
 });

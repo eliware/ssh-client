@@ -9,6 +9,7 @@ test("rejects aborted execution during option preparation", async () => {
       host: "router",
       commands: [],
       privateKey: "KEY",
+      hostVerifier: () => true,
       signal: controller.signal,
       ClientClass: class {},
     }),

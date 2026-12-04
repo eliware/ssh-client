@@ -21,7 +21,12 @@ test("rejects missing connection options and opens a reusable client", async () 
       this.handlers.close?.();
     }
   }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: Client });
+  const client = await connect({
+    host: "router",
+    privateKey: "KEY",
+    hostVerifier: () => true,
+    ClientClass: Client,
+  });
   expect(client.state).toBe("open");
   await client.close();
   expect(client.state).toBe("closed");
@@ -68,7 +73,12 @@ test("executes a command through the reusable connection adapter", async () => {
       });
     }
   }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: Client });
+  const client = await connect({
+    host: "router",
+    privateKey: "KEY",
+    hostVerifier: () => true,
+    ClientClass: Client,
+  });
   await expect(client.exec(["true"], { timeout: 100 })).resolves.toHaveLength(1);
   await client.close();
 });
@@ -86,7 +96,12 @@ test("rejects close when the transport emits a shutdown error", async () => {
       this.handlers.error(Error("shutdown"));
     }
   }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: ErrorOnClose });
+  const client = await connect({
+    host: "router",
+    privateKey: "KEY",
+    hostVerifier: () => true,
+    ClientClass: ErrorOnClose,
+  });
   await expect(client.close()).rejects.toMatchObject({ code: "SSH_CONNECTION" });
   expect(client.state).toBe("closed");
 });
@@ -100,7 +115,12 @@ test("forces close fallback when destroy is unavailable", async () => {
     connect() {}
     end() {}
   }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: StuckClient });
+  const client = await connect({
+    host: "router",
+    privateKey: "KEY",
+    hostVerifier: () => true,
+    ClientClass: StuckClient,
+  });
   await expect(client.close()).resolves.toBeUndefined();
   expect(client.state).toBe("closed");
 });

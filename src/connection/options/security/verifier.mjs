@@ -13,12 +13,9 @@ function prepareHostVerifier({
   knownHosts,
   knownHostsPath,
   hostCaPath,
-  clientIsDefault,
   fsLib = fs,
   homedirFn = homedir,
 }) {
-  if (!clientIsDefault && !hostVerifier && !knownHosts && !knownHostsPath && !hostCaPath)
-    return undefined;
   return adaptHostVerifier(
     hostVerifier ||
       createHostVerifier({
