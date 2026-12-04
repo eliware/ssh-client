@@ -14,7 +14,7 @@ export type {
 } from "./exec/runner/pipeline/execute.js";
 export type { DownloadOptions } from "./transfer/download.js";
 export type { UploadOptions } from "./transfer/upload.js";
-export { SshError } from "./errors.js";
+export { SshError } from "./errors/ssh-error.js";
 
 export declare function sshExec(options: SshExecOptions): Promise<SshExecResult[]>;
 export declare function connect(options: SshConnectionOptions): Promise<SshConnection>;

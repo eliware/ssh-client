@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 export default function normalizeTransferError(operation, error) {
   if (error instanceof SshError) return error;

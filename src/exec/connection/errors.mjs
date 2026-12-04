@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 function connectionError(error) {
   const code =

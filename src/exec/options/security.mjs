@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 import prepareConnectionSecurity from "../../connection/options/prepare-connection-security.mjs";
 
 async function prepareExecutionSecurity(options, defaultClient) {

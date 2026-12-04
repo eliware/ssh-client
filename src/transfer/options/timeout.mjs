@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 function validateTransferTimeout(config, operation) {
   if (!Number.isFinite(config.timeout ?? 0) || (config.timeout ?? 0) < 0)

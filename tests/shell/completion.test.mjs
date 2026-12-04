@@ -1,6 +1,6 @@
 import { expect, test, jest } from "@jest/globals";
 import completeShellSetup from "../../src/shell/completion.mjs";
-import SshError from "../../src/errors.mjs";
+import SshError from "../../src/errors/ssh-error.mjs";
 
 test("completes successful and failed shell setup", () => {
   const values = [];

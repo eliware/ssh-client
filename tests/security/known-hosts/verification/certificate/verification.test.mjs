@@ -1,5 +1,12 @@
 import { expect, jest, test } from "@jest/globals";
+import { homedir } from "node:os";
+import ssh2 from "@eliware/ssh2";
 import verifyCertificate from "../../../../../src/security/known-hosts/verification/certificate/verification.mjs";
+import createHostVerifier from "../../../../../src/security/known-hosts/verification/verifier.mjs";
+
+const actualFs = jest.requireActual("node:fs").promises;
+jest.unstable_mockModule("node:fs", () => ({ promises: actualFs }));
+const { promises: fs } = await import("node:fs");
 
 const wireString = (value) => {
   const bytes = Buffer.from(value);
@@ -136,4 +143,26 @@ test("rejects a certificate signature from an incompatible CA type", () => {
 test("accepts an unlimited certificate end time and default clock", () => {
   const cert = validCertificate("ssh-ed25519", { before: 0xffffffffffffffffn });
   expect(verifyCertificate(cert, "ca", { parseKey: () => createCa() }, ["router"])).toBe(true);
+});
+
+test("checks a configured host certificate against its CA", async () => {
+  const certificatePath = process.env.SSH_CLIENT_INTEGRATION_CERT;
+  const caPath = process.env.SSH_CLIENT_INTEGRATION_CA;
+  const host = process.env.SSH_CLIENT_INTEGRATION_HOST;
+  if (!certificatePath || !caPath || !host) return;
+
+  const encoded = (await fs.readFile(certificatePath, "utf8")).trim().split(/\s+/)[1];
+  const valid = Buffer.from(encoded, "base64");
+  const invalid = Buffer.from(valid);
+  invalid[invalid.length - 1] ^= 1;
+  const verify = createHostVerifier({
+    host,
+    port: Number(process.env.SSH_CLIENT_INTEGRATION_PORT || 22),
+    hostCaPath: caPath,
+    fsLib: fs,
+    homedirFn: homedir,
+    utils: ssh2.utils,
+  });
+  await expect(verify(valid)).resolves.toBe(true);
+  await expect(verify(invalid)).resolves.toBe(false);
 });

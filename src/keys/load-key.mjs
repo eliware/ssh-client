@@ -1,4 +1,4 @@
-import SshError from "../errors.mjs";
+import SshError from "../errors/ssh-error.mjs";
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
 import readKeyFile from "./read-key-file.mjs";

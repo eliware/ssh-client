@@ -1,4 +1,4 @@
-import SshError from "../../../errors.mjs";
+import SshError from "../../../errors/ssh-error.mjs";
 import completeExecution from "./completion.mjs";
 import createExecutionEvents from "./create-execution/events.mjs";
 import createExecutionReadiness from "./create-execution/readiness.mjs";

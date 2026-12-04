@@ -1,4 +1,4 @@
-import SshError from "../errors.mjs";
+import SshError from "../errors/ssh-error.mjs";
 
 export default function validateShellTimeout(timeout) {
   if (!Number.isFinite(timeout) || timeout < 0)

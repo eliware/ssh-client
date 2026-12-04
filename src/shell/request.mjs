@@ -1,4 +1,4 @@
-import SshError from "../errors.mjs";
+import SshError from "../errors/ssh-error.mjs";
 
 function requestShell(client, ptyOptions, onResult, onError) {
   try {

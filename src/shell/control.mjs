@@ -1,4 +1,4 @@
-import SshError from "../errors.mjs";
+import SshError from "../errors/ssh-error.mjs";
 import attachShellCancellation from "./lifecycle/cancellation.mjs";
 import clearShellControl from "./lifecycle/cleanup.mjs";
 import startShellTimeout from "./lifecycle/timeout.mjs";

@@ -1,4 +1,4 @@
-import createErrorContext from "./errors/context.mjs";
+import createErrorContext from "./context.mjs";
 
 class SshError extends Error {
   constructor(message, code, cause, context = {}) {

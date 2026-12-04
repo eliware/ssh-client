@@ -1,4 +1,4 @@
-import SshError from "../errors.mjs";
+import SshError from "../errors/ssh-error.mjs";
 
 function completeShellSetup({ error, stream, settled, stop, attach, resolve, reject }) {
   if (settled()) {

@@ -1,11 +1,7 @@
-import SshError from "../../errors.mjs";
+import validateCmdEnvironment from "./cmd-validation.mjs";
 
 function renderCmdEnvironment(command, entries) {
-  if (entries.some(([, value]) => /[%!]/.test(String(value))))
-    throw new SshError(
-      "cmd environment values cannot contain expansion characters",
-      "SSH_INVALID_OPTIONS",
-    );
+  validateCmdEnvironment(entries);
   return `${entries.map(([key, value]) => `set "${key}=${String(value).replaceAll('"', '""')}"`).join(" && ")} && ${command}`;
 }
 

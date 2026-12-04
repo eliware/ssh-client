@@ -1,4 +1,4 @@
-import SshError from "../../../errors.mjs";
+import SshError from "../../../errors/ssh-error.mjs";
 
 function validateShellSettings(cwd, envFallback) {
   if (cwd !== undefined && (typeof cwd !== "string" || !/^[A-Za-z0-9_ ./\\:-]+$/.test(cwd)))

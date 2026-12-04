@@ -1,4 +1,4 @@
-import SshError from "../../../errors.mjs";
+import SshError from "../../../errors/ssh-error.mjs";
 import attachConnectionEvents from "../../connection/events.mjs";
 import startConnectionTimeout from "../../connection/timeout.mjs";
 import createExecutionClient from "./connection/create-execution-client.mjs";

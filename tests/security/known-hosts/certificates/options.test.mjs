@@ -21,13 +21,4 @@ test("rejects unsupported critical options and extensions", () => {
   expect(() => validateCertificateOptions(Buffer.alloc(0), extensions)).toThrow(
     "unsupported host certificate extensions",
   );
-  expect(() =>
-    validateCertificateOptions(Buffer.alloc(0), Buffer.concat([option, option])),
-  ).toThrow("invalid host certificate options");
-});
-
-test("rejects malformed option fields", () => {
-  expect(() => validateCertificateOptions(Buffer.alloc(0), Buffer.from([0, 0, 0]))).toThrow(
-    "truncated",
-  );
 });

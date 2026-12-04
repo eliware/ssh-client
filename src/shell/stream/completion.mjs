@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 import cleanupShellStreamOnError from "./error-cleanup.mjs";
 export default function createStreamCompletion(stream, closeStream) {
   if (typeof stream.once !== "function") return Promise.resolve({ code: null });

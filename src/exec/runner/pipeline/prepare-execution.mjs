@@ -1,4 +1,4 @@
-import SshError from "../../../errors.mjs";
+import SshError from "../../../errors/ssh-error.mjs";
 import prepareExecution from "./options.mjs";
 
 async function prepareExecutionWithCancellation(options) {

@@ -1,4 +1,4 @@
-import SshError from "../../../../errors.mjs";
+import SshError from "../../../../errors/ssh-error.mjs";
 import prepareExecutionSecurity from "../../../options/security.mjs";
 import validateOptions from "../../../options/validation.mjs";
 import validateExecutionMode from "../../../options/mode.mjs";

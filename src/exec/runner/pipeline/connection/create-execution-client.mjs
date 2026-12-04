@@ -1,4 +1,4 @@
-import SshError from "../../../../errors.mjs";
+import SshError from "../../../../errors/ssh-error.mjs";
 import createClient from "../../../../connection/transport/create-client.mjs";
 import resolveClientClass from "../transport.mjs";
 

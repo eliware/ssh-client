@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 function createCleanupError(operation, cause) {
   return new SshError(`${operation} session close failed`, "SSH_SFTP", cause, {

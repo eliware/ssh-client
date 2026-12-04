@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 export default function cancellationError(operation) {
   return new SshError(`${operation} cancelled`, "SSH_CANCELLED", undefined, {

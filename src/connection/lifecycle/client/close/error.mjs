@@ -1,4 +1,4 @@
-import SshError from "../../../../errors.mjs";
+import SshError from "../../../../errors/ssh-error.mjs";
 
 function createConnectionCloseError(error) {
   return new SshError("SSH connection close failed", "SSH_CONNECTION", error, {

@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 import defaultConnectionPort from "./defaults.mjs";
 import validateConnectionLimits from "./limits.mjs";
 

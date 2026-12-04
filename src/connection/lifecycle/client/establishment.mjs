@@ -1,4 +1,4 @@
-import SshError from "../../../errors.mjs";
+import SshError from "../../../errors/ssh-error.mjs";
 import attachEstablishmentListeners from "../establishment-listeners.mjs";
 import startConnectionLifecycleTimeout from "../timeout.mjs";
 import stopClient from "../../../connection/transport/stop-client.mjs";

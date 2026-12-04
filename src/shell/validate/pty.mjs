@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 export default function validateShellPty({ term, cols, rows }) {
   if (term !== undefined && (typeof term !== "string" || !term.trim()))

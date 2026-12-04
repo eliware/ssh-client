@@ -1,4 +1,4 @@
-import SshError from "../../../../errors.mjs";
+import SshError from "../../../../errors/ssh-error.mjs";
 import stopClient from "../../../../connection/transport/stop-client.mjs";
 
 function startCommandTimeout(context, onTimeout) {

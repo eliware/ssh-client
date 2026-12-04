@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../errors/ssh-error.mjs";
 
 function validateConnectionLimits({ port, connectTimeout }) {
   if (!Number.isInteger(port) || port < 1 || port > 65535)

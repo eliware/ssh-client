@@ -1,4 +1,4 @@
-import SshErrorImpl from "./errors.mjs";
+import SshErrorImpl from "./errors/ssh-error.mjs";
 import loadKeyImpl from "./keys/load-key.mjs";
 import expandPathImpl from "./paths/expand-home-path.mjs";
 import createHostVerifierImpl from "./security/known-hosts/verification/verifier.mjs";
