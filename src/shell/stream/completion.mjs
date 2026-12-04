@@ -11,9 +11,16 @@ export default function createStreamCompletion(stream, closeStream) {
     stream.once("close", (code, signal) => complete({ code: code ?? null, signal }));
     stream.once("end", () => complete({ code: null }));
     stream.once("error", (error) => {
-      if (done) return;
-      done = true;
-      rejectShellStreamError(error, stream, closeStream, reject);
+      rejectShellStreamError(
+        error,
+        stream,
+        closeStream,
+        () => done,
+        () => {
+          done = true;
+        },
+        reject,
+      );
     });
   });
 }

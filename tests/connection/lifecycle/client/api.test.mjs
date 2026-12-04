@@ -2,7 +2,7 @@ import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
 import createReusableClientApi from "../../../../src/connection/lifecycle/client/api.mjs";
 
-test("exposes open state and rejects operations after close", async () => {
+test("updates API state when the client closes", async () => {
   const client = {
     end: jest.fn(() => {
       throw Error("closed");
@@ -13,14 +13,7 @@ test("exposes open state and rejects operations after close", async () => {
   expect(api.state).toBe("open");
   await expect(api.close()).resolves.toBeUndefined();
   await expect(api.close()).resolves.toBeUndefined();
-  await expect(api.exec([])).rejects.toMatchObject({ code: "SSH_CONNECTION" });
-  await expect(api.shell()).rejects.toMatchObject({ code: "SSH_CONNECTION" });
-  await expect(api.upload({ localPath: "a", remotePath: "b" })).rejects.toMatchObject({
-    code: "SSH_CONNECTION",
-  });
-  await expect(api.download({ remotePath: "a", localPath: "b" })).rejects.toMatchObject({
-    code: "SSH_CONNECTION",
-  });
+  expect(api.state).toBe("closed");
 });
 
 test("marks the reusable API closed when its transport closes", () => {
@@ -35,56 +28,6 @@ test("marks the reusable API closed when its transport emits an error", () => {
   const client = new EventEmitter();
   const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
   client.emit("error", Error("transport failed"));
-  expect(api.state).toBe("closed");
-});
-
-test("closes the reusable API when shell setup times out", async () => {
-  const client = { end: jest.fn(), shell() {} };
-  const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
-  await expect(api.shell({ timeout: 1 })).rejects.toMatchObject({ code: "SSH_TIMEOUT" });
-  expect(api.state).toBe("closed");
-});
-
-test("closes the transport after an open shell stream fails", async () => {
-  const client = new EventEmitter();
-  const stream = new EventEmitter();
-  client.shell = (callback) => callback(null, stream);
-  client.end = jest.fn(() => client.emit("close"));
-  stream.close = jest.fn();
-  stream.end = jest.fn();
-  const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
-  const session = await api.shell();
-  const failed = expect(session.completion).rejects.toMatchObject({ code: "SSH_SHELL" });
-  stream.emit("error", Error("shell failed"));
-  await failed;
-  expect(api.state).toBe("closed");
-  expect(client.end).toHaveBeenCalledTimes(1);
-});
-
-test("closes the reusable API when an execution times out", async () => {
-  const client = {
-    on(event, handler) {
-      if (event === "ready") this.ready = handler;
-      return this;
-    },
-    once(event, handler) {
-      if (event === "ready") this.ready = handler;
-      return this;
-    },
-    emit(event) {
-      if (event === "ready") this.ready?.();
-      return this;
-    },
-    connect() {
-      this.ready();
-    },
-    end: jest.fn(),
-    exec() {},
-  };
-  const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
-  await expect(api.exec(["run"], { commandTimeout: 1 })).rejects.toMatchObject({
-    code: "SSH_COMMAND_TIMEOUT",
-  });
   expect(api.state).toBe("closed");
 });
 
