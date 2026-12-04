@@ -1,6 +1,6 @@
 import SshError from "../../../errors/ssh-error.mjs";
 import attachConnectionEvents from "../../connection/events.mjs";
-import startConnectionTimeout from "../../connection/timeout.mjs";
+import startConnectionTimeout from "../../../connection/lifecycle/timeout.mjs";
 import createExecutionClient from "./connection/create-execution-client.mjs";
 
 function startExecutionConnection(config, handlers) {

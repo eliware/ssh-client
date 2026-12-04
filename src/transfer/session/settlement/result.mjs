@@ -1,4 +1,4 @@
-import createCleanupError from "../cleanup-error.mjs";
+import selectTransferError from "./cleanup-error.mjs";
 
 function finishTransferResult({
   operation,
@@ -9,7 +9,7 @@ function finishTransferResult({
   resolve,
   reject,
 }) {
-  const finalError = !error && closeError ? createCleanupError(operation, closeError) : error;
+  const finalError = selectTransferError(operation, error, closeError);
   if (!finalError) resolve(result);
   else reject(normalizeTransferError(operation, finalError));
 }
