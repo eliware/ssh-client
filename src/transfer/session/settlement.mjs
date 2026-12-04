@@ -1,5 +1,5 @@
 import claimTransferSettlement from "./state.mjs";
-import createCleanupError from "./cleanup-error.mjs";
+import finishTransferResult from "./settlement/result.mjs";
 
 function settleTransfer({
   state,
@@ -15,11 +15,16 @@ function settleTransfer({
 }) {
   if (!claimTransferSettlement(state)) return false;
   cleanup();
-  const finish = (closeError) => {
-    const finalError = !error && closeError ? createCleanupError(operation, closeError) : error;
-    if (!finalError) resolve(result);
-    else reject(normalizeTransferError(operation, finalError));
-  };
+  const finish = (closeError) =>
+    finishTransferResult({
+      operation,
+      error,
+      result,
+      closeError,
+      normalizeTransferError,
+      resolve,
+      reject,
+    });
   const closeResult = closeSftp(sftp);
   if (closeResult && typeof closeResult.then === "function")
     Promise.resolve(closeResult).then(() => finish(), finish);

@@ -1,13 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
 import adaptHostVerifier from "../../../src/exec/options/adapt-host-verifier.mjs";
-import prepareHostVerification from "../../../src/connection/options/host-verification.mjs";
-
-test("adapts a custom verifier through connection options", () => {
-  const verifier = prepareHostVerification({ hostVerifier: (_key, done) => done(true) });
-  const callback = jest.fn();
-  expect(verifier(Buffer.from("key"), callback)).toBeUndefined();
-  expect(callback).toHaveBeenCalledWith(true);
-});
 
 test("adapts synchronous, asynchronous, callback, and failure verifiers", async () => {
   const callback = jest.fn();

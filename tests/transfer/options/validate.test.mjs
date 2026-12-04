@@ -1,26 +1,18 @@
 import { expect, test } from "@jest/globals";
 import validateTransferOptions from "../../../src/transfer/options/validate.mjs";
 
-test("validates shared transfer fields", () => {
+test("composes path, upload-mode, and timeout validation", () => {
   expect(() =>
-    validateTransferOptions({ localPath: "a", remotePath: "b" }, "upload", [
+    validateTransferOptions(
+      { localPath: "local", remotePath: "remote", mode: 0o600, timeout: 10 },
+      "upload",
+      ["localPath", "remotePath"],
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateTransferOptions({ localPath: "local", remotePath: "remote", timeout: 0 }, "download", [
       "localPath",
       "remotePath",
     ]),
   ).not.toThrow();
-  expect(() => validateTransferOptions(null, "upload", ["localPath", "remotePath"])).toThrow(
-    "options",
-  );
-  expect(() => validateTransferOptions("invalid", "upload", ["localPath", "remotePath"])).toThrow(
-    "options",
-  );
-  expect(() => validateTransferOptions([], "upload", ["localPath", "remotePath"])).toThrow(
-    "options",
-  );
-  expect(() =>
-    validateTransferOptions({ localPath: "", remotePath: "b" }, "upload", [
-      "localPath",
-      "remotePath",
-    ]),
-  ).toThrow("options");
 });

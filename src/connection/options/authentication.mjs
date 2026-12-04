@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
 import selectAuthenticationKey from "./key-selection.mjs";
+import assembleAuthenticationCredentials from "./credentials.mjs";
 
 async function prepareAuthentication({
   privateKey,
@@ -19,7 +20,7 @@ async function prepareAuthentication({
     fsLib,
     homedirFn,
   });
-  return { key, passphrase, password, agent };
+  return assembleAuthenticationCredentials({ key, passphrase, password, agent });
 }
 
 export default prepareAuthentication;

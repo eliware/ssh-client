@@ -1,4 +1,5 @@
 import SshError from "../../errors.mjs";
+import cleanupShellStreamOnError from "./error-cleanup.mjs";
 export default function createStreamCompletion(stream, closeStream) {
   if (typeof stream.once !== "function") return Promise.resolve({ code: null });
   return new Promise((resolve, reject) => {
@@ -13,10 +14,7 @@ export default function createStreamCompletion(stream, closeStream) {
     stream.once("error", (error) => {
       if (done) return;
       done = true;
-      try {
-        closeStream?.();
-        stream.end?.();
-      } catch {}
+      cleanupShellStreamOnError(stream, closeStream);
       reject(
         new SshError(`SSH shell error: ${error.message || String(error)}`, "SSH_SHELL", error, {
           operation: "shell",
