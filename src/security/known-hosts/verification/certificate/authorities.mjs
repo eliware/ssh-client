@@ -9,7 +9,7 @@ async function verifyCertificateAuthorities(
   const fileAuthorities =
     hostCaPath && certificate ? await readAuthorities(hostCaPath, fsLib, homedirFn, utils) : [];
   return [...authorities, ...fileAuthorities].some((authority) =>
-    verifyCertificate(certificate, authority, utils, [host]),
+    verifyCertificate(certificate, authority, utils, host),
   );
 }
 

@@ -17,13 +17,16 @@ test("rejects close errors and ignores later close events", async () => {
   const events = new Map();
   const client = {
     once: (event, callback) => events.set(event, callback),
-    removeListener() {},
+    removeListener: jest.fn((event) => {
+      if (event === "close") throw Error("remove failed");
+    }),
     end() {},
   };
   const closing = closeConnection(client, () => {});
   events.get("error")(Error("close failed"));
   events.get("close")();
   await expect(closing).rejects.toMatchObject({ code: "SSH_CONNECTION" });
+  expect(client.removeListener).toHaveBeenCalledTimes(3);
 });
 
 test("destroys the client and closes state when listener setup fails", async () => {
@@ -32,7 +35,9 @@ test("destroys the client and closes state when listener setup fails", async () 
     once(event) {
       if (event === "end") throw failure;
     },
-    removeListener() {},
+    removeListener: jest.fn((event) => {
+      if (event === "close") throw Error("remove failed");
+    }),
     end: jest.fn(),
     destroy: jest.fn(),
   };
@@ -43,6 +48,7 @@ test("destroys the client and closes state when listener setup fails", async () 
   });
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(client.end).not.toHaveBeenCalled();
+  expect(client.removeListener).toHaveBeenCalledTimes(3);
   expect(states).toEqual(["closing", "closed"]);
 });
 

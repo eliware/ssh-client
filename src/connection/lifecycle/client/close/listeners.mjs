@@ -13,9 +13,11 @@ function attachCloseEvents(client, finish) {
     ["error", onError],
   ];
   const detach = () => {
-    try {
-      for (const [event, listener] of listeners) client.removeListener?.(event, listener);
-    } catch {}
+    for (const [event, listener] of listeners) {
+      try {
+        client.removeListener?.(event, listener);
+      } catch {}
+    }
   };
   try {
     for (const [event, listener] of listeners) client.once(event, listener);

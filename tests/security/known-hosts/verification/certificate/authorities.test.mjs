@@ -37,5 +37,5 @@ test("checks known and file-based certificate authorities", async () => {
       utils,
     }),
   ).resolves.toBe(false);
-  expect(checkCertificate).toHaveBeenLastCalledWith(certificate, authority, utils, ["router"]);
+  expect(checkCertificate).toHaveBeenLastCalledWith(certificate, authority, utils, "router");
 });

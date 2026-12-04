@@ -2,13 +2,7 @@ import readString from "../../encoding/read/string.mjs";
 import selectCertificateSignaturePolicy from "./signature-policy.mjs";
 
 const MAX_TIME = 0xffffffffffffffffn;
-function verifyCertificate(
-  cert,
-  caText,
-  utils,
-  hosts,
-  now = BigInt(Math.floor(Date.now() / 1000)),
-) {
+function verifyCertificate(cert, caText, utils, host, now = BigInt(Math.floor(Date.now() / 1000))) {
   const ca = utils.parseKey(caText);
   if (!ca?.verify || !ca?.getPublicSSH) return false;
   if (
@@ -18,7 +12,7 @@ function verifyCertificate(
     (cert.before !== MAX_TIME && cert.before <= now)
   )
     return false;
-  if (!hosts.some((host) => cert.principals.includes(host))) return false;
+  if (!cert.principals.includes(host)) return false;
   const algorithm = readString(cert.signature, 0);
   const signature = readString(cert.signature, algorithm.next);
   if (signature.next !== cert.signature.length) return false;
