@@ -6,7 +6,10 @@ function attachCloseEvents(client, finish) {
     safelyDestroy(client);
     finish();
   };
-  const onError = (error) => finish(error);
+  const onError = (error) => {
+    safelyDestroy(client);
+    finish(error);
+  };
   const listeners = [
     ["close", onClose],
     ["end", onEnd],

@@ -13,6 +13,29 @@ test("closeConnection closes its client and updates state", async () => {
   expect(states).toEqual(["closing", "closed"]);
 });
 
+test("settles when an error fires during listener registration", async () => {
+  const events = new Map();
+  const client = {
+    once(event, callback) {
+      events.set(event, callback);
+      if (event === "error") callback(Error("registration error"));
+    },
+    on(event, callback) {
+      events.set(event, callback);
+    },
+    removeListener(event) {
+      events.delete(event);
+    },
+    end: jest.fn(),
+    destroy: jest.fn(),
+  };
+  await expect(closeConnection(client, () => {})).rejects.toMatchObject({
+    cause: expect.objectContaining({ message: "registration error" }),
+  });
+  expect(client.destroy).toHaveBeenCalledTimes(1);
+  expect(client.end).not.toHaveBeenCalled();
+});
+
 test("rejects close errors and ignores later close events", async () => {
   const events = new Map();
   const client = {
@@ -94,7 +117,10 @@ test("closes after the client end method throws", async () => {
   };
   const states = [];
 
-  await expect(closeConnection(client, (state) => states.push(state))).resolves.toBeUndefined();
+  await expect(closeConnection(client, (state) => states.push(state))).rejects.toMatchObject({
+    code: "SSH_CONNECTION",
+    cause: expect.objectContaining({ message: "end failed" }),
+  });
 
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(states).toEqual(["closing", "closed"]);

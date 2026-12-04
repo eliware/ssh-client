@@ -2,7 +2,7 @@ import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
 import createReusableClientApi from "../../../../src/connection/lifecycle/client/api.mjs";
 
-test("updates API state when the client closes", async () => {
+test("reports an end failure after closing the API state", async () => {
   const client = {
     end: jest.fn(() => {
       throw Error("closed");
@@ -11,8 +11,10 @@ test("updates API state when the client closes", async () => {
   };
   const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
   expect(api.state).toBe("open");
-  await expect(api.close()).resolves.toBeUndefined();
-  await expect(api.close()).resolves.toBeUndefined();
+  await expect(api.close()).rejects.toMatchObject({
+    code: "SSH_CONNECTION",
+    cause: expect.objectContaining({ message: "closed" }),
+  });
   expect(api.state).toBe("closed");
 });
 

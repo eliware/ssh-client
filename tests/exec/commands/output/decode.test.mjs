@@ -13,3 +13,21 @@ test("returns an empty string when no valid prefix fits", () => {
   expect(fitBytes(Buffer.from([0xff]), 0.5)).toBe("");
   expect(fitBytes(Buffer.from("value"), Number.NaN)).toBe("");
 });
+
+test("keeps the valid prefix when bytes contain an invalid sequence", () => {
+  expect(fitBytes(Buffer.from([0x61, 0xff]), 2)).toBe("a");
+});
+
+test("returns an empty string when decoding fails for every prefix", () => {
+  const OriginalTextDecoder = globalThis.TextDecoder;
+  globalThis.TextDecoder = class {
+    decode() {
+      throw Error("decode failed");
+    }
+  };
+  try {
+    expect(fitBytes(Buffer.from("value"), 2)).toBe("");
+  } finally {
+    globalThis.TextDecoder = OriginalTextDecoder;
+  }
+});

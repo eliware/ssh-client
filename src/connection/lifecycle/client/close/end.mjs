@@ -3,9 +3,9 @@ import safelyDestroy from "../destroy-fallback.mjs";
 function endClient(client, finish) {
   try {
     client.end();
-  } catch {
+  } catch (error) {
     safelyDestroy(client);
-    finish();
+    finish(error);
     try {
       client.on?.("error", () => {});
     } catch {}

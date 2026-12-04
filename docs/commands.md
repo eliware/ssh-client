@@ -50,14 +50,14 @@ Select a value that matches the remote shell.
 Without `envFallback`, the client sends values through the SSH environment request.
 The SSH server may reject that request.
 
-The `cmd` fallback rejects values with `%` or `!` characters.
+The `cmd` fallback rejects unsafe command characters in values.
 
 ## Limit output
 
 Set `maxOutput` to a positive byte count when you call `sshExec()`.
 The default is `1000000` bytes for each command.
 The client stores no more than this many combined output bytes for each command.
-The client closes a command channel when output reaches the limit.
+The client closes a command channel when output exceeds the limit.
 Check `truncated` before you use incomplete output.
 
 ## Read command results
