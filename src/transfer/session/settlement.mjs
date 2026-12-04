@@ -15,18 +15,29 @@ function settleTransfer({
   reject,
 }) {
   if (!claimTransferSettlement(state)) return false;
-  cleanup();
+  let cleanupError;
+  try {
+    cleanup();
+  } catch (cause) {
+    cleanupError = cause;
+  }
   const finish = (closeError) =>
     finishTransferResult({
       operation,
       error,
       result,
-      closeError,
+      closeError: cleanupError || closeError,
       normalizeTransferError,
       resolve,
       reject,
     });
-  const closeResult = closeSftp(sftp);
+  let closeResult;
+  try {
+    closeResult = closeSftp(sftp);
+  } catch (cause) {
+    finish(cause);
+    return true;
+  }
   dispatchTransferCloseResult(closeResult, finish);
   return true;
 }
