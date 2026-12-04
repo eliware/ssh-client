@@ -1,5 +1,6 @@
 import claimTransferSettlement from "./state.mjs";
 import finishTransferResult from "./settlement/result.mjs";
+import dispatchTransferCloseResult from "./settlement/close-result.mjs";
 
 function settleTransfer({
   state,
@@ -26,9 +27,7 @@ function settleTransfer({
       reject,
     });
   const closeResult = closeSftp(sftp);
-  if (closeResult && typeof closeResult.then === "function")
-    Promise.resolve(closeResult).then(() => finish(), finish);
-  else finish(closeResult);
+  dispatchTransferCloseResult(closeResult, finish);
   return true;
 }
 
