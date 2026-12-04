@@ -39,6 +39,41 @@ test("rejects when connect throws before a ready event", async () => {
   });
 });
 
+test("stops the client when listener setup fails", async () => {
+  const failure = Error("listener setup failed");
+  class ListenerFailureClient extends EventClient {
+    end = jest.fn();
+    once(event, callback) {
+      if (event === "end") throw failure;
+      return super.once(event, callback);
+    }
+  }
+  const client = new ListenerFailureClient();
+  await expect(startClientEstablishment(client, {}, 100)).rejects.toMatchObject({
+    code: "SSH_CONNECTION",
+    cause: failure,
+  });
+  expect(client.end).toHaveBeenCalledTimes(1);
+  expect(client.handlers.size).toBe(1);
+  expect(client.handlers.has("error")).toBe(true);
+  expect(() => client.handlers.get("error")(Error("late error"))).not.toThrow();
+});
+
+test("normalizes listener setup errors without a message", async () => {
+  const client = {
+    once() {
+      throw Error("");
+    },
+    removeListener() {},
+    end: jest.fn(),
+  };
+  await expect(startClientEstablishment(client, {}, 100)).rejects.toMatchObject({
+    code: "SSH_CONNECTION",
+    message: "SSH connection error: Error",
+  });
+  expect(client.end).toHaveBeenCalledTimes(1);
+});
+
 test("ignores synchronous end and close events after ready", async () => {
   class ReadyThenEndClient extends EventClient {
     connect() {
