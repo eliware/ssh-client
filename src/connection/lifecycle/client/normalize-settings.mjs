@@ -1,10 +1,11 @@
 import defaultConnectionPort from "../../options/defaults.mjs";
+import selectConnectionUsername from "../../options/username.mjs";
 
 function normalizeConnectionSettings(options) {
   return {
     host: options.host,
     port: defaultConnectionPort(options.port),
-    username: options.username || process.env.USER || process.env.USERNAME,
+    username: selectConnectionUsername(options.username),
     passphrase: options.passphrase,
     password: options.password,
     agent: options.agent,

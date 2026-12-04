@@ -1,7 +1,8 @@
+import selectConnectionUsername from "../../../../connection/options/username.mjs";
+
 function selectExecutionDefaults(options, defaultClient) {
   const {
     port = 22,
-    username = process.env.USER || process.env.USERNAME,
     ClientClass = defaultClient,
     connectTimeout = 10000,
     commandTimeout: configuredCommandTimeout = 0,
@@ -13,7 +14,7 @@ function selectExecutionDefaults(options, defaultClient) {
   } = options;
   return {
     port,
-    username,
+    username: selectConnectionUsername(options.username),
     ClientClass,
     connectTimeout,
     commandTimeout: timeout === undefined ? configuredCommandTimeout : timeout,

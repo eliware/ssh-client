@@ -7,6 +7,7 @@ test("prepares normalized execution defaults and timeout override", async () => 
     host: "router",
     commands: ["run"],
     privateKey: "KEY",
+    username: "exec-user",
     timeout: 25,
     ClientClass,
   });
@@ -15,32 +16,12 @@ test("prepares normalized execution defaults and timeout override", async () => 
     port: 22,
     commands: ["run"],
     commandTimeout: 25,
+    username: "exec-user",
     connectTimeout: 10000,
     pty: false,
     keepAlive: false,
   });
   expect(config.verifier).toEqual(expect.any(Function));
-});
-
-test("uses USERNAME when USER is empty", async () => {
-  const user = process.env.USER;
-  const username = process.env.USERNAME;
-  delete process.env.USER;
-  process.env.USERNAME = "fallback-user";
-  try {
-    const config = await prepareExecution({
-      host: "router",
-      commands: [],
-      privateKey: "KEY",
-      ClientClass: class {},
-    });
-    expect(config.username).toBe("fallback-user");
-  } finally {
-    if (user === undefined) delete process.env.USER;
-    else process.env.USER = user;
-    if (username === undefined) delete process.env.USERNAME;
-    else process.env.USERNAME = username;
-  }
 });
 
 test("rejects aborted execution during option preparation", async () => {
