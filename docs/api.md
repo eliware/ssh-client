@@ -52,7 +52,7 @@ Read [authentication and connections](connections.md) and [host verification](se
 
 ## Logging
 
-Import `createLogger()` from `@eliware/log`, which this package installs as a dependency.
+Import `createLogger()` from the `@eliware/common/log` entry point.
 Pass the logger as the `logger` option.
 Pass the option to `connect()`, `sshExec()`, `upload()`, or `download()`.
 The connection uses the same logger for `exec()`, `shell()`, `upload()`, and `download()`.
@@ -66,7 +66,7 @@ The logger supports `error`, `warn`, `info`, `http`, `verbose`, `debug`, and `si
 Set the logger level to control which records it writes.
 
 ```js
-import { createLogger } from "@eliware/log";
+import { createLogger } from "@eliware/common/log";
 import { connect } from "@eliware/ssh-client";
 
 const logger = createLogger({ format: "json", level: "info" });

@@ -1,6 +1,6 @@
-import type { LoggerWithConfiguredLevels } from "@eliware/log";
+import type { LoggerWithConfiguredLevels } from "@eliware/common/log";
 
-export type { LoggerWithConfiguredLevels } from "@eliware/log";
+export type { LoggerWithConfiguredLevels } from "@eliware/common/log";
 
 export type HostVerifier = (
   key: Buffer,

@@ -5,6 +5,7 @@
 ### Changed
 
 - Update the package to use Eliware Test 17 and its current repository validation rules.
+- Use the shared logger exports from `@eliware/common`.
 
 ## 15.0.1 — 2026-10-26
 
