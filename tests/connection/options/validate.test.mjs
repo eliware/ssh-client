@@ -16,6 +16,10 @@ test("rejects invalid connection ports and timeouts", async () => {
   });
 });
 
+test("rejects missing connection options through setup", async () => {
+  await expect(prepareConnection()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
+});
+
 test("validates host, port, and timeout", () => {
   expect(() =>
     validateConnectionOptions({ host: "router", ClientClass: class {} }, 100),

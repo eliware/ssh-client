@@ -1,4 +1,5 @@
 import readString from "../../encoding/read/string.mjs";
+import selectCertificateSignaturePolicy from "./signature-policy.mjs";
 
 const MAX_TIME = 0xffffffffffffffffn;
 function verifyCertificate(
@@ -22,21 +23,10 @@ function verifyCertificate(
   const signature = readString(cert.signature, algorithm.next);
   if (signature.next !== cert.signature.length) return false;
   const name = algorithm.value.toString();
-  const ecdsaHash = {
-    "ecdsa-sha2-nistp256": "sha256",
-    "ecdsa-sha2-nistp384": "sha384",
-    "ecdsa-sha2-nistp521": "sha512",
-  };
-  if (name === "ssh-ed25519")
-    return ca.type === name && ca.verify(cert.signed, signature.value) === true;
-  if (name === "rsa-sha2-256" || name === "rsa-sha2-512") {
-    if (ca.type !== "ssh-rsa") return false;
-    const hash = name === "rsa-sha2-256" ? "sha256" : "sha512";
-    return ca.verify(cert.signed, signature.value, hash) === true;
-  }
-  if (!Object.hasOwn(ecdsaHash, name) || ca.type !== name) return false;
-  const hash = ecdsaHash[name];
-  return ca.verify(cert.signed, signature.value, hash) === true;
+  const policy = selectCertificateSignaturePolicy(name);
+  if (!policy || ca.type !== policy.keyType) return false;
+  if (policy.hash) return ca.verify(cert.signed, signature.value, policy.hash) === true;
+  return ca.verify(cert.signed, signature.value) === true;
 }
 
 export default verifyCertificate;

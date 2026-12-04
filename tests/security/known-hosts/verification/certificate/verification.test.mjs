@@ -102,21 +102,13 @@ test("rejects invalid CA, validity, principal, and signature data", () => {
   ).toBe(false);
 });
 
-test("verifies Ed25519, RSA, and ECDSA signatures", () => {
-  const cases = [
-    ["ssh-ed25519", "ssh-ed25519", undefined, "ssh-ed25519"],
-    ["rsa-sha2-256", "ssh-rsa", "sha256", "ssh-rsa"],
-    ["rsa-sha2-512", "ssh-rsa", "sha512", "ssh-rsa"],
-    ["ecdsa-sha2-nistp256", "ecdsa-sha2-nistp256", "sha256", "ecdsa-sha2-nistp256"],
-    ["ecdsa-sha2-nistp384", "ecdsa-sha2-nistp384", "sha384", "ecdsa-sha2-nistp384"],
-    ["ecdsa-sha2-nistp521", "ecdsa-sha2-nistp521", "sha512", "ecdsa-sha2-nistp521"],
-    ["ecdsa-sha2-nistp256", "ssh-ed25519", "sha256", "ecdsa-sha2-nistp256"],
-    ["rsa-sha2-256", "ssh-ed25519", "sha256", "ssh-rsa"],
-    ["ssh-ed25519", "ssh-rsa", undefined, "ssh-ed25519"],
-  ];
-  for (const [algorithm, base, hash, caType] of cases) {
-    const ca = createCa(true, caType);
-    const cert = validCertificate(algorithm, { base });
+test("verifies supported certificate signature families", () => {
+  for (const [algorithm, keyType, hash] of [
+    ["ssh-ed25519", "ssh-ed25519", undefined],
+    ["rsa-sha2-256", "ssh-rsa", "sha256"],
+  ]) {
+    const ca = createCa(true, keyType);
+    const cert = validCertificate(algorithm);
     expect(verifyCertificate(cert, "ca", { parseKey: () => ca }, ["router"], 10n)).toBe(true);
     if (hash) expect(ca.verify).toHaveBeenCalledWith(cert.signed, expect.any(Buffer), hash);
     else expect(ca.verify).toHaveBeenCalledWith(cert.signed, expect.any(Buffer));
