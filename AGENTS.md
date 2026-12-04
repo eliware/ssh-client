@@ -25,6 +25,9 @@ Run `npm run audit` for dependency checks.
 Run `npm run format` to format files.
 Run `npm run format:check` to check formatting.
 
+Run `npm run typecheck` to check TypeScript declarations.
+Run `npm run pack` to check package contents.
+
 ## Security
 
 Follow the [host trust guide](docs/security.md) for host verification and credential guidance.

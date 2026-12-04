@@ -37,19 +37,19 @@ Set the integration variables in your shell or CI environment.
 The example does not run unless `SSH_CLIENT_INTEGRATION` equals `1`.
 Use placeholder values in documentation and keep credentials in a secret store.
 
-| Name                                 | Default                        | Required                                                      | Example                      |
-| ------------------------------------ | ------------------------------ | ------------------------------------------------------------- | ---------------------------- |
-| `SSH_CLIENT_INTEGRATION`             | Unset. The example stops.      | Yes to enable the example.                                    | `1`                          |
-| `SSH_CLIENT_INTEGRATION_HOST`        | Unset.                         | Yes when enabled.                                             | `router.example`             |
-| `SSH_CLIENT_INTEGRATION_USER`        | Unset.                         | Yes when enabled.                                             | `operator`                   |
-| `SSH_CLIENT_INTEGRATION_PRIVATE_KEY` | Unset.                         | Required when no password is set.                             | `/path/to/id_ed25519`        |
-| `SSH_CLIENT_INTEGRATION_PASSWORD`    | Unset.                         | Required when no private key path is set.                     | `REPLACE_WITH_SECRET`        |
-| `SSH_CLIENT_INTEGRATION_KNOWN_HOSTS` | Unset.                         | Required for ordinary server host keys.                       | `/path/to/known_hosts`       |
-| `SSH_CLIENT_INTEGRATION_CA`          | Unset.                         | Required when the server presents a host certificate.         | `/path/to/host-ca.pub`       |
-| `SSH_CLIENT_INTEGRATION_PORT`        | `22`.                          | No.                                                           | `2222`                       |
-| `SSH_CLIENT_INTEGRATION_TRANSPORT`   | The built-in SSH client.       | No.                                                           | `/path/to/custom-client.mjs` |
-| `SSH_CLIENT_INTEGRATION_REMOTE_PATH` | A generated file under `/tmp`. | No.                                                           | `/tmp/ssh-client-check.txt`  |
-| `SSH_CLIENT_INTEGRATION_CERT`        | Unset.                         | No. Set it with the CA path to test certificate verification. | `/path/to/host-cert.pub`     |
+| Name                                 | Default                        | Required                                                        | Example                      |
+| ------------------------------------ | ------------------------------ | --------------------------------------------------------------- | ---------------------------- |
+| `SSH_CLIENT_INTEGRATION`             | Unset. The example stops.      | Yes to enable the example.                                      | `1`                          |
+| `SSH_CLIENT_INTEGRATION_HOST`        | Unset.                         | Yes when enabled.                                               | `router.example`             |
+| `SSH_CLIENT_INTEGRATION_USER`        | Unset.                         | Yes when enabled.                                               | `operator`                   |
+| `SSH_CLIENT_INTEGRATION_PRIVATE_KEY` | Unset.                         | Required when no password or library key fallback is available. | `/path/to/id_ed25519`        |
+| `SSH_CLIENT_INTEGRATION_PASSWORD`    | Unset.                         | Required when no private key path is set.                       | `REPLACE_WITH_SECRET`        |
+| `SSH_CLIENT_INTEGRATION_KNOWN_HOSTS` | Unset.                         | Required for ordinary server host keys.                         | `/path/to/known_hosts`       |
+| `SSH_CLIENT_INTEGRATION_CA`          | Unset.                         | Required when the server presents a host certificate.           | `/path/to/host-ca.pub`       |
+| `SSH_CLIENT_INTEGRATION_PORT`        | `22`.                          | No.                                                             | `2222`                       |
+| `SSH_CLIENT_INTEGRATION_TRANSPORT`   | The built-in SSH client.       | No.                                                             | `/path/to/custom-client.mjs` |
+| `SSH_CLIENT_INTEGRATION_REMOTE_PATH` | A generated file under `/tmp`. | No.                                                             | `/tmp/ssh-client-check.txt`  |
+| `SSH_CLIENT_INTEGRATION_CERT`        | Unset.                         | No. Set it with the CA path to test certificate verification.   | `/path/to/host-cert.pub`     |
 
 Run `node examples/integration.mjs` from the repository root after you set the required values.
 The example checks a command, uploads a file, downloads it, and checks its contents.

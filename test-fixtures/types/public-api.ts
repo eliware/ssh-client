@@ -15,6 +15,7 @@ const uploadOptions: UploadOptions = { localPath: "local", remotePath: "remote" 
 const downloadOptions: DownloadOptions = { localPath: "local", remotePath: "remote" };
 
 void connect(connection);
+void connect();
 void sshExec(execution);
 void upload({ ...connection, ...uploadOptions });
 void download({ ...connection, ...downloadOptions });

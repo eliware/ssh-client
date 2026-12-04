@@ -6,6 +6,9 @@ function endClient(client, finish) {
   } catch {
     safelyDestroy(client);
     finish();
+    try {
+      client.on?.("error", () => {});
+    } catch {}
   }
 }
 

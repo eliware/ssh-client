@@ -33,7 +33,9 @@ function parseCertificateFields(key) {
   offset = critical.next;
   const extensions = readString(key, offset);
   offset = extensions.next;
-  offset = readString(key, offset).next;
+  const reserved = readString(key, offset);
+  if (reserved.value.length) throw new Error("unsupported host certificate reserved field");
+  offset = reserved.next;
   const signingKey = readString(key, offset);
   offset = signingKey.next;
   const signed = key.subarray(0, offset);

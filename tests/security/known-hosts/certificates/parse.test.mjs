@@ -99,15 +99,15 @@ test("rejects certificate options during complete certificate parsing", () => {
   ).toThrow("truncated");
 });
 
-test("rejects unsupported extensions and ignores the reserved field", () => {
+test("rejects unsupported extensions and nonempty reserved fields", () => {
   const type = "ssh-ed25519-cert-v01@openssh.com";
   const extensions = Buffer.concat([string("permit-pty"), string("")]);
-  expect(() =>
-    parseAndRebuildCertificate(certificate(type, ["key"], { extensions, reserved: "reserved" })),
-  ).toThrow("unsupported host certificate extensions");
-  expect(parseCertificate(certificate(type, ["key"], { reserved: "reserved" }))).toMatchObject({
-    base: "ssh-ed25519",
-  });
+  expect(() => parseAndRebuildCertificate(certificate(type, ["key"], { extensions }))).toThrow(
+    "unsupported host certificate extensions",
+  );
+  expect(() => parseCertificate(certificate(type, ["key"], { reserved: "reserved" }))).toThrow(
+    "unsupported host certificate reserved field",
+  );
 });
 
 test.each([

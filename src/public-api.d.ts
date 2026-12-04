@@ -17,7 +17,7 @@ export type { UploadOptions } from "./transfer/upload.js";
 export { SshError } from "./errors/ssh-error.js";
 
 export declare function sshExec(options: SshExecOptions): Promise<SshExecResult[]>;
-export declare function connect(options: SshConnectionOptions): Promise<SshConnection>;
+export declare function connect(options?: SshConnectionOptions): Promise<SshConnection>;
 export declare function createHostVerifier(options: {
   host: string;
   port?: number;

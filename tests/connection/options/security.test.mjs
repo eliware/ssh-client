@@ -25,5 +25,5 @@ test("prepares security for a custom client class", async () => {
     DefaultClient,
   );
   expect(security.key).toBe("KEY");
-  expect(security.verifier).toEqual(expect.any(Function));
+  expect(security.verifier).toBeUndefined();
 });

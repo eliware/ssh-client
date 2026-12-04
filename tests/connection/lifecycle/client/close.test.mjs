@@ -13,10 +13,31 @@ test("closeConnection closes its client and updates state", async () => {
   expect(states).toEqual(["closing", "closed"]);
 });
 
-test("closes after the client end method throws", async () => {
+test("rejects close errors and ignores later close events", async () => {
+  const events = new Map();
   const client = {
-    once() {},
+    once: (event, callback) => events.set(event, callback),
     removeListener() {},
+    end() {},
+  };
+  const closing = closeConnection(client, () => {});
+  events.get("error")(Error("close failed"));
+  events.get("close")();
+  await expect(closing).rejects.toMatchObject({ code: "SSH_CONNECTION" });
+});
+
+test("closes after the client end method throws", async () => {
+  const events = new Map();
+  const client = {
+    once(event, callback) {
+      events.set(event, callback);
+    },
+    on(event, callback) {
+      events.set(event, callback);
+    },
+    removeListener(event) {
+      events.delete(event);
+    },
     end() {
       throw Error("end failed");
     },
@@ -28,4 +49,5 @@ test("closes after the client end method throws", async () => {
 
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(states).toEqual(["closing", "closed"]);
+  expect(() => events.get("error")(Error("late transport error"))).not.toThrow();
 });
