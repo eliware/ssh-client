@@ -7,17 +7,23 @@ function createShellHandler({ client, options, state, close, admit }) {
     admit(
       "shell",
       () =>
-        openShell(
-          client,
-          shellOptions && typeof shellOptions === "object" ? shellOptions : {},
-        ).then((session) => {
-          session.completion?.catch((error) => {
+        openShell(client, shellOptions && typeof shellOptions === "object" ? shellOptions : {})
+          .then((session) => {
+            session.completion?.catch((error) => {
+              closeOnTransportFailure(state, error);
+              const closing = close?.();
+              closing?.catch(() => {});
+            });
+            return session;
+          })
+          .catch((error) => {
             closeOnTransportFailure(state, error);
-            const closing = close?.();
-            closing?.catch(() => {});
-          });
-          return session;
-        }),
+            if (!state.isOpen()) {
+              const closing = close?.();
+              closing?.catch(() => {});
+            }
+            throw error;
+          }),
       true,
       {},
       (_session, metadata) => logRecord(options.logger, "verbose", "SSH shell opened", metadata),
