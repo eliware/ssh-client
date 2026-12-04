@@ -1,20 +1,15 @@
-import attachTransferCancellation from "../options/cancellation.mjs";
-import detachTransferCancellation from "./detach-cancellation.mjs";
 import cancellationError from "./cancellation-error.mjs";
 import normalizeTransferError from "./normalize-error.mjs";
 import timeoutError from "./timeout-error.mjs";
-import startTransferTimeout from "./timeout.mjs";
+import createTransferLifecycle from "./lifecycle.mjs";
 import settleTransfer from "./settlement.mjs";
 import closeSftp from "./cleanup.mjs";
 
 function createTransferControl({ signal, timeout, operation, resolve, reject }) {
-  let timer;
   let settled = false;
   let sftp;
-  const cleanup = () => {
-    clearTimeout(timer);
-    detachTransferCancellation(signal, cancel);
-  };
+  const lifecycle = createTransferLifecycle(signal, timeout);
+  const cleanup = () => lifecycle.cleanup();
   const state = {
     get settled() {
       return settled;
@@ -37,9 +32,7 @@ function createTransferControl({ signal, timeout, operation, resolve, reject }) 
       reject,
     });
   const cancel = () => finish(cancellationError(operation));
-  attachTransferCancellation(signal, cancel);
-  if (!signal?.aborted)
-    timer = startTransferTimeout(timeout, () => finish(timeoutError(operation)));
+  lifecycle.start(cancel, () => finish(timeoutError(operation)));
   return {
     finish,
     isSettled: () => settled,

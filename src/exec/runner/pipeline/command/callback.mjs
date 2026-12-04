@@ -1,6 +1,5 @@
-import attachCommandChannel from "./channel.mjs";
-import createPipelineError from "../errors.mjs";
 import createCommandTimer from "./timer.mjs";
+import createCommandSettlement from "./settlement.mjs";
 
 function createCommandCallback({
   context,
@@ -10,59 +9,13 @@ function createCommandCallback({
   next,
   channel = { value: undefined },
 }) {
-  let completed = false;
+  let settlement;
   const timer = createCommandTimer(
     { ...context, getCommandChannel: () => channel.value },
-    (error) => {
-      completed = true;
-      context.finish(error);
-    },
+    (error) => settlement.timeout(error),
   );
-  const done = (error, stream) => {
-    context.setCommandStarting(false);
-    if (context.isSettled() || completed) {
-      stream?.close?.();
-      return;
-    }
-    if (error) return fail(error);
-    channel.value = stream;
-    attachCommandChannel({
-      stream,
-      output,
-      context,
-      command,
-      started,
-      commandTimer: timer,
-      isCompleted: () => completed,
-      markCompleted: () => {
-        completed = true;
-      },
-      next,
-    });
-  };
-  const fail = (error) => {
-    if (completed || context.isSettled()) return;
-    completed = true;
-    timer.clear();
-    context.setCommandStarting(false);
-    context.finish(createPipelineError("channel", error));
-  };
-  const finishInvocation = () => {
-    if (completed) timer.clear();
-    context.setCommandStarting(false);
-  };
-  return {
-    done,
-    invoke(invocation) {
-      try {
-        invocation(done);
-      } catch (error) {
-        fail(error);
-      } finally {
-        finishInvocation();
-      }
-    },
-  };
+  settlement = createCommandSettlement({ context, command, output, started, next, channel, timer });
+  return settlement;
 }
 
 export default createCommandCallback;

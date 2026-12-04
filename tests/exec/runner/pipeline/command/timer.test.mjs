@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import createCommandTimer from "../../../../../src/exec/runner/pipeline/command/timer.mjs";
+import createCommandCallback from "../../../../../src/exec/runner/pipeline/command/callback.mjs";
 import sshExec from "../../../../../src/exec/runner/pipeline/execute.mjs";
 
 function createContext(overrides = {}) {
@@ -10,6 +11,9 @@ function createContext(overrides = {}) {
     getCommandChannel: () => ({ close: jest.fn() }),
     setActiveTimer: jest.fn(),
     clearActiveTimer: jest.fn(),
+    isSettled: () => false,
+    setCommandStarting: jest.fn(),
+    finish: jest.fn(),
     ...overrides,
   };
 }
@@ -25,6 +29,23 @@ test("registers and clears the command timeout", () => {
     expect(context.clearActiveTimer).toHaveBeenCalledWith(timer.timer);
     jest.advanceTimersByTime(5);
     expect(onTimeout).not.toHaveBeenCalled();
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test("closes a late command stream after a command timeout", () => {
+  jest.useFakeTimers();
+  try {
+    const context = createContext({ commandTimeout: 5 });
+    const callback = createCommandCallback({ context, command: "run", output: {}, started: 0 });
+    jest.advanceTimersByTime(5);
+    const close = jest.fn();
+    callback.done(null, { close });
+    expect(context.finish).toHaveBeenCalledWith(
+      expect.objectContaining({ code: "SSH_COMMAND_TIMEOUT" }),
+    );
+    expect(close).toHaveBeenCalledTimes(1);
   } finally {
     jest.useRealTimers();
   }
