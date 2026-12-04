@@ -51,6 +51,9 @@ test("rejects invalid options and a cancelled setup", async () => {
 test("reports callback and synchronous setup errors", async () => {
   const callbackClient = { shell: (callback) => callback(Error("setup")), end: jest.fn() };
   await expect(openShell(callbackClient)).rejects.toMatchObject({ code: "SSH_SHELL" });
+  await expect(openShell({ shell: (callback) => callback({}) })).rejects.toMatchObject({
+    code: "SSH_SHELL",
+  });
   const throwingClient = {
     shell: () => {
       throw Error("sync");
@@ -58,6 +61,13 @@ test("reports callback and synchronous setup errors", async () => {
     end: jest.fn(),
   };
   await expect(openShell(throwingClient)).rejects.toMatchObject({ code: "SSH_SHELL" });
+  await expect(
+    openShell({
+      shell() {
+        throw "string failure";
+      },
+    }),
+  ).rejects.toThrow("string failure");
 });
 
 test("rejects missing streams and reports stream errors only once", async () => {

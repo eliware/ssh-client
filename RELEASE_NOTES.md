@@ -4,9 +4,14 @@
 
 ### Changed
 
-- Update the package to use Eliware Test 17 and its current repository validation rules.
-- Remove shared release instructions from the repository guidance.
-- Use the shared logger exports from `@eliware/common`.
+- Update dependencies and repository validation rules for Eliware Test 17.
+- Use logger types and examples from `@eliware/common`.
+- Split connection setup, event handling, long-term operations, and transport logic into focused modules.
+- Split command validation, environment rendering, output limits, and timeout handling into focused modules.
+- Split known-host and certificate validation into focused modules.
+- Split shell stream setup and file copy option handling into focused modules.
+- Split public TypeScript declarations into sidecar files while preserving package exports.
+- Remove shared release approval, version, and tag guidance from repository documentation.
 
 ## 15.0.1 — 2026-10-26
 

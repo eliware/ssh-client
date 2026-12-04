@@ -1,9 +1,8 @@
-import verifyCertificate from "./certificate-verification.mjs";
-import readAuthorities from "./records/load-authorities.mjs";
-import sameKey from "./keys.mjs";
 import evaluateRecords from "./records/evaluate.mjs";
 import readHostText from "./read-host-text.mjs";
 import normalizePresentedKey from "./normalize-presented-key.mjs";
+import decideRecordTrust from "./record-trust.mjs";
+import verifyCertificateAuthorities from "./certificate/authorities.mjs";
 
 export default async function evaluateHostTrust(
   key,
@@ -12,19 +11,21 @@ export default async function evaluateHostTrust(
   let accepted = false;
   try {
     const text = await readHostText({ knownHosts, knownHostsPath, fsLib, homedirFn });
-    const { actual, certificate: cert } = normalizePresentedKey(key, utils);
-    const records = evaluateRecords(text, hosts, actual, cert, utils);
-    if (records.invalid || records.revoked.some((record) => sameKey(record, actual, utils)))
-      return false;
-    accepted = records.accepted;
-    const fileAuthorities =
-      !accepted && cert && hostCaPath
-        ? await readAuthorities(hostCaPath, fsLib, homedirFn, utils)
-        : [];
-    if (!accepted && cert)
-      accepted = [...records.authorities, ...fileAuthorities].some((ca) =>
-        verifyCertificate(cert, ca, utils, hosts),
-      );
+    const { actual, certificate } = normalizePresentedKey(key, utils);
+    const records = evaluateRecords(text, hosts, utils);
+    const decision = decideRecordTrust(records, actual, certificate, utils);
+    if (decision.rejected) return false;
+    accepted = Boolean(
+      decision.accepted ||
+      (certificate &&
+        (await verifyCertificateAuthorities(certificate, decision.authorities, {
+          hostCaPath,
+          fsLib,
+          homedirFn,
+          utils,
+          hosts,
+        }))),
+    );
   } catch {}
   return accepted;
 }

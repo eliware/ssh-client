@@ -26,3 +26,49 @@ test("rejects missing connection options and opens a reusable client", async () 
   await client.close();
   expect(client.state).toBe("closed");
 });
+
+test("executes a command through the reusable connection adapter", async () => {
+  class Client {
+    constructor() {
+      this.handlers = {};
+    }
+    once(event, callback) {
+      this.handlers[event] = callback;
+      if (event === "ready") queueMicrotask(callback);
+      return this;
+    }
+    on(event, callback) {
+      this.handlers[event] = callback;
+      return this;
+    }
+    emit(event, ...args) {
+      this.handlers[event]?.(...args);
+      return this;
+    }
+    removeListener(event) {
+      delete this.handlers[event];
+      return this;
+    }
+    connect() {}
+    end() {
+      this.handlers.close?.();
+    }
+    destroy() {}
+    exec(_command, callback) {
+      callback(null, {
+        on(event, handler) {
+          if (event === "close") queueMicrotask(() => handler(0));
+          return this;
+        },
+        stderr: {
+          on() {
+            return this;
+          },
+        },
+      });
+    }
+  }
+  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: Client });
+  await expect(client.exec(["true"], { timeout: 100 })).resolves.toHaveLength(1);
+  await client.close();
+});

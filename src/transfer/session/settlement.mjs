@@ -1,5 +1,5 @@
 import claimTransferSettlement from "./state.mjs";
-import SshError from "../../errors.mjs";
+import createCleanupError from "./cleanup-error.mjs";
 
 function settleTransfer({
   state,
@@ -16,13 +16,7 @@ function settleTransfer({
   if (!claimTransferSettlement(state)) return false;
   cleanup();
   const finish = (closeError) => {
-    const finalError =
-      !error && closeError
-        ? new SshError(`${operation} session close failed`, "SSH_SFTP", closeError, {
-            operation,
-            phase: "cleanup",
-          })
-        : error;
+    const finalError = !error && closeError ? createCleanupError(operation, closeError) : error;
     if (!finalError) resolve(result);
     else reject(normalizeTransferError(operation, finalError));
   };

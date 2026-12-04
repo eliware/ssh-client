@@ -1,10 +1,9 @@
-import { expect, test } from "@jest/globals";
+import { expect, jest, test } from "@jest/globals";
 import createClientReadyAdapter from "../../../src/connection/adapter/ready.mjs";
 
-test("provides a connect method", () => {
-  const adapter = createClientReadyAdapter({});
-
+test("emits readiness through the client adapter", () => {
+  const emit = jest.fn();
+  const adapter = createClientReadyAdapter({ emit });
   adapter.connect();
-
-  expect(adapter.connect).toEqual(expect.any(Function));
+  expect(emit).toHaveBeenCalledWith("ready");
 });

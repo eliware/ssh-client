@@ -15,3 +15,22 @@ test("maps input failures", () => {
   ).toThrow(/SSH shell input error/);
   expect(stream.close).toHaveBeenCalled();
 });
+
+test("preserves the input failure phase", () => {
+  const stream = { close: jest.fn() };
+  try {
+    attachStreamInput(stream, () => {
+      throw Error("input");
+    });
+  } catch (error) {
+    expect(error).toMatchObject({ code: "SSH_SHELL", context: { phase: "input" } });
+  }
+});
+
+test("handles an input failure when the stream has no close method", () => {
+  expect(() =>
+    attachStreamInput({}, () => {
+      throw "input failure";
+    }),
+  ).toThrow("SSH shell input error: input failure");
+});

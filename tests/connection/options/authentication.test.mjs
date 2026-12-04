@@ -15,6 +15,14 @@ test("loads a private key and returns authentication options", async () => {
   });
 });
 
+test("loads a provided private key even when password authentication is set", async () => {
+  const readFile = jest.fn().mockResolvedValue("KEY");
+  await expect(
+    prepareAuthentication({ privateKeyPath: "/key", password: "secret", fsLib: { readFile } }),
+  ).resolves.toMatchObject({ key: "KEY", password: "secret" });
+  expect(readFile).toHaveBeenCalledTimes(1);
+});
+
 test.each([
   { password: "secret", expected: "secret" },
   { password: null, agent: "agent-socket", expected: null },

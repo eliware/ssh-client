@@ -1,8 +1,7 @@
 import validateShellOptions from "./shell/validate/options.mjs";
-import attachShellStream from "./shell/stream.mjs";
 import createShellControl from "./shell/control.mjs";
-import completeShellSetup from "./shell/completion.mjs";
 import requestShell from "./shell/request.mjs";
+import createShellSetupHandler from "./shell/stream/setup.mjs";
 
 function openShell(
   client,
@@ -16,49 +15,12 @@ function openShell(
     }
     const control = createShellControl(client, signal, timeout, reject);
     if (!control.start()) return;
-    let settled = false;
-    const handle = (error, stream) => {
-      if (settled || control.isSettled()) {
-        stream?.close?.();
-        return;
-      }
-      const completed = completeShellSetup({
-        error,
-        stream,
-        settled: () => settled,
-        stop: control.stop,
-        attach: (value) =>
-          attachShellStream(value, {
-            onData,
-            onInput,
-            onError: (cause) => {
-              if (!settled) {
-                settled = true;
-                reject(cause);
-              }
-            },
-          }),
-        resolve: (value) => {
-          settled = true;
-          control.settle();
-          resolve(value);
-        },
-        reject: (cause) => {
-          settled = true;
-          reject(cause);
-        },
-      });
-      return completed;
-    };
+    const handlers = createShellSetupHandler({ onData, onInput, control, resolve, reject });
     const ptyOptions =
       term === undefined && cols === undefined && rows === undefined
         ? undefined
         : { term, cols, rows };
-    requestShell(client, ptyOptions, handle, (error) => {
-      settled = true;
-      control.stop();
-      reject(error);
-    });
+    requestShell(client, ptyOptions, handlers.onResult, handlers.onRequestError);
   });
 }
 

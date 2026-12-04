@@ -1,5 +1,6 @@
 import SshError from "../../errors.mjs";
 import validateTransferOperation from "./operation.mjs";
+import validateTransferTimeout from "./timeout.mjs";
 
 function validateTransferOptions(config, operation, fields) {
   if (
@@ -15,13 +16,7 @@ function validateTransferOptions(config, operation, fields) {
       { operation, phase: "options" },
     );
   validateTransferOperation(config, operation);
-  if (!Number.isFinite(config.timeout ?? 0) || (config.timeout ?? 0) < 0)
-    throw new SshError(
-      `${operation} timeout must be non-negative`,
-      "SSH_INVALID_OPTIONS",
-      undefined,
-      { operation, phase: "options" },
-    );
+  validateTransferTimeout(config, operation);
 }
 
 export default validateTransferOptions;

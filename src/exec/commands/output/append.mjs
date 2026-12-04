@@ -1,15 +1,11 @@
 import fitBytes from "./decode.mjs";
+import enforceOutputLimit from "./limit.mjs";
 
 function appendOutput(state, target, data, maxOutput, getChannel) {
-  if (state.truncated) return;
   const bytes = Buffer.from(data);
   const current = state.stdoutBytes + state.stderrBytes;
-  if (current >= maxOutput) {
-    state.truncated = true;
-    getChannel()?.close?.();
-    return;
-  }
-  const remaining = maxOutput - current;
+  const remaining = enforceOutputLimit({ state, maxOutput, current, getChannel });
+  if (remaining === undefined) return;
   const value = fitBytes(bytes, remaining);
   const consumed = Buffer.byteLength(value);
   state.merged += value;
@@ -20,10 +16,14 @@ function appendOutput(state, target, data, maxOutput, getChannel) {
     state.stderr += value;
     state.stderrBytes += consumed;
   }
-  if (current + consumed >= maxOutput || bytes.length > remaining) {
-    state.truncated = true;
-    getChannel()?.close?.();
-  }
+  enforceOutputLimit({
+    state,
+    maxOutput,
+    current,
+    chunkBytes: bytes.length,
+    consumed,
+    getChannel,
+  });
 }
 
 export default appendOutput;

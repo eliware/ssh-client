@@ -21,3 +21,29 @@ test("uses once when transport lacks on", () => {
   attachConnectionLifecycle(client, { onReady() {}, onError() {}, onEnd() {}, onClose() {} });
   expect(client.once).toHaveBeenCalledTimes(4);
 });
+
+test("attaches persistent execution listeners and returns a detach function", () => {
+  const calls = [];
+  const client = {
+    on(event, handler) {
+      calls.push(["on", event, handler]);
+      return this;
+    },
+    removeListener(event, handler) {
+      calls.push(["remove", event, handler]);
+    },
+    once() {
+      throw Error("persistent listener expected");
+    },
+  };
+  const handlers = { onReady: jest.fn(), onError: jest.fn(), onEnd: jest.fn(), onClose: jest.fn() };
+  const detach = attachConnectionLifecycle(client, handlers, { persistent: true });
+  expect(calls.map(([kind, event]) => [kind, event])).toEqual([
+    ["on", "ready"],
+    ["on", "error"],
+    ["on", "end"],
+    ["on", "close"],
+  ]);
+  detach();
+  expect(calls.slice(4).map(([kind]) => kind)).toEqual(["remove", "remove", "remove", "remove"]);
+});

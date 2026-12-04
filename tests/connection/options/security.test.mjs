@@ -29,3 +29,12 @@ test("uses a custom verifier with password authentication and no key", async () 
   expect(result.password).toBe("pw");
   expect(result.verifier).toBe(result.hostVerifier);
 });
+
+test("rejects an invalid host verifier before preparing authentication", async () => {
+  await expect(
+    prepareSecurity({
+      host: "router",
+      hostVerifier: "invalid",
+    }),
+  ).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
+});

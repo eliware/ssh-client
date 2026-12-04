@@ -2,7 +2,6 @@ import readString from "../encoding/read/string.mjs";
 import readUint64 from "../encoding/read/uint64.mjs";
 import readUint32 from "../encoding/read/uint32.mjs";
 import readPrincipals from "./principals.mjs";
-import validateCertificateOptions from "./certificate-options.mjs";
 
 const CERT_SUFFIX = "-cert-v01@openssh.com";
 
@@ -48,7 +47,6 @@ function parseCertificateFields(key) {
   const extensions = readString(key, offset);
   offset = extensions.next;
   offset = readString(key, offset).next;
-  validateCertificateOptions(critical.value, extensions.value);
   const signingKey = readString(key, offset);
   offset = signingKey.next;
   const signed = key.subarray(0, offset);
@@ -63,6 +61,8 @@ function parseCertificateFields(key) {
     after: after.value,
     before: before.value,
     principals: readPrincipals(principalField.value),
+    criticalOptions: critical.value,
+    extensions: extensions.value,
     signed,
     signingKey: signingKey.value,
     signature: signature.value,

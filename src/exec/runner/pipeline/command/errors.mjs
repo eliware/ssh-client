@@ -11,8 +11,7 @@ export default function settleCommandError(
   if (isCompleted()) return;
   markCompleted();
   if (type === "stderr") {
-    clearTimeout(commandTimer);
-    context.clearActiveTimer(commandTimer);
+    commandTimer?.clear?.();
   }
   context.finish(createPipelineError(type, error));
 }

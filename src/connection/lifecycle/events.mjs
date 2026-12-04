@@ -1,9 +1,15 @@
-export default function attachConnectionLifecycle(client, handlers) {
+import detachConnectionLifecycle from "./detach-events.mjs";
+
+function attachConnectionLifecycle(client, handlers, { persistent = false } = {}) {
   const { onReady, onError, onEnd, onClose } = handlers;
-  client.once("ready", onReady);
+  const add = persistent ? client.on.bind(client) : client.once.bind(client);
+  add("ready", onReady);
   if (typeof client.on === "function") client.on("error", onError);
   else client.once("error", onError);
-  client.once("end", onEnd);
-  client.once("close", onClose);
+  add("end", onEnd);
+  add("close", onClose);
+  if (persistent) return () => detachConnectionLifecycle(client, handlers);
   return client;
 }
+
+export default attachConnectionLifecycle;

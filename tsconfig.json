@@ -8,5 +8,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["src/public-api.d.ts"]
+  "include": ["src/public-api.d.ts", "test-fixtures/types/**/*.ts"]
 }

@@ -1,6 +1,6 @@
-import startCommandTimeout from "../../../commands/timeout.mjs";
 import attachCommandChannel from "./channel.mjs";
 import createPipelineError from "../errors.mjs";
+import createCommandTimer from "./timer.mjs";
 
 function createCommandCallback({
   context,
@@ -11,22 +11,16 @@ function createCommandCallback({
   channel = { value: undefined },
 }) {
   let completed = false;
-  let timedOut = false;
-  const commandTimer = startCommandTimeout({
-    timeout: context.commandTimeout,
-    keepAlive: context.keepAlive,
-    conn: context.conn,
-    getChannel: () => channel.value,
-    onTimeout: (error) => {
+  const timer = createCommandTimer(
+    { ...context, getCommandChannel: () => channel.value },
+    (error) => {
       completed = true;
-      timedOut = true;
       context.finish(error);
     },
-  });
-  context.setActiveTimer(commandTimer);
+  );
   const done = (error, stream) => {
     context.setCommandStarting(false);
-    if (context.isSettled() || timedOut) {
+    if (context.isSettled() || completed) {
       stream?.close?.();
       return;
     }
@@ -38,7 +32,7 @@ function createCommandCallback({
       context,
       command,
       started,
-      commandTimer,
+      commandTimer: timer,
       isCompleted: () => completed,
       markCompleted: () => {
         completed = true;
@@ -49,11 +43,11 @@ function createCommandCallback({
   return {
     done,
     finishInvocation() {
-      if (completed) clearTimeout(commandTimer);
+      if (completed) timer.clear();
       context.setCommandStarting(false);
     },
     fail(error) {
-      clearTimeout(commandTimer);
+      timer.clear();
       context.finish(createPipelineError("channel", error));
     },
   };

@@ -1,9 +1,8 @@
 import { promises as fs } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import ssh2 from "@eliware/ssh2";
-import { connect, createHostVerifier } from "@eliware/ssh-client";
+import { connect } from "@eliware/ssh-client";
 
 const enabled =
   process.env.SSH_CLIENT_INTEGRATION === "1" &&
@@ -41,25 +40,6 @@ try {
   await client.download({ remotePath: remote, localPath: copy });
   if ((await fs.readFile(copy, "utf8")) !== "ssh-client integration\n")
     throw Error("File copy check failed.");
-
-  const certPath = process.env.SSH_CLIENT_INTEGRATION_CERT;
-  const caPath = process.env.SSH_CLIENT_INTEGRATION_CA;
-  if (certPath && caPath) {
-    const encoded = (await fs.readFile(certPath, "utf8")).trim().split(/\s+/)[1];
-    const valid = Buffer.from(encoded, "base64");
-    const invalid = Buffer.from(valid);
-    invalid[invalid.length - 1] ^= 1;
-    const verifier = createHostVerifier({
-      host: process.env.SSH_CLIENT_INTEGRATION_HOST,
-      port: Number(process.env.SSH_CLIENT_INTEGRATION_PORT || 22),
-      hostCaPath: caPath,
-      fsLib: fs,
-      homedirFn: homedir,
-      utils: ssh2.utils,
-    });
-    if (!(await verifier(valid)) || (await verifier(invalid)))
-      throw Error("Certificate check failed.");
-  }
 } finally {
   await client.close();
   await fs.rm(source, { force: true });

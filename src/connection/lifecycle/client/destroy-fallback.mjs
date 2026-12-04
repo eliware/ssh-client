@@ -1,5 +1,7 @@
-export default function safelyDestroy(client) {
-  try {
-    client.destroy?.();
-  } catch {}
+import destroyFallback from "../../../connection/transport/destroy-fallback.mjs";
+
+function safelyDestroy(client) {
+  destroyFallback(client);
 }
+
+export default safelyDestroy;

@@ -63,3 +63,18 @@ test("marks a multibyte chunk as truncated when it exceeds the byte limit", () =
   expect(state.truncated).toBe(true);
   expect(channel.close).toHaveBeenCalledTimes(1);
 });
+
+test("appends stderr output and tracks its byte count", () => {
+  const state = {
+    stdout: "",
+    stderr: "",
+    merged: "",
+    stdoutBytes: 0,
+    stderrBytes: 0,
+    truncated: false,
+  };
+  appendOutput(state, "stderr", "error", 10, () => undefined);
+  expect(state.stderr).toBe("error");
+  expect(state.stderrBytes).toBe(5);
+  expect(state.merged).toBe("error");
+});

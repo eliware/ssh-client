@@ -17,8 +17,7 @@ function handleCommandClose({
   Promise.resolve().then(() => {
     if (isCompleted()) return;
     markCompleted();
-    clearTimeout(commandTimer);
-    context.clearActiveTimer(commandTimer);
+    commandTimer?.clear?.();
     const state = getState();
     context.results.push(
       createCommandResult({

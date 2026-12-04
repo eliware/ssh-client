@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import { homedir } from "node:os";
-import loadKey from "../../keys/load-key.mjs";
+import selectAuthenticationKey from "./key-selection.mjs";
 
 async function prepareAuthentication({
   privateKey,
@@ -11,13 +11,14 @@ async function prepareAuthentication({
   fsLib = fs,
   homedirFn = homedir,
 }) {
-  const keyRequired =
-    privateKey !== undefined ||
-    privateKeyPath !== undefined ||
-    ((password === undefined || password === null) && !agent);
-  const key = keyRequired
-    ? await loadKey({ privateKey, privateKeyPath, fsLib, homedirFn })
-    : undefined;
+  const key = await selectAuthenticationKey({
+    privateKey,
+    privateKeyPath,
+    password,
+    agent,
+    fsLib,
+    homedirFn,
+  });
   return { key, passphrase, password, agent };
 }
 

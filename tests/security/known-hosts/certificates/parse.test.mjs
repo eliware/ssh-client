@@ -100,14 +100,14 @@ test("parses an empty principal list and rejects unsupported certificate data", 
   );
 });
 
-test("rejects critical options and malformed extension data", () => {
+test("rejects certificate options during complete certificate parsing", () => {
   const type = "ssh-ed25519-cert-v01@openssh.com";
   const option = Buffer.concat([string("force-command"), string(string("command"))]);
-  expect(() => parseCertificate(certificate(type, ["key"], { critical: option }))).toThrow(
-    "unsupported host certificate options",
-  );
   expect(() =>
-    parseCertificate(certificate(type, ["key"], { extensions: Buffer.from([0, 0, 0]) })),
+    parseAndRebuildCertificate(certificate(type, ["key"], { critical: option })),
+  ).toThrow("unsupported host certificate options");
+  expect(() =>
+    parseAndRebuildCertificate(certificate(type, ["key"], { extensions: Buffer.from([0, 0, 0]) })),
   ).toThrow("truncated");
 });
 
@@ -115,7 +115,7 @@ test("rejects unsupported extensions and ignores the reserved field", () => {
   const type = "ssh-ed25519-cert-v01@openssh.com";
   const extensions = Buffer.concat([string("permit-pty"), string("")]);
   expect(() =>
-    parseCertificate(certificate(type, ["key"], { extensions, reserved: "reserved" })),
+    parseAndRebuildCertificate(certificate(type, ["key"], { extensions, reserved: "reserved" })),
   ).toThrow("unsupported host certificate extensions");
   expect(parseCertificate(certificate(type, ["key"], { reserved: "reserved" }))).toMatchObject({
     base: "ssh-ed25519",

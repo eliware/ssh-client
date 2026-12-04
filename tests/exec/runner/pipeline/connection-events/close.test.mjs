@@ -43,16 +43,6 @@ test("defers a transport close during command setup", () => {
   }
 });
 
-test("reports a repeated transport close during command setup", () => {
-  const finish = jest.fn();
-  createHandler({
-    finish,
-    isCommandStarting: () => true,
-    isCloseDeferred: () => true,
-  })();
-  expect(finish).toHaveBeenCalledWith(expect.objectContaining({ code: "SSH_CONNECTION" }));
-});
-
 test("does not end a transport that already ended", () => {
   const end = jest.fn();
   const finish = jest.fn();

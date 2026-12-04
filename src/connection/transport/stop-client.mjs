@@ -1,10 +1,10 @@
+import destroyFallback from "./destroy-fallback.mjs";
+
 function stopClient(client) {
   try {
     client.end();
   } catch {
-    try {
-      client.destroy?.();
-    } catch {}
+    destroyFallback(client);
   }
 }
 

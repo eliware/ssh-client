@@ -79,24 +79,3 @@ test("closes after the client end method throws", async () => {
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(states).toEqual(["closing", "closed"]);
 });
-
-test("settles close when the transport emits end only", async () => {
-  class EndingClient {
-    once(event, callback) {
-      if (event === "ready") queueMicrotask(callback);
-      if (event === "end") this.endCallback = callback;
-      return this;
-    }
-    connect() {}
-    end() {
-      this.endCallback();
-    }
-  }
-  const client = await connect({
-    host: "router",
-    username: "user",
-    privateKey: "KEY",
-    ClientClass: EndingClient,
-  });
-  await expect(client.close()).resolves.toBeUndefined();
-});

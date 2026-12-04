@@ -1,12 +1,10 @@
 import renderEnvironment from "../../../environment/render-environment.mjs";
-import quoteShell from "../../../environment/quote/shell.mjs";
+import renderDirectory from "./directory.mjs";
+import selectCommandSeparator from "./separator.mjs";
 
 function buildCommand(command, { cwd, env, envFallback }) {
-  const separator = envFallback === "powershell" ? "; " : " && ";
-  const directory =
-    cwd === undefined
-      ? ""
-      : `${envFallback === "powershell" ? "Set-Location" : envFallback === "cmd" ? "cd /d" : "cd"} ${quoteShell(cwd, envFallback || "posix")}`;
+  const separator = selectCommandSeparator(envFallback);
+  const directory = renderDirectory(cwd, envFallback);
   return renderEnvironment(
     cwd !== undefined ? `${directory}${separator}${command}` : command,
     env,
