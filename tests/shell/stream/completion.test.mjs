@@ -1,4 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
+import connect from "../../../src/connection/lifecycle/client/connect.mjs";
 import createStreamCompletion from "../../../src/shell/stream/completion.mjs";
 import prepareStreamCompletion from "../../../src/shell/stream/prepare-completion.mjs";
 test("resolves close once", async () => {
@@ -59,4 +60,42 @@ test("handles string errors without cleanup and ignores later errors", async () 
   handlers.error("broken");
   handlers.error(Error("late"));
   await expect(completion).rejects.toMatchObject({ message: "SSH shell error: broken" });
+});
+
+test("completes a connected shell stream", async () => {
+  class ShellClient {
+    once(event, callback) {
+      if (event === "ready") this.ready = callback;
+      if (event === "close") this.close = callback;
+      return this;
+    }
+    on() {
+      return this;
+    }
+    connect() {
+      this.ready();
+    }
+    end() {
+      this.close?.();
+    }
+    shell(callback) {
+      callback(null, {
+        on() {
+          return this;
+        },
+        once(event, handler) {
+          if (event === "close") queueMicrotask(() => handler(0));
+          return this;
+        },
+        close() {},
+        end() {},
+      });
+    }
+  }
+  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: ShellClient });
+  const session = await client.shell();
+
+  await expect(session.completion).resolves.toMatchObject({ code: 0 });
+  session.close();
+  await client.close();
 });

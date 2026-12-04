@@ -1,7 +1,7 @@
 import { expect, test } from "@jest/globals";
 import connect from "../../../src/connection/lifecycle/client/connect.mjs";
 
-test("exercises reusable transport adapters and shell completion", async () => {
+test("exercises reusable transport adapters", async () => {
   class FullClient {
     constructor() {
       this.handlers = {};
@@ -41,24 +41,8 @@ test("exercises reusable transport adapters and shell completion", async () => {
         },
       });
     }
-    shell(callback) {
-      callback(null, {
-        on() {
-          return this;
-        },
-        once(event, fn) {
-          if (event === "close") queueMicrotask(() => fn(0));
-          return this;
-        },
-        close() {},
-        end() {},
-      });
-    }
   }
   const client = await connect({ host: "router", privateKey: "KEY", ClientClass: FullClient });
   await expect(client.exec(["true"], { timeout: 100 })).resolves.toHaveLength(1);
-  const shell = await client.shell();
-  await expect(shell.completion).resolves.toMatchObject({ code: 0 });
-  shell.close();
   await client.close();
 });

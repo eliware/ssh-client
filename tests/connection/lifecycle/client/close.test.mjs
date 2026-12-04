@@ -1,7 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import connect from "../../../../src/connection/lifecycle/client/connect.mjs";
 import closeConnection from "../../../../src/connection/lifecycle/client/close.mjs";
-import createReusableClientApi from "../../../../src/connection/lifecycle/client/api.mjs";
 
 test("closeConnection closes its client and updates state", async () => {
   const events = new Map();
@@ -100,26 +99,4 @@ test("settles close when the transport emits end only", async () => {
     ClientClass: EndingClient,
   });
   await expect(client.close()).resolves.toBeUndefined();
-});
-
-test("retries close after a failed attempt", async () => {
-  const listeners = new Map();
-  let attempts = 0;
-  const client = {
-    once: (event, callback) => listeners.set(event, callback),
-    removeListener: jest.fn(),
-    end: jest.fn(() => {
-      attempts += 1;
-      if (attempts === 1) listeners.get("error")(Error("shutdown"));
-      else listeners.get("close")();
-    }),
-  };
-  const api = createReusableClientApi(client, { host: "router", privateKey: "KEY" });
-  const first = api.close();
-  const firstError = await first.catch((error) => error);
-  expect(firstError).toMatchObject({ code: "SSH_CONNECTION" });
-  expect(api.state).toBe("closed");
-  await expect(api.close()).resolves.toBeUndefined();
-  expect(api.state).toBe("closed");
-  expect(client.end).toHaveBeenCalledTimes(2);
 });

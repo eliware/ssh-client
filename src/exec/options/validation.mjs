@@ -10,7 +10,6 @@ function validateOptions({
   commandTimeout,
   env,
   envFallback,
-  shell,
 }) {
   if (!host || !Array.isArray(commands))
     throw new SshError("host and commands[] are required", "SSH_INVALID_OPTIONS");
@@ -43,11 +42,6 @@ function validateOptions({
     throw new SshError("cwd contains unsupported shell characters", "SSH_INVALID_OPTIONS");
   if (envFallback !== undefined && !["posix", "powershell", "cmd"].includes(envFallback))
     throw new SshError("envFallback must be posix, powershell, or cmd", "SSH_INVALID_OPTIONS");
-  if (shell)
-    throw new SshError(
-      "sshExec does not support shell. Use connect().shell() to open a shell.",
-      "SSH_INVALID_OPTIONS",
-    );
 }
 
 export default validateOptions;

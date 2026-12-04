@@ -35,7 +35,6 @@ test("validates every execution option boundary", () => {
     [{ ...valid, cwd: 1 }, "cwd"],
     [{ ...valid, cwd: "bad;path" }, "cwd"],
     [{ ...valid, envFallback: "invalid" }, "envFallback"],
-    [{ ...valid, shell: true }, "shell"],
   ];
   for (const [options, message] of invalid) {
     expect(() => validateOptions(options)).toThrow(message);

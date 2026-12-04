@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import validateCertificateOptions from "../../../../src/security/known-hosts/certificates/options.mjs";
+import validateCertificateOptions from "../../../../src/security/known-hosts/certificates/certificate-options.mjs";
 
 const string = (value) => {
   const bytes = Buffer.from(value);

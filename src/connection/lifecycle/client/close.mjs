@@ -1,4 +1,4 @@
-import attachCloseEvents from "./close-events.mjs";
+import attachCloseEvents from "./close/events.mjs";
 import safelyDestroy from "./destroy-fallback.mjs";
 import createConnectionCloseError from "./close/error.mjs";
 

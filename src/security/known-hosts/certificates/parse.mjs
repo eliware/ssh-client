@@ -2,7 +2,7 @@ import readString from "../encoding/read/string.mjs";
 import readUint64 from "../encoding/read/uint64.mjs";
 import readUint32 from "../encoding/read/uint32.mjs";
 import readPrincipals from "./principals.mjs";
-import validateCertificateOptions from "./options.mjs";
+import validateCertificateOptions from "./certificate-options.mjs";
 
 const CERT_SUFFIX = "-cert-v01@openssh.com";
 

@@ -1,19 +1,11 @@
-import closeConnection from "./close.mjs";
+import createCloseController from "./close/controller.mjs";
 import observeReusableClientState from "./transport-state.mjs";
 import createOperationQueue from "../../reusable/operation-queue.mjs";
 import createReusableOperations from "../../reusable/operations.mjs";
 
 function createReusableClientApi(client, options) {
-  let closePromise;
   const state = observeReusableClientState(client);
-  const close = () => {
-    if (closePromise) return closePromise;
-    closePromise = closeConnection(client, (value) => state.set(value)).catch((error) => {
-      closePromise = undefined;
-      throw error;
-    });
-    return closePromise;
-  };
+  const close = createCloseController(client, state);
   const operations = createReusableOperations({
     client,
     options,
