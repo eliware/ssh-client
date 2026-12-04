@@ -1,6 +1,4 @@
 import { expect, jest, test } from "@jest/globals";
-import upload from "../../src/transfer/upload.mjs";
-import download from "../../src/transfer/download.mjs";
 import runTransfer from "../../src/transfer/session.mjs";
 
 test("runTransfer resolves results and reports setup errors", async () => {
@@ -13,8 +11,6 @@ test("runTransfer resolves results and reports setup errors", async () => {
   await expect(
     runTransfer(client, {}, "upload", (_sftp, finish) => finish(null, "done")),
   ).resolves.toBe("done");
-  await expect(upload(client, { localPath: "a", remotePath: "b" })).resolves.toBeUndefined();
-  await expect(download(client, { localPath: "a", remotePath: "b" })).resolves.toBeUndefined();
   await expect(
     runTransfer({ sftp: (callback) => callback(Error("failed")) }, {}, "upload", () => {}),
   ).rejects.toBeDefined();

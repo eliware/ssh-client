@@ -1,4 +1,4 @@
-import SshError from "../../errors.mjs";
+import SshError from "../../../errors.mjs";
 
 function validateUploadMode(config) {
   if (

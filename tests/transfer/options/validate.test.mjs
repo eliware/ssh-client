@@ -11,6 +11,12 @@ test("validates shared transfer fields", () => {
   expect(() => validateTransferOptions(null, "upload", ["localPath", "remotePath"])).toThrow(
     "options",
   );
+  expect(() => validateTransferOptions("invalid", "upload", ["localPath", "remotePath"])).toThrow(
+    "options",
+  );
+  expect(() => validateTransferOptions([], "upload", ["localPath", "remotePath"])).toThrow(
+    "options",
+  );
   expect(() =>
     validateTransferOptions({ localPath: "", remotePath: "b" }, "upload", [
       "localPath",
