@@ -13,3 +13,17 @@ test("rejects a host when its trust file cannot be read", async () => {
     }),
   ).resolves.toBe(false);
 });
+
+test("rejects a host when key normalization fails", async () => {
+  await expect(
+    evaluateHostTrust("key", {
+      knownHosts: "router ssh-ed25519 key",
+      hosts: ["router"],
+      utils: {
+        parseKey: () => {
+          throw Error("invalid key");
+        },
+      },
+    }),
+  ).resolves.toBe(false);
+});

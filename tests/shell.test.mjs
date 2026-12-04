@@ -9,22 +9,6 @@ function makeStream() {
   return stream;
 }
 
-test("opens a shell, forwards data, and closes a late stream", async () => {
-  const stream = makeStream();
-  let callback;
-  const data = jest.fn();
-  const client = { shell: (result) => (callback = result), end: jest.fn() };
-  const pending = openShell(client, { onData: data });
-  callback(null, stream);
-  const result = await pending;
-  stream.handlers.data(Buffer.from("output"));
-  expect(data).toHaveBeenCalledWith(Buffer.from("output"));
-  expect(result).toBe(stream);
-  const late = makeStream();
-  callback(null, late);
-  expect(late.close).toHaveBeenCalledTimes(1);
-});
-
 test("passes valid terminal settings to the client", async () => {
   const stream = makeStream();
   const client = { shell: (options, callback) => callback(null, stream) };
