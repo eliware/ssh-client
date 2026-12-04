@@ -3,6 +3,7 @@ import readUint64 from "../encoding/read/uint64.mjs";
 import readUint32 from "../encoding/read/uint32.mjs";
 import readPrincipals from "./principals.mjs";
 import validateSignatureFields from "./validate-signature-fields.mjs";
+import parsePublicFields from "./public/fields.mjs";
 
 const CERT_SUFFIX = "-cert-v01@openssh.com";
 
@@ -14,24 +15,9 @@ function parseCertificateFields(key) {
   if (!typeText.endsWith(CERT_SUFFIX)) return null;
   const base = typeText.slice(0, -CERT_SUFFIX.length);
   offset = readString(key, offset).next;
-  const publicFields = [];
-  if (base === "ssh-ed25519") {
-    const field = readString(key, offset);
-    offset = field.next;
-    publicFields.push(field.value);
-  } else if (base === "ssh-rsa") {
-    const exponent = readString(key, offset);
-    offset = exponent.next;
-    const modulus = readString(key, offset);
-    offset = modulus.next;
-    publicFields.push(exponent.value, modulus.value);
-  } else if (base.startsWith("ecdsa-sha2-")) {
-    const curve = readString(key, offset);
-    offset = curve.next;
-    const point = readString(key, offset);
-    offset = point.next;
-    publicFields.push(curve.value, point.value);
-  } else throw new Error(`unsupported host certificate type: ${typeText}`);
+  const parsedPublicFields = parsePublicFields(base, key, offset, typeText);
+  const { publicFields } = parsedPublicFields;
+  offset = parsedPublicFields.offset;
   const serial = readUint64(key, offset);
   offset = serial.next;
   const kind = readUint32(key, offset);

@@ -1,5 +1,5 @@
 import parseCertificateFields from "./certificates/parse.mjs";
-import extractCertificatePublicKey from "./certificates/public-key.mjs";
+import extractCertificatePublicKey from "./certificates/public/key.mjs";
 import validateCertificateOptions from "./certificates/options.mjs";
 
 function parseCertificate(key) {

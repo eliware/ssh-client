@@ -1,5 +1,6 @@
 import appendOutput from "./append.mjs";
 import enforceOutputLimit from "./limit.mjs";
+import notifyOutputLimit from "./limit-notification.mjs";
 
 function collectOutput({ state, target, data, maxOutput, getChannel, onLimit }) {
   const truncated = state.truncated;
@@ -8,7 +9,7 @@ function collectOutput({ state, target, data, maxOutput, getChannel, onLimit }) 
   if (remaining === undefined) return;
   const { chunkBytes, consumed } = appendOutput(state, target, data, remaining);
   enforceOutputLimit({ state, maxOutput, current, chunkBytes, consumed, getChannel });
-  if (!truncated && state.truncated) onLimit?.();
+  notifyOutputLimit(truncated, state, onLimit);
 }
 
 export default collectOutput;
