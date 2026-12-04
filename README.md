@@ -65,9 +65,6 @@ Read the [API guide](docs/api.md) for exported functions and options.
 ## Packaging
 
 The package includes `src/`, `docs/`, `README.md`, `AGENTS.md`, `LICENSE`, `RELEASE_NOTES.md`, `examples/`, and `specs/`.
-Use a numeric `MAJOR.MINOR.PATCH` version and a matching `v<version>` tag.
-The npm workflow validates the tagged version, runs `npm test`, and publishes with provenance.
-Follow Eliware Operations procedures for release authorization.
 
 ## Examples
 

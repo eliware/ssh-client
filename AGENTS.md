@@ -7,7 +7,6 @@ Maintain Eliware's `@eliware/ssh-client` as a Node.js 26 or later library with n
 ## Scope and boundaries
 
 Keep repository requirements in `specs/directives.yaml`.
-Follow Eliware Operations procedures for release authorization.
 
 ## Layout
 
@@ -43,5 +42,3 @@ Prevent repeated full-suite runs during development.
 Run the full `npm test` suite for final validation before a commit.
 
 Run the full test suite for final validation before a milestone or release.
-
-Follow Eliware Operations procedures for npm publication approval.

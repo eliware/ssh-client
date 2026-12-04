@@ -4,4 +4,4 @@ This package does not install or configure SSH servers.
 It does not create host keys or host CA records.
 It does not store credentials for your application.
 It does not select trusted hosts for you.
-Use your organization process to select hosts, credentials, and releases.
+Use your organization's process to select hosts and credentials.
