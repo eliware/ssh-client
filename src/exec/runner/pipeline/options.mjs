@@ -1,7 +1,5 @@
 import ssh2 from "@eliware/ssh2";
-import SshError from "../../../errors.mjs";
-import prepareExecutionSecurity from "../../options/security.mjs";
-import validateOptions from "../../options/validation.mjs";
+import prepareExecutionOptions from "./options/prepare.mjs";
 
 const { Client } = ssh2;
 async function prepareExecution(options) {
@@ -25,7 +23,7 @@ async function prepareExecution(options) {
     keepAlive = false,
   } = options;
   const commandTimeout = timeout === undefined ? configuredCommandTimeout : timeout;
-  validateOptions({
+  const security = await prepareExecutionOptions(options, Client, {
     host,
     port,
     commands,
@@ -37,12 +35,6 @@ async function prepareExecution(options) {
     envFallback,
     shell,
   });
-  const security = await prepareExecutionSecurity(options, Client);
-  if (signal?.aborted)
-    throw new SshError("SSH operation cancelled", "SSH_CANCELLED", undefined, {
-      operation: "exec",
-      phase: "options",
-    });
   return {
     host,
     port,

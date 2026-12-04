@@ -2,6 +2,50 @@ import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
 import sshExec from "../../../../src/exec/runner/pipeline/execute.mjs";
 
+test("maps pipeline output and result metadata", async () => {
+  class OutputClient {
+    on(event, fn) {
+      this.handlers ??= {};
+      this.handlers[event] = fn;
+      return this;
+    }
+    connect() {
+      this.handlers.ready();
+    }
+    end() {}
+    exec(_, callback) {
+      callback(null, {
+        on(event, fn) {
+          if (event === "exit") fn(7, "TERM");
+          if (event === "close") queueMicrotask(() => fn(7, "TERM"));
+          if (event === "data") {
+            fn("abcdef");
+            fn("abcdef");
+            fn("abcdef");
+          }
+          return this;
+        },
+        stderr: {
+          on(event, fn) {
+            if (event === "data") fn("err");
+            return this;
+          },
+        },
+        close() {},
+      });
+    }
+  }
+  await expect(
+    sshExec({
+      host: "x",
+      commands: ["run"],
+      privateKey: "KEY",
+      maxOutput: 3,
+      ClientClass: OutputClient,
+    }),
+  ).resolves.toMatchObject([{ stdout: "abc", truncated: true, code: 7, signal: "TERM" }]);
+});
+
 test("rejects execution without options", async () => {
   await expect(sshExec()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
 });

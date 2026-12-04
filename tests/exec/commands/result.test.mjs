@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
 import createCommandResult from "../../../src/exec/commands/result.mjs";
-import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -31,48 +30,4 @@ test("creates a normalized command result from exit and close state", () => {
     truncated: false,
   });
   expect(result.duration).toBeGreaterThanOrEqual(0);
-});
-
-test("maps pipeline output and result metadata", async () => {
-  class OutputClient {
-    on(event, fn) {
-      this.handlers ??= {};
-      this.handlers[event] = fn;
-      return this;
-    }
-    connect() {
-      this.handlers.ready();
-    }
-    end() {}
-    exec(_, callback) {
-      callback(null, {
-        on(event, fn) {
-          if (event === "exit") fn(7, "TERM");
-          if (event === "close") queueMicrotask(() => fn(7, "TERM"));
-          if (event === "data") {
-            fn("abcdef");
-            fn("abcdef");
-            fn("abcdef");
-          }
-          return this;
-        },
-        stderr: {
-          on(event, fn) {
-            if (event === "data") fn("err");
-            return this;
-          },
-        },
-        close() {},
-      });
-    }
-  }
-  await expect(
-    sshExec({
-      host: "x",
-      commands: ["run"],
-      privateKey: "KEY",
-      maxOutput: 3,
-      ClientClass: OutputClient,
-    }),
-  ).resolves.toMatchObject([{ stdout: "abc", truncated: true, code: 7, signal: "TERM" }]);
 });

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import validateShellPty from "../../src/shell/validate-pty.mjs";
+import validateShellPty from "../../../src/shell/validate/pty.mjs";
 
 test("accepts terminal dimensions", () => {
   expect(() => validateShellPty({ term: "xterm", cols: 80, rows: 24 })).not.toThrow();

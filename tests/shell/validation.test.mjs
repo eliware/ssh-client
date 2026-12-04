@@ -2,7 +2,6 @@ import { expect, jest, test } from "@jest/globals";
 import { EventEmitter } from "node:events";
 import openShell from "../../src/shell.mjs";
 import connect from "../../src/connection/lifecycle/client/connect.mjs";
-import validateShellTimeout from "../../src/shell/validation.mjs";
 
 test("validates shell options and setup failures", async () => {
   const controller = new AbortController();
@@ -28,13 +27,6 @@ test("validates shell options and setup failures", async () => {
       },
     }),
   ).rejects.toThrow("string failure");
-});
-
-test("validates non-negative finite shell timeouts", () => {
-  expect(() => validateShellTimeout(0)).not.toThrow();
-  expect(() => validateShellTimeout(10)).not.toThrow();
-  expect(() => validateShellTimeout(-1)).toThrow("shell timeout");
-  expect(() => validateShellTimeout(Infinity)).toThrow("shell timeout");
 });
 
 test("wraps input failures through a connection", async () => {

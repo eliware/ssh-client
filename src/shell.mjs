@@ -1,5 +1,4 @@
-import validateShellTimeout from "./shell/validation.mjs";
-import validateShellPty from "./shell/validate-pty.mjs";
+import validateShellOptions from "./shell/validate/options.mjs";
 import attachShellStream from "./shell/stream.mjs";
 import createShellControl from "./shell/control.mjs";
 import completeShellSetup from "./shell/completion.mjs";
@@ -11,8 +10,7 @@ function openShell(
 ) {
   return new Promise((resolve, reject) => {
     try {
-      validateShellTimeout(timeout);
-      validateShellPty({ term, cols, rows });
+      validateShellOptions({ timeout, term, cols, rows });
     } catch (error) {
       return reject(error);
     }
