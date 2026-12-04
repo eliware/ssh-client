@@ -28,3 +28,22 @@ test("ignores repeated settlement attempts", () => {
   expect(resolve).toHaveBeenCalledTimes(1);
   expect(reject).not.toHaveBeenCalled();
 });
+
+test("coordinates cancellation with SFTP cleanup", async () => {
+  const controller = new AbortController();
+  const handle = { end: jest.fn() };
+  const rejected = new Promise((_resolve, reject) => {
+    const control = createTransferControl({
+      signal: controller.signal,
+      timeout: 0,
+      operation: "upload",
+      resolve: jest.fn(),
+      reject,
+    });
+    control.setSftp(handle);
+  });
+  const rejection = expect(rejected).rejects.toMatchObject({ code: "SSH_CANCELLED" });
+  controller.abort();
+  await rejection;
+  expect(handle.end).toHaveBeenCalledTimes(1);
+});

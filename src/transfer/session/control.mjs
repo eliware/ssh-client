@@ -1,4 +1,4 @@
-import cancellationError from "./cancellation-error.mjs";
+import createTransferCancelHandler from "./create-cancel-handler.mjs";
 import normalizeTransferError from "./normalize-error.mjs";
 import timeoutError from "./timeout-error.mjs";
 import createTransferLifecycle from "./lifecycle.mjs";
@@ -31,7 +31,7 @@ function createTransferControl({ signal, timeout, operation, resolve, reject }) 
       resolve,
       reject,
     });
-  const cancel = () => finish(cancellationError(operation));
+  const cancel = createTransferCancelHandler(operation, finish);
   lifecycle.start(cancel, () => finish(timeoutError(operation)));
   return {
     finish,

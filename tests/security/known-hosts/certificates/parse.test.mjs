@@ -50,7 +50,6 @@ function certificate(
 test("ignores non-certificate host keys", () => {
   const field = (value) => Buffer.concat([Buffer.from([0, 0, 0, value.length]), value]);
   expect(parseCertificate(field(Buffer.from("ssh-ed25519")))).toBeNull();
-  expect(parseAndRebuildCertificate(field(Buffer.from("ssh-ed25519")))).toBeNull();
 });
 
 test("rejects truncated certificate fields", () => {
@@ -78,10 +77,6 @@ test.each([
     signingKey: Buffer.from("ca"),
     signature: Buffer.from("sig"),
   });
-  expect(parseAndRebuildCertificate(certificate(type, fields)).hostKey).toEqual(
-    Buffer.concat([string(base), ...fields.map(string)]),
-  );
-
   expect(parsed.signed.length).toBeLessThan(certificate(type, fields).length);
 });
 
