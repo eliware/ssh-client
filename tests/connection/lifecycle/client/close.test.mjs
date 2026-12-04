@@ -1,5 +1,4 @@
 import { expect, jest, test } from "@jest/globals";
-import connect from "../../../../src/connection/lifecycle/client/connect.mjs";
 import closeConnection from "../../../../src/connection/lifecycle/client/close.mjs";
 
 test("closeConnection closes its client and updates state", async () => {
@@ -12,40 +11,6 @@ test("closeConnection closes its client and updates state", async () => {
   };
   await expect(closeConnection(client, (state) => states.push(state))).resolves.toBeUndefined();
   expect(states).toEqual(["closing", "closed"]);
-});
-
-test("rejects close when the transport emits a shutdown error", async () => {
-  class ErrorOnClose {
-    once(event, fn) {
-      this.handlers ??= {};
-      this.handlers[event] = fn;
-      if (event === "ready") queueMicrotask(fn);
-      return this;
-    }
-    connect() {}
-    end() {
-      this.handlers.error(Error("shutdown"));
-    }
-  }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: ErrorOnClose });
-  await expect(client.close()).rejects.toMatchObject({
-    code: "SSH_CONNECTION",
-  });
-  expect(client.state).toBe("closed");
-});
-
-test("forces close fallback when destroy is unavailable", async () => {
-  class StuckClient {
-    once(event, callback) {
-      if (event === "ready") queueMicrotask(callback);
-      return this;
-    }
-    connect() {}
-    end() {}
-  }
-  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: StuckClient });
-  await expect(client.close()).resolves.toBeUndefined();
-  expect(client.state).toBe("closed");
 });
 
 test("closes after the client end method throws", async () => {

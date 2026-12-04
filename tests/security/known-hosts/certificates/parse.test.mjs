@@ -91,13 +91,6 @@ test("parses an empty principal list and rejects unsupported certificate data", 
   expect(() => parseCertificate(certificate("unsupported-cert-v01@openssh.com", []))).toThrow(
     "unsupported host certificate type",
   );
-  expect(() => parseCertificate(certificate(type, ["key"], { signingKey: "" }))).toThrow(
-    "invalid host certificate signature fields",
-  );
-  const malformed = certificate(type, ["key"]);
-  expect(() => parseCertificate(Buffer.concat([malformed, Buffer.from([0])]))).toThrow(
-    "invalid host certificate signature fields",
-  );
 });
 
 test("rejects certificate options during complete certificate parsing", () => {

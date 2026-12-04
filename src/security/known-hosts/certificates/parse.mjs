@@ -2,6 +2,7 @@ import readString from "../encoding/read/string.mjs";
 import readUint64 from "../encoding/read/uint64.mjs";
 import readUint32 from "../encoding/read/uint32.mjs";
 import readPrincipals from "./principals.mjs";
+import validateSignatureFields from "./validate-signature-fields.mjs";
 
 const CERT_SUFFIX = "-cert-v01@openssh.com";
 
@@ -51,8 +52,7 @@ function parseCertificateFields(key) {
   offset = signingKey.next;
   const signed = key.subarray(0, offset);
   const signature = readString(key, offset);
-  if (signature.next !== key.length || !signingKey.value.length)
-    throw new Error("invalid host certificate signature fields");
+  validateSignatureFields(key, signature, signingKey);
   return {
     typeText,
     base,

@@ -72,3 +72,35 @@ test("executes a command through the reusable connection adapter", async () => {
   await expect(client.exec(["true"], { timeout: 100 })).resolves.toHaveLength(1);
   await client.close();
 });
+
+test("rejects close when the transport emits a shutdown error", async () => {
+  class ErrorOnClose {
+    once(event, fn) {
+      this.handlers ??= {};
+      this.handlers[event] = fn;
+      if (event === "ready") queueMicrotask(fn);
+      return this;
+    }
+    connect() {}
+    end() {
+      this.handlers.error(Error("shutdown"));
+    }
+  }
+  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: ErrorOnClose });
+  await expect(client.close()).rejects.toMatchObject({ code: "SSH_CONNECTION" });
+  expect(client.state).toBe("closed");
+});
+
+test("forces close fallback when destroy is unavailable", async () => {
+  class StuckClient {
+    once(event, callback) {
+      if (event === "ready") queueMicrotask(callback);
+      return this;
+    }
+    connect() {}
+    end() {}
+  }
+  const client = await connect({ host: "router", privateKey: "KEY", ClientClass: StuckClient });
+  await expect(client.close()).resolves.toBeUndefined();
+  expect(client.state).toBe("closed");
+});

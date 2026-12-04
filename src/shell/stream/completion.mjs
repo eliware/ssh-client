@@ -1,5 +1,4 @@
-import SshError from "../../errors/ssh-error.mjs";
-import cleanupShellStreamOnError from "./error/cleanup.mjs";
+import rejectShellStreamError from "./error/completion.mjs";
 export default function createStreamCompletion(stream, closeStream) {
   if (typeof stream.once !== "function") return Promise.resolve({ code: null });
   return new Promise((resolve, reject) => {
@@ -14,13 +13,7 @@ export default function createStreamCompletion(stream, closeStream) {
     stream.once("error", (error) => {
       if (done) return;
       done = true;
-      cleanupShellStreamOnError(stream, closeStream);
-      reject(
-        new SshError(`SSH shell error: ${error.message || String(error)}`, "SSH_SHELL", error, {
-          operation: "shell",
-          phase: "stream",
-        }),
-      );
+      rejectShellStreamError(error, stream, closeStream, reject);
     });
   });
 }
