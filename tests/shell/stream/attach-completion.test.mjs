@@ -16,18 +16,18 @@ test("attaches completion and returns a bound close method", async () => {
   expect(typeof stream.completion.then).toBe("function");
   closeStream();
   expect(close).toHaveBeenCalledTimes(1);
-  handlers.get("end")();
+  handlers.get("close")(null);
   await expect(stream.completion).resolves.toEqual({ code: null });
 });
 
 test("attaches completion when the stream has no close method", async () => {
-  let onEnd;
+  let onClose;
   const stream = {
     once: (event, callback) => {
-      if (event === "end") onEnd = callback;
+      if (event === "close") onClose = callback;
     },
   };
   expect(attachStreamCompletion(stream)).toBeUndefined();
-  onEnd();
+  onClose(null);
   await expect(stream.completion).resolves.toEqual({ code: null });
 });

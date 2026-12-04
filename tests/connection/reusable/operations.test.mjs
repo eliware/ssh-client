@@ -93,6 +93,23 @@ test("waits for active queued work before ending the connection", async () => {
   expect(end).toHaveBeenCalledTimes(1);
 });
 
+test("forces close when active queued work does not settle", async () => {
+  let finishExecution;
+  reusableExec.mockImplementationOnce(() => new Promise((resolve) => (finishExecution = resolve)));
+  const end = jest.fn();
+  const api = createReusableClientApi(createApiClient(end), { host: "router" });
+  const execution = api.exec(["run"]);
+  await Promise.resolve();
+  await Promise.resolve();
+  const closing = api.close();
+  await jest.advanceTimersByTimeAsync(1000);
+  await closing;
+  expect(api.state).toBe("closed");
+  expect(end).not.toHaveBeenCalled();
+  finishExecution("done");
+  await expect(execution).resolves.toBe("done");
+});
+
 test("closes API state after shell and command timeouts", async () => {
   const shellTimeout = Object.assign(Error("shell timeout"), { code: "SSH_TIMEOUT" });
   openShell.mockRejectedValueOnce(shellTimeout);
@@ -140,7 +157,7 @@ test("runs open operations with their inputs and queue policy", async () => {
   expect(openShell).toHaveBeenNthCalledWith(2, "client", {});
   expect(reusableUpload).toHaveBeenCalledWith(expect.any(Object), { localPath: "a" });
   expect(reusableDownload).toHaveBeenCalledWith(expect.any(Object), { remotePath: "b" });
-  expect(queued).toHaveBeenCalledTimes(4);
+  expect(queued).toHaveBeenCalledTimes(6);
 });
 
 test("rejects operations when state is closed", async () => {

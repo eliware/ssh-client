@@ -14,6 +14,7 @@ function closeConnection(client, setState, drain = () => Promise.resolve()) {
       if (settled) return;
       settled = true;
       clearTimeout(fallback);
+      if (error) safelyDestroy(client);
       detachEvents();
       setState("closed");
       if (error) reject(createConnectionCloseError(error));
@@ -23,19 +24,17 @@ function closeConnection(client, setState, drain = () => Promise.resolve()) {
       detachEvents = attachCloseEvents(client, finish);
     } catch (error) {
       detachEvents = () => {};
-      safelyDestroy(client);
       finish(error);
       return;
     }
+    fallback = startCloseFallback(client, finish);
     Promise.resolve()
       .then(drain)
       .then(() => {
         if (settled) return;
-        fallback = startCloseFallback(client, finish);
         endClient(client, finish);
       })
       .catch((error) => {
-        safelyDestroy(client);
         finish(error);
       });
   });

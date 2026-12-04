@@ -24,3 +24,14 @@ test("closes the active channel when a value exceeds the limit", () => {
   expect(output.truncated).toBe(true);
   expect(close).toHaveBeenCalledTimes(1);
 });
+
+test("notifies handlers when output reaches its limit", () => {
+  const output = createOutputCollector(2, () => ({ close() {} }));
+  const firstHandler = jest.fn();
+  output.onLimit(firstHandler);
+  output.add("stdout", "abc");
+  expect(firstHandler).toHaveBeenCalledTimes(1);
+  const lateHandler = jest.fn();
+  output.onLimit(lateHandler);
+  expect(lateHandler).toHaveBeenCalledTimes(1);
+});

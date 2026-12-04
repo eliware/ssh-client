@@ -5,7 +5,13 @@ import notifyOutputLimit from "./limit-notification.mjs";
 function collectOutput({ state, target, data, maxOutput, getChannel, onLimit }) {
   const truncated = state.truncated;
   const current = state.stdoutBytes + state.stderrBytes;
-  const remaining = enforceOutputLimit({ state, maxOutput, current, getChannel });
+  const remaining = enforceOutputLimit({
+    state,
+    maxOutput,
+    current,
+    chunkBytes: Buffer.byteLength(Buffer.from(data)),
+    getChannel,
+  });
   if (remaining === undefined) return;
   const { chunkBytes, consumed } = appendOutput(state, target, data, remaining);
   enforceOutputLimit({ state, maxOutput, current, chunkBytes, consumed, getChannel });

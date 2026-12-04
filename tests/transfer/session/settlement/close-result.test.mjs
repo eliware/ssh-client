@@ -22,3 +22,18 @@ test("dispatches asynchronous close failures", async () => {
   await Promise.resolve();
   expect(finish).toHaveBeenCalledWith(error);
 });
+
+test("dispatches a throwing then getter", () => {
+  const finish = jest.fn();
+  const error = Error("then getter failed");
+  const result = new Proxy(
+    {},
+    {
+      get(_target, property) {
+        if (property === "then") throw error;
+      },
+    },
+  );
+  dispatchTransferCloseResult(result, finish);
+  expect(finish).toHaveBeenCalledWith(error);
+});

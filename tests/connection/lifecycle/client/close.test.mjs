@@ -21,12 +21,14 @@ test("rejects close errors and ignores later close events", async () => {
       if (event === "close") throw Error("remove failed");
     }),
     end() {},
+    destroy: jest.fn(),
   };
   const closing = closeConnection(client, () => {});
   events.get("error")(Error("close failed"));
   events.get("close")();
   await expect(closing).rejects.toMatchObject({ code: "SSH_CONNECTION" });
   expect(client.removeListener).toHaveBeenCalledTimes(3);
+  expect(client.destroy).toHaveBeenCalledTimes(1);
 });
 
 test("destroys the client and closes state when listener setup fails", async () => {

@@ -18,7 +18,7 @@ function createShellHandler({ client, options, state, close, admit }) {
           });
           return session;
         }),
-      false,
+      true,
       {},
       (_session, metadata) => logRecord(options.logger, "verbose", "SSH shell opened", metadata),
     );

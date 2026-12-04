@@ -2,12 +2,14 @@ function enforceOutputLimit({ state, maxOutput, current, chunkBytes, consumed, g
   if (state.truncated) return undefined;
   const remaining = maxOutput - current;
   if (current >= maxOutput) {
-    state.truncated = true;
-    getChannel()?.close?.();
+    if (chunkBytes > 0) {
+      state.truncated = true;
+      getChannel()?.close?.();
+    }
     return undefined;
   }
   if (consumed === undefined) return remaining;
-  if (current + consumed >= maxOutput || chunkBytes > remaining) {
+  if (chunkBytes > consumed) {
     state.truncated = true;
     getChannel()?.close?.();
   }

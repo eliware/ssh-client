@@ -2,13 +2,25 @@ import { promises as fs } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { connect } from "@eliware/ssh-client";
+import { connect, loadKey } from "@eliware/ssh-client";
+
+const keyFallbackAvailable =
+  process.env.SSH_CLIENT_INTEGRATION === "1" &&
+  !process.env.SSH_CLIENT_INTEGRATION_PRIVATE_KEY &&
+  !process.env.SSH_CLIENT_INTEGRATION_PASSWORD
+    ? await loadKey().then(
+        () => true,
+        () => false,
+      )
+    : false;
 
 const enabled =
   process.env.SSH_CLIENT_INTEGRATION === "1" &&
   process.env.SSH_CLIENT_INTEGRATION_HOST &&
   process.env.SSH_CLIENT_INTEGRATION_USER &&
-  (process.env.SSH_CLIENT_INTEGRATION_PRIVATE_KEY || process.env.SSH_CLIENT_INTEGRATION_PASSWORD) &&
+  (process.env.SSH_CLIENT_INTEGRATION_PRIVATE_KEY ||
+    process.env.SSH_CLIENT_INTEGRATION_PASSWORD ||
+    keyFallbackAvailable) &&
   (process.env.SSH_CLIENT_INTEGRATION_KNOWN_HOSTS || process.env.SSH_CLIENT_INTEGRATION_CA);
 
 if (!enabled) throw Error("Set the SSH_CLIENT_INTEGRATION variables before running this example.");

@@ -1,7 +1,11 @@
 function dispatchTransferCloseResult(closeResult, finish) {
-  if (closeResult && typeof closeResult.then === "function")
-    Promise.resolve(closeResult).then(() => finish(), finish);
-  else finish(closeResult);
+  try {
+    if (closeResult && typeof closeResult.then === "function")
+      Promise.resolve(closeResult).then(() => finish(), finish);
+    else finish(closeResult);
+  } catch (error) {
+    finish(error);
+  }
 }
 
 export default dispatchTransferCloseResult;

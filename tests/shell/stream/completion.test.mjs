@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import createStreamCompletion from "../../../src/shell/stream/completion.mjs";
-test("uses the close exit code when end arrives first", async () => {
+test("uses the shell close exit code", async () => {
   const handlers = {};
   const stream = {
     once: (event, fn) => {
@@ -9,7 +9,6 @@ test("uses the close exit code when end arrives first", async () => {
     end: jest.fn(),
   };
   const completion = createStreamCompletion(stream, jest.fn());
-  handlers.end();
   handlers.close(0, "SIGTERM");
   await expect(completion).resolves.toEqual({ code: 0, signal: "SIGTERM" });
 });
@@ -34,7 +33,6 @@ test("rejects a stream error and ignores later events", async () => {
   const close = jest.fn();
   const completion = createStreamCompletion(stream, close);
   stream.error(Error("broken"));
-  stream.end();
   stream.close();
   stream.error(Error("late error"));
   await expect(completion).rejects.toMatchObject({ code: "SSH_SHELL" });
