@@ -4,22 +4,26 @@
 
 ### Breaking changes
 
-- Require a trusted host source for custom SSH clients. When you upgrade, provide `hostVerifier`, `knownHosts`, `knownHostsPath`, or `hostCaPath` for each connection.
-
-### Security
-
-- Apply host verification to custom SSH clients before they receive authentication credentials.
+- Require host trust configuration for custom `ClientClass` connections. Set `hostVerifier`, `knownHosts`, `knownHostsPath`, or `hostCaPath`.
+- Move logger imports from `@eliware/log` to `@eliware/common/log`.
 
 ### Changed
 
-- Update dependencies and repository validation rules for Eliware Test 17.
-- Use logger types and examples from `@eliware/common`.
-- Split connection setup, event handling, long-term operations, and transport logic into focused modules.
-- Split command validation, environment rendering, output limits, and timeout handling into focused modules.
-- Split known-host and certificate validation into focused modules.
-- Split shell stream setup and file copy option handling into focused modules.
-- Split public TypeScript declarations into sidecar files while preserving package exports.
-- Remove shared release approval, version, and tag guidance from repository documentation.
+- Make public `createHostVerifier()` use the default SSH utilities.
+- Accept `[host]:port` as a certificate identity for non-default ports.
+- Let the integration example use library key fallback when integration credentials are unset.
+
+### Fixed
+
+- Validate certificate signature fields, algorithms, and ECDSA curves before trust.
+- Complete shutdown when connection, shell, or command setup fails.
+- Reject file-copy promises when SFTP cleanup throws.
+- Keep truncated command output on a valid UTF-8 boundary.
+- Reject unsafe `cmd` fallback environment values.
+
+### Security
+
+- Pass the prepared host verifier to custom clients before authentication.
 
 ## 15.0.1 — 2026-10-26
 

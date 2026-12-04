@@ -49,9 +49,8 @@ Use placeholder values in documentation and keep credentials in a secret store.
 | `SSH_CLIENT_INTEGRATION_PORT`        | `22`.                          | No.                                                                    | `2222`                       |
 | `SSH_CLIENT_INTEGRATION_TRANSPORT`   | The built-in SSH client.       | No.                                                                    | `/path/to/custom-client.mjs` |
 | `SSH_CLIENT_INTEGRATION_REMOTE_PATH` | A generated file under `/tmp`. | No.                                                                    | `/tmp/ssh-client-check.txt`  |
-| `SSH_CLIENT_INTEGRATION_CERT`        | Unset.                         | No. Set it with the CA path to test certificate verification.          | `/path/to/host-cert.pub`     |
 
 Run `node examples/integration.mjs` from the repository root after you set the required values.
 The example checks a command, uploads a file, downloads it, and checks its contents.
-When you set the certificate and CA paths, it also checks certificate verification.
+When the server presents a host certificate, set `SSH_CLIENT_INTEGRATION_CA` to verify it during the SSH handshake.
 The example exits without an error when each check passes.
