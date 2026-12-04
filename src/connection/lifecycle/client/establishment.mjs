@@ -1,5 +1,6 @@
 import attachEstablishmentListeners from "../establishment-listeners.mjs";
 import startClientTimeout from "./timeout.mjs";
+import createTransportConnector from "./connect-transport.mjs";
 import createReadinessHandlers from "./readiness.mjs";
 
 function startClientEstablishment(client, config, timeout) {
@@ -16,9 +17,10 @@ function startClientEstablishment(client, config, timeout) {
       if (cause) reject(cause);
       else resolve(client);
     };
-    handlers = createReadinessHandlers(client, finish);
+    const connector = createTransportConnector(client, finish, (cause) => handlers.error(cause));
+    handlers = createReadinessHandlers(finish, connector.isReady);
     detach = attachEstablishmentListeners(client, {
-      onReady: handlers.ready,
+      onReady: connector.ready,
       onError: handlers.error,
       onEnd: handlers.end,
       onClose: handlers.close,
@@ -28,7 +30,7 @@ function startClientEstablishment(client, config, timeout) {
       return;
     }
     timer = startClientTimeout(client, timeout, finish);
-    handlers.connect(config);
+    connector.connect(config);
   });
 }
 

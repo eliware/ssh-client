@@ -140,6 +140,30 @@ test("wraps synchronous command invocation errors", () => {
   );
 });
 
+test("normalizes errors returned through the command callback", () => {
+  const finish = jest.fn();
+  const context = {
+    maxOutput: 10,
+    commandTimeout: 0,
+    keepAlive: false,
+    conn: { exec: (_command, callback) => callback(Error("callback failed")) },
+    cwd: undefined,
+    env: undefined,
+    envFallback: undefined,
+    pty: false,
+    results: [],
+    setCommandStarting: jest.fn(),
+    setActiveTimer: jest.fn(),
+    clearActiveTimer: jest.fn(),
+    isSettled: () => false,
+    finish,
+  };
+  runCommand(context, "echo failure", jest.fn());
+  expect(finish).toHaveBeenCalledWith(
+    expect.objectContaining({ code: "SSH_EXEC", message: "SSH exec error: callback failed" }),
+  );
+});
+
 test("clears a timer when the command timeout completes synchronously", async () => {
   jest.useFakeTimers();
   const context = {

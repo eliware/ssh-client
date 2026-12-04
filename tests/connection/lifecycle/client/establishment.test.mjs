@@ -16,17 +16,6 @@ class EventClient {
   }
 }
 
-test("resolves when the transport becomes ready", async () => {
-  class ReadyClient extends EventClient {
-    connect() {
-      this.handlers.get("ready")();
-      this.handlers.get("error")(Error("late error"));
-    }
-  }
-  const client = new ReadyClient();
-  await expect(startClientEstablishment(client, {}, 100)).resolves.toBe(client);
-});
-
 test("resolves when connect throws after a synchronous ready event", async () => {
   class ReadyThenThrowClient extends EventClient {
     connect() {
@@ -106,12 +95,16 @@ test("rejects when a transport error fires during listener setup", async () => {
   expect(client.connect).not.toHaveBeenCalled();
 });
 
-test("starts the transport before a queued ready event resolves", async () => {
+test("starts the transport before queued readiness resolves", async () => {
   class QueuedReadyClient extends EventClient {
     connect = jest.fn();
     once(event, callback) {
       super.once(event, callback);
-      if (event === "ready") queueMicrotask(callback);
+      if (event === "ready")
+        queueMicrotask(() => {
+          callback();
+          this.handlers.get("error")?.(Error("late error"));
+        });
       return this;
     }
   }

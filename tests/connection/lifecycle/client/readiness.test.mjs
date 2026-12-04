@@ -1,16 +1,16 @@
 import { expect, jest, test } from "@jest/globals";
 import createReadinessHandlers from "../../../../src/connection/lifecycle/client/readiness.mjs";
 
-test("settles successfully when readiness follows connect", () => {
+test("reports transport errors only before readiness", () => {
   const finish = jest.fn();
-  const handlers = createReadinessHandlers({ connect: () => handlers.ready() }, finish);
-  handlers.connect({});
-  expect(finish).toHaveBeenCalledTimes(1);
-});
-
-test("reports a connection error before readiness", () => {
-  const finish = jest.fn();
-  const handlers = createReadinessHandlers({ connect() {} }, finish);
+  let ready = false;
+  const handlers = createReadinessHandlers(finish, () => ready);
   handlers.error(Error("connect failed"));
   expect(finish).toHaveBeenCalledWith(expect.objectContaining({ code: "SSH_CONNECTION" }));
+  finish.mockClear();
+  ready = true;
+  handlers.error(Error("late error"));
+  handlers.end();
+  handlers.close();
+  expect(finish).not.toHaveBeenCalled();
 });

@@ -9,7 +9,7 @@ function runCommand(context, command, next) {
   const output = createOutputCollector(context.maxOutput, () => channel.value);
   context.setCommandStarting(true);
   const callback = createCommandCallback({ context, command, output, started, next, channel });
-  try {
+  callback.invoke((done) => {
     invokeCommand(
       context.conn,
       buildCommand(command, {
@@ -18,12 +18,9 @@ function runCommand(context, command, next) {
         envFallback: context.envFallback,
       }),
       { env: context.env, envFallback: context.envFallback, pty: context.pty },
-      callback.done,
+      done,
     );
-  } catch (error) {
-    callback.fail(error);
-  }
-  callback.finishInvocation();
+  });
 }
 
 export default runCommand;

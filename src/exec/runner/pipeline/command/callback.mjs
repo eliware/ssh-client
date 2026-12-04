@@ -24,7 +24,7 @@ function createCommandCallback({
       stream?.close?.();
       return;
     }
-    if (error) return context.finish(createPipelineError("channel", error));
+    if (error) return fail(error);
     channel.value = stream;
     attachCommandChannel({
       stream,
@@ -40,15 +40,27 @@ function createCommandCallback({
       next,
     });
   };
+  const fail = (error) => {
+    if (completed || context.isSettled()) return;
+    completed = true;
+    timer.clear();
+    context.setCommandStarting(false);
+    context.finish(createPipelineError("channel", error));
+  };
+  const finishInvocation = () => {
+    if (completed) timer.clear();
+    context.setCommandStarting(false);
+  };
   return {
     done,
-    finishInvocation() {
-      if (completed) timer.clear();
-      context.setCommandStarting(false);
-    },
-    fail(error) {
-      timer.clear();
-      context.finish(createPipelineError("channel", error));
+    invoke(invocation) {
+      try {
+        invocation(done);
+      } catch (error) {
+        fail(error);
+      } finally {
+        finishInvocation();
+      }
     },
   };
 }
