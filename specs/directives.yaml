@@ -1,4 +1,4 @@
-version: "17.0"
+version: "18.0"
 description: Lists requirements for the SSH client library.
 directives:
   - id: E-210.0

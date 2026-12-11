@@ -1,5 +1,11 @@
 # Release Notes
 
+## 18.0.0 — 2026-12-11
+
+### Changed
+
+- Update the development test dependency to `@eliware/test` 18.0.0.
+
 ## 17.0.0 — 2026-12-04
 
 ### Breaking changes
