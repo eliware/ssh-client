@@ -12,14 +12,17 @@ async function prepareExecutionWithCancellation(options) {
     earlyAborted = true;
   };
   options.signal?.addEventListener("abort", earlyAbort, { once: true });
-  const config = await prepareExecution(options);
-  options.signal?.removeEventListener("abort", earlyAbort);
-  if (earlyAborted)
-    throw new SshError("SSH operation cancelled", "SSH_CANCELLED", undefined, {
-      operation: "exec",
-      phase: "options",
-    });
-  return config;
+  try {
+    const config = await prepareExecution(options);
+    if (earlyAborted)
+      throw new SshError("SSH operation cancelled", "SSH_CANCELLED", undefined, {
+        operation: "exec",
+        phase: "options",
+      });
+    return config;
+  } finally {
+    options.signal?.removeEventListener("abort", earlyAbort);
+  }
 }
 
 export default prepareExecutionWithCancellation;
