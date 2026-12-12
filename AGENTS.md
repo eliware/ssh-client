@@ -36,7 +36,6 @@ Follow the [host trust guide](docs/security.md) for host verification and creden
 ## Changes
 
 Keep each requirement in its authoritative specification.
-Follow Eliware Operations procedures for release authorization.
 
 ## Library
 
