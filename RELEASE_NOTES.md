@@ -4,8 +4,12 @@
 
 ### Changed
 
-- Apply the approved package description and keywords for SSH host verification, remote commands, interactive shells, and SFTP transfers.
+- Update package metadata to describe verified SSH connections for remote commands, interactive shells, and SFTP file transfers.
 - Update the shared utilities dependency to `@eliware/common` 19.0.0.
+
+### Fixed
+
+- Remove the abort listener after SSH command option setup succeeds or fails.
 
 ## 18.0.0 — 2026-12-11
 
