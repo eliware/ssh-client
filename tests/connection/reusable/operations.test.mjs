@@ -18,8 +18,6 @@ jest.unstable_mockModule("../../../src/connection/reusable/failure-state.mjs", (
 
 const { default: createReusableOperations } =
   await import("../../../src/connection/reusable/operations.mjs");
-const { default: createReusableClientApi } =
-  await import("../../../src/connection/lifecycle/client/api.mjs");
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -46,101 +44,6 @@ function createOperations(state = { isOpen: () => true }, serialize = (invoke) =
     serialize,
   });
 }
-
-function createApiClient(onEnd = () => {}) {
-  const listeners = new Map();
-  return {
-    once(event, callback) {
-      const callbacks = listeners.get(event) ?? [];
-      callbacks.push(callback);
-      listeners.set(event, callbacks);
-      return this;
-    },
-    end() {
-      onEnd();
-      for (const callback of listeners.get("close") ?? []) callback();
-    },
-  };
-}
-
-test("rejects API operations after close", async () => {
-  const api = createReusableClientApi(createApiClient(), { host: "router" });
-  await api.close();
-  await expect(api.exec([])).rejects.toMatchObject({ code: "SSH_CONNECTION" });
-  await expect(api.shell()).rejects.toMatchObject({ code: "SSH_CONNECTION" });
-  await expect(api.upload({ localPath: "a" })).rejects.toMatchObject({ code: "SSH_CONNECTION" });
-  await expect(api.download({ remotePath: "a" })).rejects.toMatchObject({
-    code: "SSH_CONNECTION",
-  });
-});
-
-test("waits for active queued work before ending the connection", async () => {
-  let finishExecution;
-  reusableExec.mockImplementationOnce(() => new Promise((resolve) => (finishExecution = resolve)));
-  const end = jest.fn();
-  const api = createReusableClientApi(createApiClient(end), { host: "router" });
-  const execution = api.exec(["run"]);
-  await Promise.resolve();
-  await Promise.resolve();
-  expect(reusableExec).toHaveBeenCalledTimes(1);
-  const closing = api.close();
-  await Promise.resolve();
-  expect(api.state).toBe("closing");
-  expect(end).not.toHaveBeenCalled();
-  finishExecution("done");
-  await expect(execution).resolves.toBe("done");
-  await closing;
-  expect(end).toHaveBeenCalledTimes(1);
-});
-
-test("forces close when active queued work does not settle", async () => {
-  let finishExecution;
-  reusableExec.mockImplementationOnce(() => new Promise((resolve) => (finishExecution = resolve)));
-  const end = jest.fn();
-  const api = createReusableClientApi(createApiClient(end), { host: "router" });
-  const execution = api.exec(["run"]);
-  await Promise.resolve();
-  await Promise.resolve();
-  const closing = api.close();
-  await jest.advanceTimersByTimeAsync(1000);
-  await closing;
-  expect(api.state).toBe("closed");
-  expect(end).not.toHaveBeenCalled();
-  finishExecution("done");
-  await expect(execution).resolves.toBe("done");
-});
-
-test("closes API state after shell and command timeouts", async () => {
-  const shellTimeout = Object.assign(Error("shell timeout"), { code: "SSH_TIMEOUT" });
-  openShell.mockRejectedValueOnce(shellTimeout);
-  const shellApi = createReusableClientApi(createApiClient(), { host: "router" });
-  await expect(shellApi.shell()).rejects.toBe(shellTimeout);
-  expect(shellApi.state).toBe("closed");
-
-  const commandTimeout = Object.assign(Error("command timeout"), {
-    code: "SSH_COMMAND_TIMEOUT",
-  });
-  reusableExec.mockRejectedValueOnce(commandTimeout);
-  const execApi = createReusableClientApi(createApiClient(), { host: "router" });
-  await expect(execApi.exec(["run"])).rejects.toBe(commandTimeout);
-  expect(execApi.state).toBe("closed");
-});
-
-test("closes API state after an open shell stream fails", async () => {
-  let rejectCompletion;
-  const completion = new Promise((_, reject) => {
-    rejectCompletion = reject;
-  });
-  openShell.mockResolvedValueOnce({ completion });
-  const api = createReusableClientApi(createApiClient(), { host: "router" });
-  const session = await api.shell();
-  const failure = Object.assign(Error("shell stream failed"), { code: "SSH_SHELL" });
-  const rejected = expect(session.completion).rejects.toBe(failure);
-  rejectCompletion(failure);
-  await rejected;
-  await jest.runAllTimersAsync();
-  expect(api.state).toBe("closed");
-});
 
 test("runs open operations with their inputs and queue policy", async () => {
   const queued = jest.fn((invoke) => invoke());

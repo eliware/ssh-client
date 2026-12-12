@@ -251,3 +251,39 @@ test("covers connection errors and cleanup failures through execution", async ()
   ).resolves.toEqual([]);
   expect(client.destroy).toHaveBeenCalled();
 });
+
+test("reports a remote command timeout through the execution pipeline", async () => {
+  class Client {
+    on(event, callback) {
+      if (event === "ready") this.ready = callback;
+      return this;
+    }
+    connect() {
+      this.ready();
+    }
+    end() {}
+    exec(_command, callback) {
+      callback(null, {
+        close() {},
+        on() {
+          return this;
+        },
+        stderr: {
+          on() {
+            return this;
+          },
+        },
+      });
+    }
+  }
+  await expect(
+    sshExec({
+      host: "x",
+      commands: ["hang"],
+      privateKey: "KEY",
+      hostVerifier: () => true,
+      commandTimeout: 1,
+      ClientClass: Client,
+    }),
+  ).rejects.toMatchObject({ code: "SSH_COMMAND_TIMEOUT" });
+});

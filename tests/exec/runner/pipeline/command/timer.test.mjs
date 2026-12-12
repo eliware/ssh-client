@@ -1,7 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import createCommandTimer from "../../../../../src/exec/runner/pipeline/command/timer.mjs";
 import createCommandCallback from "../../../../../src/exec/runner/pipeline/command/callback.mjs";
-import sshExec from "../../../../../src/exec/runner/pipeline/execute.mjs";
 
 function createContext(overrides = {}) {
   return {
@@ -95,40 +94,4 @@ test("destroys a reusable connection when timeout cleanup cannot end it", () => 
   } finally {
     jest.useRealTimers();
   }
-});
-
-test("reports a remote command timeout through the execution pipeline", async () => {
-  class Client {
-    on(event, callback) {
-      if (event === "ready") this.ready = callback;
-      return this;
-    }
-    connect() {
-      this.ready();
-    }
-    end() {}
-    exec(_command, callback) {
-      callback(null, {
-        close() {},
-        on() {
-          return this;
-        },
-        stderr: {
-          on() {
-            return this;
-          },
-        },
-      });
-    }
-  }
-  await expect(
-    sshExec({
-      host: "x",
-      commands: ["hang"],
-      privateKey: "KEY",
-      hostVerifier: () => true,
-      commandTimeout: 1,
-      ClientClass: Client,
-    }),
-  ).rejects.toMatchObject({ code: "SSH_COMMAND_TIMEOUT" });
 });

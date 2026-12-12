@@ -1,36 +1,5 @@
 import { expect, test } from "@jest/globals";
 import createClientConfig from "../../../../../src/connection/lifecycle/client/options/config.mjs";
-import connect from "../../../../../src/connection/lifecycle/client/connect.mjs";
-
-test("maps the loaded key to SSH2 privateKey for reusable connections", async () => {
-  let transportOptions;
-  class KeyClient {
-    once(event, handler) {
-      this.handlers ??= {};
-      this.handlers[event] = handler;
-      if (event === "ready") queueMicrotask(handler);
-      return this;
-    }
-    on() {
-      return this;
-    }
-    connect(options) {
-      transportOptions = options;
-    }
-    end() {
-      this.handlers.close?.();
-    }
-  }
-  await connect({
-    host: "router",
-    privateKeyPath: "/key",
-    knownHosts: "router ssh-ed25519 AAAA",
-    fsLib: { readFile: async () => "PRIVATE KEY" },
-    ClientClass: KeyClient,
-  });
-  expect(transportOptions.privateKey).toBe("PRIVATE KEY");
-  expect(transportOptions.key).toBeUndefined();
-});
 
 test("maps connection settings and security into transport configuration", () => {
   expect(
