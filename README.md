@@ -2,7 +2,7 @@
 
 ## @eliware/ssh-client [![npm](https://img.shields.io/npm/v/@eliware/ssh-client)](https://www.npmjs.com/package/@eliware/ssh-client) [![License](https://img.shields.io/github/license/eliware/ssh-client)](https://github.com/eliware/ssh-client/blob/main/LICENSE) [![CI](https://github.com/eliware/ssh-client/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/ssh-client/actions/workflows/ci.yaml)
 
-An ESM-first Node.js SSH client with host-key checks, long-lived connections, command execution, interactive shells, and SFTP transfers.
+Provides Node.js developers with verified SSH connections for remote commands, interactive shells, and SFTP file transfers.
 
 ## Table of Contents
 

@@ -1,5 +1,12 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-12
+
+### Changed
+
+- Apply the approved package description and keywords for SSH host verification, remote commands, interactive shells, and SFTP transfers.
+- Update the shared utilities dependency to `@eliware/common` 19.0.0.
+
 ## 18.0.0 — 2026-12-11
 
 ### Changed

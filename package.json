@@ -1,18 +1,17 @@
 {
   "name": "@eliware/ssh-client",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "An ESM-first Node.js SSH client with host-key checks, long-lived connections, command execution, interactive shells, and SFTP transfers.",
+  "description": "Provides Node.js developers with verified SSH connections for remote commands, interactive shells, and SFTP file transfers.",
   "keywords": [
     "ssh",
-    "ssh-client",
     "nodejs",
-    "private-key",
+    "sftp",
+    "host-key-verification",
+    "remote-commands",
+    "interactive-shell",
     "esm",
-    "typescript",
-    "automation",
-    "remote-exec",
-    "sequential-commands"
+    "library"
   ],
   "private": false,
   "publishConfig": {
@@ -43,11 +42,11 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^18.0.0",
+    "@eliware/common": "^19.0.0",
     "@eliware/ssh2": "^1.17.0"
   },
   "devDependencies": {
-    "@eliware/test": "^18.0.0",
+    "@eliware/test": "^19.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {
