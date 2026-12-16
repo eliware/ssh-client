@@ -91,6 +91,7 @@ Call `loadKey()` to read key text from `privateKey` or a key file.
 When you omit both values, it checks `SSH_PRIVATE_KEY_PATH`, `~/.ssh/id_ed25519`, and `~/.ssh/id_rsa` in order.
 It returns the first readable key file.
 Call `expandPath()` to expand a leading `~` to the user home directory.
+Pass a function as the second argument to supply a different home directory.
 Read the [environment variable guide](environment.md) for key and username fallback details.
 
 ```js

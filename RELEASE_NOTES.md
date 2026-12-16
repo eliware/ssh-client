@@ -7,6 +7,10 @@
 - Update `@eliware/common` and `@eliware/test` to 19.2.0.
 - Scope the `glob` and `minimatch` overrides to `@eliware/test`.
 
+### Fixed
+
+- Restore default home-directory expansion in the public `expandPath()` helper.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed
