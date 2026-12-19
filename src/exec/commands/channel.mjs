@@ -1,3 +1,5 @@
+import attachStderr from "./stderr.mjs";
+
 function attachChannel(stream, { output, onClose, onError, onStderrError }) {
   let exitCode;
   let exitSignal;
@@ -8,10 +10,7 @@ function attachChannel(stream, { output, onClose, onError, onStderrError }) {
   stream.on?.("close", onClose);
   stream.on?.("data", (data) => output.add("stdout", data));
   stream.on?.("error", onError);
-  if (stream.stderr) {
-    stream.stderr.on("data", (data) => output.add("stderr", data));
-    stream.stderr.on("error", onStderrError);
-  }
+  attachStderr(stream.stderr, output, onStderrError);
   return {
     get exitCode() {
       return exitCode;
