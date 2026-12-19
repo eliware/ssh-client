@@ -7,6 +7,10 @@
 - Update `@eliware/common` and `@eliware/test` to 21.0.0.
 - Update the scoped `minimatch` override.
 
+### Fixed
+
+- Reject connection setup when the transport throws after a synchronous readiness event.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed
