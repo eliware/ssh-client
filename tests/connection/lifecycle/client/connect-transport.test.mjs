@@ -58,5 +58,7 @@ test("routes connection throws according to readiness state", () => {
     onError,
   );
   errorAfterReady.connect({});
-  expect(finish).toHaveBeenCalledTimes(1);
+  expect(finish).not.toHaveBeenCalled();
+  expect(errorAfterReady.isReady()).toBe(false);
+  expect(onError).toHaveBeenLastCalledWith(expect.objectContaining({ message: "late" }));
 });

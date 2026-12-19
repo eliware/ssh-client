@@ -17,8 +17,8 @@ function createTransportConnector(client, finish, onError) {
         if (readyReceived) finish();
       } catch (cause) {
         connecting = false;
-        if (readyReceived) finish();
-        else onError(cause);
+        readyReceived = false;
+        onError(cause);
       }
     },
   };

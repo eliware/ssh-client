@@ -16,7 +16,7 @@ class EventClient {
   }
 }
 
-test("resolves when connect throws after a synchronous ready event", async () => {
+test("rejects when connect throws after a synchronous ready event", async () => {
   class ReadyThenThrowClient extends EventClient {
     connect() {
       this.handlers.get("ready")();
@@ -24,7 +24,10 @@ test("resolves when connect throws after a synchronous ready event", async () =>
     }
   }
   const client = new ReadyThenThrowClient();
-  await expect(startClientEstablishment(client, {}, 100)).resolves.toBe(client);
+  await expect(startClientEstablishment(client, {}, 100)).rejects.toMatchObject({
+    code: "SSH_CONNECTION",
+    message: "SSH connection error: connect failed",
+  });
 });
 
 test("rejects when connect throws before a ready event", async () => {
