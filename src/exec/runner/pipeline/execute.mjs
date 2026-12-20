@@ -1,4 +1,4 @@
-import SshError from "../../../errors/ssh-error.mjs";
+import attachExecutionCancellation from "./cancellation.mjs";
 import completeExecution from "./completion.mjs";
 import createExecutionEvents from "./create-execution/events.mjs";
 import createExecutionReadiness from "./create-execution/readiness.mjs";
@@ -30,14 +30,7 @@ async function sshExec(options = {}) {
         detachConnectionEvents,
       }),
     );
-    const abort = () =>
-      finish(
-        new SshError("SSH operation cancelled", "SSH_CANCELLED", undefined, {
-          operation: "exec",
-          phase: "queue",
-        }),
-      );
-    if (config.signal) config.signal.addEventListener("abort", abort, { once: true });
+    const abort = attachExecutionCancellation(config.signal, finish);
     const next = createExecutionQueue(config, state, finish);
     const connectionEvents = createExecutionEvents(state, finish);
     const onReady = createExecutionReadiness({
