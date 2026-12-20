@@ -1,5 +1,12 @@
 # Release Notes
 
+## 23.0.0 — 2026-12-20
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to 23.0.0.
+- Update the scoped `minimatch` override.
+
 ## 21.0.0 — 2026-12-18
 
 ### Changed
