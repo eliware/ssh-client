@@ -2,6 +2,10 @@ import { expect, test } from "@jest/globals";
 import sshExec from "../../../src/exec/runner/pipeline/execute.mjs";
 import validateOptions from "../../../src/exec/options/validation.mjs";
 
+test("rejects execution without options", async () => {
+  await expect(sshExec()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
+});
+
 test("validateOptions rejects missing host and commands", () => {
   expect(() => validateOptions({})).toThrow("host and commands[] are required");
 });

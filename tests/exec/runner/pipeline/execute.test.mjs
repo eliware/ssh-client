@@ -49,10 +49,6 @@ test("maps pipeline output and result metadata", async () => {
   ).resolves.toMatchObject([{ stdout: "abc", truncated: true, code: 7, signal: "TERM" }]);
 });
 
-test("rejects execution without options", async () => {
-  await expect(sshExec()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
-});
-
 test("returns output from a mocked SSH command", async () => {
   class Client {
     on(event, callback) {
