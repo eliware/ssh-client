@@ -1,6 +1,6 @@
 {
   "name": "@eliware/ssh-client",
-  "version": "23.0.0",
+  "version": "24.0.0",
   "type": "module",
   "description": "Provides Node.js developers with verified SSH connections for remote commands, interactive shells, and SFTP file transfers.",
   "keywords": [
@@ -42,11 +42,11 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^23.0.0",
+    "@eliware/common": "^24.0.0",
     "@eliware/ssh2": "^1.17.0"
   },
   "devDependencies": {
-    "@eliware/test": "^23.0.0",
+    "@eliware/test": "^24.0.0",
     "typescript": "^7.1.2"
   },
   "jest": {
