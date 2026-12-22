@@ -9,13 +9,12 @@ Each default applies when a variable is unset.
 | Name                   | Default                                               | Required                                              | Example               |
 | ---------------------- | ----------------------------------------------------- | ----------------------------------------------------- | --------------------- |
 | `SSH_PRIVATE_KEY_PATH` | Unset. The library then checks its default key files. | No.                                                   | `~/.ssh/id_ed25519`   |
-| `USER`                 | Unset.                                                | No. The library checks this before `USERNAME`.        | `operator`            |
-| `USERNAME`             | Unset.                                                | No. The library checks this after `USER`.             | `operator`            |
+| `USER`                 | Unset.                                                | No. The library uses this when `username` is unset.   | `operator`            |
 | `SSH_AUTH_SOCK`        | Unset.                                                | No. Pass its value as the `agent` option when needed. | `/path/to/agent.sock` |
 
 When `privateKey` and `privateKeyPath` are unset, the library checks `SSH_PRIVATE_KEY_PATH`.
 It then checks `~/.ssh/id_ed25519` and `~/.ssh/id_rsa`.
-When `username` is unset, the library uses `USER`, then `USERNAME`.
+When `username` is unset, the library uses `USER`.
 
 ## Command example
 

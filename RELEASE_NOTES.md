@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Limit local platform support to Enterprise Linux.
 - Update `@eliware/common` and `@eliware/test` to 25.0.0.
 
 ## 24.0.0 — 2026-12-20

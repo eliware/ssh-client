@@ -3,9 +3,7 @@ import prepareConnection from "../../../../src/connection/lifecycle/client/optio
 
 test("uses fallback username and default port", async () => {
   const originalUser = process.env.USER;
-  const originalUsername = process.env.USERNAME;
-  delete process.env.USER;
-  process.env.USERNAME = "fallback-user";
+  process.env.USER = "fallback-user";
   const mockFs = { readFile: jest.fn().mockResolvedValue("PRIVATEKEY") };
   try {
     const prepared = await prepareConnection({
@@ -20,7 +18,5 @@ test("uses fallback username and default port", async () => {
   } finally {
     if (originalUser === undefined) delete process.env.USER;
     else process.env.USER = originalUser;
-    if (originalUsername === undefined) delete process.env.USERNAME;
-    else process.env.USERNAME = originalUsername;
   }
 });

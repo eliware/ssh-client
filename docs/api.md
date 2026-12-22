@@ -25,27 +25,27 @@ Pass connection options to `connect()`, `sshExec()`, `upload()`, and `download()
 Standalone file-copy calls combine connection options with file-copy settings.
 Set `host` to a host name or IP address.
 The client uses port `22` when you omit `port`.
-The client uses `USER` or `USERNAME` when you omit `username`.
+The client uses `USER` when you omit `username`.
 
-| Option           | Meaning                                                                       |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `host`           | Required SSH host name or IP address.                                         |
-| `port`           | TCP endpoint number. Default: `22`.                                           |
-| `username`       | SSH account name. Default: `USER` or `USERNAME` from the process environment. |
-| `privateKey`     | Private key text.                                                             |
-| `privateKeyPath` | Path to a private key file.                                                   |
-| `passphrase`     | Passphrase for an encrypted private key.                                      |
-| `password`       | SSH account password.                                                         |
-| `agent`          | SSH agent socket path.                                                        |
-| `connectTimeout` | Connection and authentication limit in milliseconds. Default: `10000`.        |
-| `logger`         | Optional structured logger for operation records.                             |
-| `hostVerifier`   | Custom host-key verifier function.                                            |
-| `knownHosts`     | OpenSSH known-host records as text.                                           |
-| `knownHostsPath` | Path to an OpenSSH known-host file.                                           |
-| `hostCaPath`     | Path to a file with trusted host CA public keys.                              |
-| `ClientClass`    | Custom SSH client class.                                                      |
-| `fsLib`          | Custom file-system API for key and host files.                                |
-| `homedirFn`      | Custom function that returns the home directory.                              |
+| Option           | Meaning                                                                |
+| ---------------- | ---------------------------------------------------------------------- |
+| `host`           | Required SSH host name or IP address.                                  |
+| `port`           | TCP endpoint number. Default: `22`.                                    |
+| `username`       | SSH account name. Default: `USER` from the process environment.        |
+| `privateKey`     | Private key text.                                                      |
+| `privateKeyPath` | Path to a private key file.                                            |
+| `passphrase`     | Passphrase for an encrypted private key.                               |
+| `password`       | SSH account password.                                                  |
+| `agent`          | SSH agent socket path.                                                 |
+| `connectTimeout` | Connection and authentication limit in milliseconds. Default: `10000`. |
+| `logger`         | Optional structured logger for operation records.                      |
+| `hostVerifier`   | Custom host-key verifier function.                                     |
+| `knownHosts`     | OpenSSH known-host records as text.                                    |
+| `knownHostsPath` | Path to an OpenSSH known-host file.                                    |
+| `hostCaPath`     | Path to a file with trusted host CA public keys.                       |
+| `ClientClass`    | Custom SSH client class.                                               |
+| `fsLib`          | Custom file-system API for key and host files.                         |
+| `homedirFn`      | Custom function that returns the home directory.                       |
 
 Set at least one host verification option for each connection.
 When you use a custom `ClientClass`, make sure that it verifies the server through `hostVerifier` before authentication.

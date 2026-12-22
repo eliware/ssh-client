@@ -1,5 +1,5 @@
 function selectConnectionUsername(username) {
-  return username || process.env.USER || process.env.USERNAME;
+  return username || process.env.USER;
 }
 
 export default selectConnectionUsername;
