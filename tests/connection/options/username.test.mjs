@@ -22,3 +22,10 @@ test("returns undefined when no username source is available", () => {
   delete process.env.USER;
   expect(selectConnectionUsername(undefined)).toBeUndefined();
 });
+
+test("rejects an empty explicit username", () => {
+  process.env.USER = "local-user";
+  expect(() => selectConnectionUsername("")).toThrow(
+    expect.objectContaining({ code: "SSH_INVALID_OPTIONS" }),
+  );
+});

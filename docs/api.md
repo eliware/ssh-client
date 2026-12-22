@@ -26,6 +26,7 @@ Standalone file-copy calls combine connection options with file-copy settings.
 Set `host` to a host name or IP address.
 The client uses port `22` when you omit `port`.
 The client uses `USER` when you omit `username`.
+The client rejects an empty `username`.
 
 | Option           | Meaning                                                                |
 | ---------------- | ---------------------------------------------------------------------- |
@@ -88,6 +89,8 @@ Set `host` and at least one trusted record or CA source.
 ## Key and path helpers
 
 Call `loadKey()` to read key text from `privateKey` or a key file.
+
+An empty `privateKey` makes the helper check the key file.
 When you omit both values, it checks `SSH_PRIVATE_KEY_PATH`, `~/.ssh/id_ed25519`, and `~/.ssh/id_rsa` in order.
 It returns the first readable key file.
 Call `expandPath()` to expand a leading `~` to the user home directory.

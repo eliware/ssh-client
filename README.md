@@ -49,6 +49,13 @@ Read the [specifications index](specs/README.md) for repository requirements.
 
 Run `npm test` for aggregate validation.
 
+- Run `npm run lint` for lint checks.
+- Run `npm run audit` for dependency checks.
+- Run `npm run format` to format files.
+- Run `npm run format:check` to check formatting.
+- Run `npm run typecheck` to check declarations.
+- Run `npm run pack` to check package contents.
+
 ## Troubleshooting
 
 Read the [troubleshooting guide](docs/troubleshooting.md) when an operation fails.

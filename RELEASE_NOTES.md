@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Reject empty explicit SSH usernames to prevent connections with the local account.
+
 - Remove the Dev deployment target from Knit.
 
 - Limit local platform support to Enterprise Linux.
