@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Remove the Dev deployment target from Knit.
+
 - Limit local platform support to Enterprise Linux.
 - Update `@eliware/common` and `@eliware/test` to 25.0.0.
 
