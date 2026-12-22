@@ -1,4 +1,4 @@
-import attachCommandChannel from "./channel.mjs";
+import startCommandChannel from "./start-channel.mjs";
 import createPipelineError from "../errors.mjs";
 
 function createCommandSettlement({ context, command, output, started, next, channel, timer }) {
@@ -17,14 +17,14 @@ function createCommandSettlement({ context, command, output, started, next, chan
       return;
     }
     if (error) return fail(error);
-    channel.value = stream;
-    attachCommandChannel({
+    startCommandChannel({
+      channel,
       stream,
       output,
       context,
       command,
       started,
-      commandTimer: timer,
+      timer,
       isCompleted: () => completed,
       markCompleted: () => {
         completed = true;

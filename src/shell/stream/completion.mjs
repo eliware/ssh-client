@@ -1,3 +1,4 @@
+import completeShellStreamOnClose from "./close-completion.mjs";
 import rejectShellStreamError from "./error/completion.mjs";
 export default function createStreamCompletion(stream, closeStream) {
   if (typeof stream.once !== "function") return Promise.resolve({ code: null });
@@ -8,7 +9,7 @@ export default function createStreamCompletion(stream, closeStream) {
       done = true;
       resolve(result);
     };
-    stream.once("close", (code, signal) => complete({ code: code ?? null, signal }));
+    completeShellStreamOnClose(stream, complete);
     stream.once("error", (error) => {
       rejectShellStreamError(
         error,
