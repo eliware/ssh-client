@@ -43,6 +43,7 @@ When you omit key options, the client checks `SSH_PRIVATE_KEY_PATH` first.
 It then checks `~/.ssh/id_ed25519` and `~/.ssh/id_rsa`.
 The client uses the first key file that it can read.
 The client uses `USER` when you omit `username`.
+The client rejects an empty `username`.
 
 Set `connectTimeout` in milliseconds to limit connection and authentication time.
 The default is `10000` milliseconds.

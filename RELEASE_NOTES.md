@@ -1,14 +1,12 @@
 # Release Notes
 
-## 25.0.0 — 2026-12-22
+## 25.0.0 — 2026-12-23
 
 ### Changed
 
-- Reject empty explicit SSH usernames to prevent connections with the local account.
-
-- Remove the Dev deployment target from Knit.
-
-- Limit local platform support to Enterprise Linux.
+- Support Enterprise Linux as the local platform. Use forward slashes in home-relative paths.
+- Use `USER` for the default SSH username. Set `username` explicitly when needed.
+- Reject empty explicit SSH usernames with `SSH_INVALID_OPTIONS`.
 - Update `@eliware/common` and `@eliware/test` to 25.0.0.
 
 ## 24.0.0 — 2026-12-20

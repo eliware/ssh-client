@@ -2,7 +2,8 @@
 
 ## Requirements
 
-Use Node.js 26 or later. Use a server that accepts SSH connections.
+Use Enterprise Linux with Node.js 26 or later.
+Use a server that accepts SSH connections.
 Read trusted host-key data before you connect. See [host verification](security.md).
 
 ## Install
@@ -69,3 +70,13 @@ If you omit both key options, the client checks `SSH_PRIVATE_KEY_PATH`, `~/.ssh/
 Pass `passphrase` when the key requires one.
 
 Keep key text and passwords outside source control.
+
+## Package contents and versions
+
+Import from `@eliware/ssh-client` with native ESM.
+The package exposes its public functions and TypeScript declarations through the main entrypoint.
+The package includes runtime modules, guides, examples, and specifications.
+
+The package uses numeric major, minor, and patch versions.
+The release workflow publishes public npm packages from matching version tags after validation.
+The workflow requires npm provenance support.
