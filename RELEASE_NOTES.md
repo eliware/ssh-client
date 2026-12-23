@@ -6,6 +6,10 @@
 
 - Update `@eliware/common` to 25.0.1 to restore redaction of CLI password and token assignments.
 
+### Fixed
+
+- Ignore duplicate command setup callbacks from custom SSH clients.
+
 ## 25.0.0 — 2026-12-23
 
 ### Changed
