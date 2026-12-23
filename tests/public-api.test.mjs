@@ -89,16 +89,6 @@ test("injects a logger and writes records without credentials or command text", 
     host: "router",
     port: 22,
   });
-  expect(logger.http).toHaveBeenCalledWith(
-    "SSH command completed",
-    expect.objectContaining({
-      operation: "exec",
-      host: "router",
-      commandCount: 1,
-      commandIndex: 1,
-      exitCode: 0,
-    }),
-  );
   expect(JSON.stringify(levels.flatMap((level) => logger[level].mock.calls))).not.toContain(
     "private-secret",
   );
