@@ -3,6 +3,8 @@ import createPipelineError from "../errors.mjs";
 
 function createCommandSettlement({ context, command, output, started, next, channel, timer }) {
   let completed = false;
+  let activeStream;
+  let channelStarted = false;
   const fail = (error) => {
     if (completed || context.isSettled()) return;
     completed = true;
@@ -12,11 +14,13 @@ function createCommandSettlement({ context, command, output, started, next, chan
   };
   const done = (error, stream) => {
     context.setCommandStarting(false);
-    if (context.isSettled() || completed) {
-      stream?.close?.();
+    if (context.isSettled() || completed || channelStarted) {
+      if (stream !== activeStream) stream?.close?.();
       return;
     }
     if (error) return fail(error);
+    channelStarted = true;
+    activeStream = stream;
     startCommandChannel({
       channel,
       stream,

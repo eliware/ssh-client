@@ -1,3 +1,4 @@
+import { EventEmitter } from "node:events";
 import { expect, jest, test } from "@jest/globals";
 import createCommandSettlement from "../../../../../src/exec/runner/pipeline/command/settlement.mjs";
 
@@ -44,4 +45,26 @@ test("settles command timeouts", () => {
   const error = Error("timeout");
   settlement.timeout(error);
   expect(context.finish).toHaveBeenCalledWith(error);
+});
+
+test("ignores repeated callbacks after starting a command channel", () => {
+  const stream = new EventEmitter();
+  stream.stderr = new EventEmitter();
+  stream.close = jest.fn();
+  const extra = { close: jest.fn() };
+  const channel = {};
+  const settlement = createCommandSettlement({
+    context: createContext(),
+    command: "run",
+    output: {},
+    timer: { clear: jest.fn() },
+    channel,
+  });
+  settlement.done(null, stream);
+  settlement.done(null, stream);
+  settlement.done(null, extra);
+  expect(channel.value).toBe(stream);
+  expect(stream.listenerCount("close")).toBe(1);
+  expect(stream.close).not.toHaveBeenCalled();
+  expect(extra.close).toHaveBeenCalledTimes(1);
 });
