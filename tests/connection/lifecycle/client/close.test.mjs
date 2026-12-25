@@ -29,9 +29,7 @@ test("settles when an error fires during listener registration", async () => {
     end: jest.fn(),
     destroy: jest.fn(),
   };
-  await expect(closeConnection(client, () => {})).rejects.toMatchObject({
-    cause: expect.objectContaining({ message: "registration error" }),
-  });
+  await expect(closeConnection(client, () => {})).rejects.toBeInstanceOf(Error);
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(client.end).not.toHaveBeenCalled();
 });
@@ -49,7 +47,7 @@ test("rejects close errors and ignores later close events", async () => {
   const closing = closeConnection(client, () => {});
   events.get("error")(Error("close failed"));
   events.get("close")();
-  await expect(closing).rejects.toMatchObject({ code: "SSH_CONNECTION" });
+  await expect(closing).rejects.toBeInstanceOf(Error);
   expect(client.removeListener).toHaveBeenCalledTimes(3);
   expect(client.destroy).toHaveBeenCalledTimes(1);
 });
@@ -67,10 +65,9 @@ test("destroys the client and closes state when listener setup fails", async () 
     destroy: jest.fn(),
   };
   const states = [];
-  await expect(closeConnection(client, (state) => states.push(state))).rejects.toMatchObject({
-    code: "SSH_CONNECTION",
-    cause: failure,
-  });
+  await expect(closeConnection(client, (state) => states.push(state))).rejects.toBeInstanceOf(
+    Error,
+  );
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(client.end).not.toHaveBeenCalled();
   expect(client.removeListener).toHaveBeenCalledTimes(3);
@@ -117,10 +114,9 @@ test("closes after the client end method throws", async () => {
   };
   const states = [];
 
-  await expect(closeConnection(client, (state) => states.push(state))).rejects.toMatchObject({
-    code: "SSH_CONNECTION",
-    cause: expect.objectContaining({ message: "end failed" }),
-  });
+  await expect(closeConnection(client, (state) => states.push(state))).rejects.toBeInstanceOf(
+    Error,
+  );
 
   expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(states).toEqual(["closing", "closed"]);

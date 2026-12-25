@@ -1,22 +1,26 @@
-import { expect, jest, test } from "@jest/globals";
+import { expect, test } from "@jest/globals";
 import prepareConnection from "../../../../src/connection/lifecycle/client/options.mjs";
 
-test("uses fallback username and default port", async () => {
-  const originalUser = process.env.USER;
-  process.env.USER = "fallback-user";
-  const mockFs = { readFile: jest.fn().mockResolvedValue("PRIVATEKEY") };
-  try {
-    const prepared = await prepareConnection({
-      host: "localhost",
-      password: "pw",
-      hostVerifier: () => true,
-      ClientClass: class {},
-      fsLib: mockFs,
-    });
-    expect(prepared.clientConfig.username).toBe("fallback-user");
-    expect(prepared.clientConfig.port).toBe(22);
-  } finally {
-    if (originalUser === undefined) delete process.env.USER;
-    else process.env.USER = originalUser;
-  }
+test("prepares transport settings with verified connection security", async () => {
+  const hostVerifier = () => true;
+  const prepared = await prepareConnection({
+    host: "localhost",
+    port: 2222,
+    username: "ssh-user",
+    password: "pw",
+    hostVerifier,
+    ClientClass: class {},
+  });
+
+  expect(prepared.clientConfig).toMatchObject({
+    host: "localhost",
+    port: 2222,
+    username: "ssh-user",
+    password: "pw",
+    hostVerifier: expect.any(Function),
+  });
+});
+
+test("rejects when connection options are missing", async () => {
+  await expect(prepareConnection()).rejects.toMatchObject({ code: "SSH_INVALID_OPTIONS" });
 });

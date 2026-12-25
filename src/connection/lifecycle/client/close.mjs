@@ -1,5 +1,5 @@
 import attachCloseEvents from "./close/listeners.mjs";
-import createConnectionCloseError from "./close/error.mjs";
+import rejectConnectionCloseError from "./close/error.mjs";
 import startCloseFallback from "./close/fallback.mjs";
 import endClient from "./close/end.mjs";
 import safelyDestroy from "./destroy-fallback.mjs";
@@ -16,7 +16,7 @@ function closeConnection(client, setState, drain = () => Promise.resolve()) {
       clearTimeout(fallback);
       detachEvents();
       setState("closed");
-      if (error) reject(createConnectionCloseError(error));
+      if (error) rejectConnectionCloseError(reject, error);
       else resolve();
     };
     try {
