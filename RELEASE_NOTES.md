@@ -1,5 +1,12 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to 26.0.0.
+- Use lowercase eliware project names in reader-facing prose.
+
 ## 25.0.1 — 2026-12-23
 
 ### Changed
@@ -125,8 +132,8 @@
 
 ### Changed
 
-- Set the package version and Eliware logging and test dependencies to 15.0.0.
-- Align package metadata, specifications, validation, CI, npm publication, and Knit deployment with Eliware Test 15.
+- Set the package version and eliware logging and test dependencies to 15.0.0.
+- Align package metadata, specifications, validation, CI, npm publication, and Knit deployment with eliware test 15.
 - Split connection, command, key, host trust, logging, shell, and file copy code into focused modules with matching tests.
 - Use the canonical npm publication workflow and remove the previous publication workflow.
 - Update examples, API declarations, and user guides for current behavior.
