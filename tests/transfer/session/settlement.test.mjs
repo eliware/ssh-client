@@ -96,6 +96,27 @@ test("waits for successful asynchronous SFTP cleanup", async () => {
   expect(reject).not.toHaveBeenCalled();
 });
 
+test("rejects a transfer error while asynchronous SFTP cleanup remains pending", () => {
+  const reject = jest.fn();
+  const error = Error("transfer timed out");
+  const closeSftp = jest.fn(() => new Promise(() => {}));
+  settleTransfer({
+    state: { settled: false },
+    cleanup: jest.fn(),
+    sftp: {},
+    operation: "upload",
+    error,
+    closeSftp,
+    normalizeTransferError,
+    resolve: jest.fn(),
+    reject,
+  });
+  expect(closeSftp).toHaveBeenCalledTimes(1);
+  expect(reject).toHaveBeenCalledWith(
+    expect.objectContaining({ code: "SSH_TRANSFER", cause: error }),
+  );
+});
+
 test("rejects cleanup failures and still closes the SFTP handle", () => {
   const cleanupError = Error("lifecycle cleanup failed");
   const closeError = Error("close result failed");

@@ -21,7 +21,10 @@ function settleTransfer({
   } catch (cause) {
     cleanupError = cause;
   }
-  const finish = (closeError) =>
+  let finished = false;
+  const finish = (closeError) => {
+    if (finished) return;
+    finished = true;
     finishTransferResult({
       operation,
       error,
@@ -31,6 +34,7 @@ function settleTransfer({
       resolve,
       reject,
     });
+  };
   let closeResult;
   try {
     closeResult = closeSftp(sftp);
@@ -39,6 +43,7 @@ function settleTransfer({
     return true;
   }
   dispatchTransferCloseResult(closeResult, finish);
+  if (error) finish();
   return true;
 }
 

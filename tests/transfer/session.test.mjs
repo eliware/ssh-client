@@ -66,20 +66,23 @@ test("closes an active SFTP handle once after cancellation", async () => {
   expect(handle.end).toHaveBeenCalledTimes(1);
 });
 
-test("closes an active SFTP handle once after timeout", async () => {
+test("rejects a timeout while asynchronous SFTP cleanup remains pending", async () => {
   jest.useFakeTimers();
-  const handle = { end: jest.fn() };
-  const pending = runTransfer(
-    { sftp: (callback) => callback(null, handle) },
-    { timeout: 5 },
-    "upload",
-    () => {},
-  );
-  const rejected = expect(pending).rejects.toMatchObject({ code: "SSH_TIMEOUT" });
-  await jest.advanceTimersByTimeAsync(5);
-  await rejected;
-  expect(handle.end).toHaveBeenCalledTimes(1);
-  jest.useRealTimers();
+  try {
+    const handle = { end: jest.fn(() => new Promise(() => {})) };
+    const pending = runTransfer(
+      { sftp: (callback) => callback(null, handle) },
+      { timeout: 5 },
+      "upload",
+      () => {},
+    );
+    const rejected = expect(pending).rejects.toMatchObject({ code: "SSH_TIMEOUT" });
+    await jest.advanceTimersByTimeAsync(5);
+    await rejected;
+    expect(handle.end).toHaveBeenCalledTimes(1);
+  } finally {
+    jest.useRealTimers();
+  }
 });
 
 test("times out while SFTP setup is pending", async () => {
