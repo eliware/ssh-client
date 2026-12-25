@@ -45,6 +45,8 @@ await download({
 Set `timeout` in milliseconds to limit a file copy.
 The default is `0`, which sets no time limit.
 Pass an `AbortSignal` to cancel a file copy.
+
+A timed out or cancelled file copy rejects if SFTP session cleanup remains pending.
 The client closes the SFTP session when a file copy ends.
 The client leaves a long-lived SSH connection open after a file copy.
 Read [connections](connections.md) for long-lived connection setup.

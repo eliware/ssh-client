@@ -5,7 +5,10 @@
 ### Changed
 
 - Update `@eliware/common` and `@eliware/test` to 26.0.0.
-- Use lowercase eliware project names in reader-facing prose.
+
+### Fixed
+
+- Make timed out or cancelled file copies reject without waiting for SFTP cleanup to complete.
 
 ## 25.0.1 — 2026-12-23
 
