@@ -141,3 +141,25 @@ test("rejects cleanup failures and still closes the SFTP handle", () => {
     expect.objectContaining({ code: "SSH_SFTP", cause: cleanupError }),
   );
 });
+
+test("handles rejected SFTP cleanup after a transfer error", async () => {
+  const reject = jest.fn();
+  const transferError = Error("transfer failed");
+  const cleanupError = Error("cleanup failed");
+  settleTransfer({
+    state: { settled: false },
+    cleanup: jest.fn(),
+    sftp: {},
+    operation: "upload",
+    error: transferError,
+    closeSftp: () => Promise.reject(cleanupError),
+    normalizeTransferError,
+    resolve: jest.fn(),
+    reject,
+  });
+  await Promise.resolve();
+  expect(reject).toHaveBeenCalledTimes(1);
+  expect(reject).toHaveBeenCalledWith(
+    expect.objectContaining({ code: "SSH_TRANSFER", cause: transferError }),
+  );
+});
