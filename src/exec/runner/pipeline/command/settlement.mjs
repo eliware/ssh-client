@@ -1,57 +1,31 @@
-import startCommandChannel from "./start-channel.mjs";
-import createPipelineError from "../errors.mjs";
+import createCommandChannelHandler from "./settlement/channel.mjs";
+import createCommandFailureSettlement from "./settlement/failure.mjs";
+import invokeCommand from "./settlement/invocation.mjs";
+import createCommandTimeoutSettlement from "./settlement/timeout.mjs";
 
 function createCommandSettlement({ context, command, output, started, next, channel, timer }) {
   let completed = false;
-  let activeStream;
-  let channelStarted = false;
-  const fail = (error) => {
-    if (completed || context.isSettled()) return;
+  const isCompleted = () => completed;
+  const markCompleted = () => {
     completed = true;
-    timer.clear();
-    context.setCommandStarting(false);
-    context.finish(createPipelineError("channel", error));
   };
-  const done = (error, stream) => {
-    context.setCommandStarting(false);
-    if (context.isSettled() || completed || channelStarted) {
-      if (stream !== activeStream) stream?.close?.();
-      return;
-    }
-    if (error) return fail(error);
-    channelStarted = true;
-    activeStream = stream;
-    startCommandChannel({
-      channel,
-      stream,
-      output,
-      context,
-      command,
-      started,
-      timer,
-      isCompleted: () => completed,
-      markCompleted: () => {
-        completed = true;
-      },
-      next,
-    });
-  };
+  const fail = createCommandFailureSettlement({ context, timer, isCompleted, markCompleted });
+  const done = createCommandChannelHandler({
+    context,
+    command,
+    output,
+    started,
+    next,
+    channel,
+    timer,
+    isCompleted,
+    markCompleted,
+    fail,
+  });
   return {
     done,
-    timeout(error) {
-      completed = true;
-      context.finish(error);
-    },
-    invoke(invocation) {
-      try {
-        invocation(done);
-      } catch (error) {
-        fail(error);
-      } finally {
-        if (completed) timer.clear();
-        context.setCommandStarting(false);
-      }
-    },
+    timeout: createCommandTimeoutSettlement(context, markCompleted),
+    invoke: (invocation) => invokeCommand({ invocation, done, fail, isCompleted, timer, context }),
   };
 }
 

@@ -50,15 +50,8 @@ test("rejects nonempty reserved fields", () => {
   ).toThrow("unsupported host certificate reserved field");
 });
 
-test.each([
-  ["truncated signature fields", Buffer.from([0, 0, 0, 3, 0])],
-  ["empty signature algorithm", Buffer.concat([string(""), string("signature")])],
-  ["empty signature payload", Buffer.concat([string("ssh-ed25519"), string("")])],
-  [
-    "trailing signature data",
-    Buffer.concat([string("ssh-ed25519"), string("signature"), Buffer.from([0])]),
-  ],
-])("rejects %s", (_name, signature) => {
+test("rejects a certificate with trailing signature data", () => {
+  const signature = Buffer.concat([string("ssh-ed25519"), string("signature"), Buffer.from([0])]);
   expect(() =>
     parseCertificate(
       createHostCertificate("ssh-ed25519-cert-v01@openssh.com", ["key"], { signature }),

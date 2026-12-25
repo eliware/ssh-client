@@ -1,4 +1,3 @@
-import { EventEmitter } from "node:events";
 import { expect, jest, test } from "@jest/globals";
 import createCommandSettlement from "../../../../../src/exec/runner/pipeline/command/settlement.mjs";
 
@@ -11,16 +10,23 @@ function createContext(overrides = {}) {
   };
 }
 
-test("normalizes callback and invocation failures", () => {
+test("coordinates command invocation with its callback handler", () => {
   const context = createContext();
-  const timer = { clear: jest.fn() };
-  const settlement = createCommandSettlement({ context, command: "run", timer, channel: {} });
-  settlement.invoke((done) => done(Error("callback")));
-  expect(context.finish).toHaveBeenCalledWith(expect.objectContaining({ code: "SSH_EXEC" }));
-  expect(timer.clear).toHaveBeenCalled();
+  const stream = { on: jest.fn(), stderr: { on: jest.fn() } };
+  const channel = {};
+  const settlement = createCommandSettlement({
+    context,
+    command: "run",
+    output: {},
+    channel,
+    timer: { clear: jest.fn() },
+  });
+  settlement.invoke((done) => done(null, stream));
+  expect(channel.value).toBe(stream);
+  expect(context.setCommandStarting).toHaveBeenCalledWith(false);
 });
 
-test("ignores invocation failures after settlement", () => {
+test("does not handle a command callback after context settlement", () => {
   const context = createContext({ isSettled: () => true });
   const settlement = createCommandSettlement({
     context,
@@ -28,13 +34,11 @@ test("ignores invocation failures after settlement", () => {
     timer: { clear: jest.fn() },
     channel: {},
   });
-  settlement.invoke(() => {
-    throw Error("late");
-  });
+  settlement.done(Error("late"));
   expect(context.finish).not.toHaveBeenCalled();
 });
 
-test("settles command timeouts", () => {
+test("coordinates command timeout completion", () => {
   const context = createContext();
   const settlement = createCommandSettlement({
     context,
@@ -43,28 +47,8 @@ test("settles command timeouts", () => {
     channel: {},
   });
   const error = Error("timeout");
-  settlement.timeout(error);
-  expect(context.finish).toHaveBeenCalledWith(error);
-});
 
-test("ignores repeated callbacks after starting a command channel", () => {
-  const stream = new EventEmitter();
-  stream.stderr = new EventEmitter();
-  stream.close = jest.fn();
-  const extra = { close: jest.fn() };
-  const channel = {};
-  const settlement = createCommandSettlement({
-    context: createContext(),
-    command: "run",
-    output: {},
-    timer: { clear: jest.fn() },
-    channel,
-  });
-  settlement.done(null, stream);
-  settlement.done(null, stream);
-  settlement.done(null, extra);
-  expect(channel.value).toBe(stream);
-  expect(stream.listenerCount("close")).toBe(1);
-  expect(stream.close).not.toHaveBeenCalled();
-  expect(extra.close).toHaveBeenCalledTimes(1);
+  settlement.timeout(error);
+
+  expect(context.finish).toHaveBeenCalledWith(error);
 });

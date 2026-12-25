@@ -2,7 +2,7 @@ import readString from "../encoding/read/string.mjs";
 import readUint64 from "../encoding/read/uint64.mjs";
 import readUint32 from "../encoding/read/uint32.mjs";
 import readPrincipals from "./principals.mjs";
-import validateSignatureFields from "./validate-signature-fields.mjs";
+import parseCertificateSignature from "./signature/parse.mjs";
 import parsePublicFields from "./public/fields.mjs";
 
 const CERT_SUFFIX = "-cert-v01@openssh.com";
@@ -39,8 +39,7 @@ function parseCertificateFields(key) {
   const signingKey = readString(key, offset);
   offset = signingKey.next;
   const signed = key.subarray(0, offset);
-  const signature = readString(key, offset);
-  validateSignatureFields(key, signature, signingKey);
+  const signature = parseCertificateSignature(key, offset, signingKey.value);
   return {
     typeText,
     base,
@@ -53,7 +52,7 @@ function parseCertificateFields(key) {
     extensions: extensions.value,
     signed,
     signingKey: signingKey.value,
-    signature: signature.value,
+    signature,
   };
 }
 
