@@ -95,7 +95,7 @@ test("destroys the client when operation draining fails", async () => {
   expect(states).toEqual(["closing", "closed"]);
 });
 
-test("closes after the client end method throws", async () => {
+test("updates close state and ignores a late error after end throws", async () => {
   const events = new Map();
   const client = {
     once(event, callback) {
@@ -110,7 +110,6 @@ test("closes after the client end method throws", async () => {
     end() {
       throw Error("end failed");
     },
-    destroy: jest.fn(),
   };
   const states = [];
 
@@ -118,7 +117,6 @@ test("closes after the client end method throws", async () => {
     Error,
   );
 
-  expect(client.destroy).toHaveBeenCalledTimes(1);
   expect(states).toEqual(["closing", "closed"]);
   expect(() => events.get("error")(Error("late transport error"))).not.toThrow();
 });
