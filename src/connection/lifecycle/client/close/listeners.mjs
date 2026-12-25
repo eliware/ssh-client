@@ -1,19 +1,11 @@
-import safelyDestroy from "../destroy-fallback.mjs";
+import createCloseEventHandlers from "./event-handlers.mjs";
 
 function attachCloseEvents(client, finish) {
-  const onClose = () => finish();
-  const onEnd = () => {
-    safelyDestroy(client);
-    finish();
-  };
-  const onError = (error) => {
-    safelyDestroy(client);
-    finish(error);
-  };
+  const handlers = createCloseEventHandlers(client, finish);
   const listeners = [
-    ["close", onClose],
-    ["end", onEnd],
-    ["error", onError],
+    ["close", handlers.close],
+    ["end", handlers.end],
+    ["error", handlers.error],
   ];
   const detach = () => {
     for (const [event, listener] of listeners) {

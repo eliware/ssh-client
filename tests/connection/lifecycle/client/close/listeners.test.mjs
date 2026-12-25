@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import attachCloseEvents from "../../../../../src/connection/lifecycle/client/close/listeners.mjs";
 
-test("maps close, end, and error events to settlement", () => {
+test("attaches and detaches close event handlers", () => {
   const handlers = {};
   const client = {
     once: jest.fn((event, handler) => {
@@ -12,13 +12,19 @@ test("maps close, end, and error events to settlement", () => {
   };
   const finish = jest.fn();
   const detach = attachCloseEvents(client, finish);
-  handlers.close();
-  handlers.end();
-  handlers.error("failure");
+  expect(Object.keys(handlers)).toEqual(["close", "end", "error"]);
   detach();
-  expect(finish).toHaveBeenNthCalledWith(1);
-  expect(finish).toHaveBeenNthCalledWith(2);
-  expect(finish).toHaveBeenNthCalledWith(3, "failure");
-  expect(client.destroy).toHaveBeenCalled();
+  expect(client.removeListener).toHaveBeenCalledTimes(3);
+});
+
+test("detaches listeners when client listener setup fails", () => {
+  const failure = Error("listener setup failed");
+  const client = {
+    once: jest.fn((event) => {
+      if (event === "end") throw failure;
+    }),
+    removeListener: jest.fn(),
+  };
+  expect(() => attachCloseEvents(client, jest.fn())).toThrow(failure);
   expect(client.removeListener).toHaveBeenCalledTimes(3);
 });

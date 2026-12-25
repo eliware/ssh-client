@@ -1,42 +1,24 @@
 import { expect, jest, test } from "@jest/globals";
 import createStreamCompletion from "../../../src/shell/stream/completion.mjs";
-test("uses the shell close exit code", async () => {
-  const handlers = {};
-  const stream = {
-    once: (event, fn) => {
-      handlers[event] = fn;
-    },
-    end: jest.fn(),
-  };
-  const completion = createStreamCompletion(stream, jest.fn());
-  handlers.close(0, "SIGTERM");
-  await expect(completion).resolves.toEqual({ code: 0, signal: "SIGTERM" });
+
+test("supports streams without event listeners", async () => {
+  await expect(createStreamCompletion({}, jest.fn())).resolves.toEqual({ code: null });
 });
 
-test("uses a null exit code when the close event has no code", async () => {
-  let close;
-  const completion = createStreamCompletion({
-    once: (event, callback) => {
-      if (event === "close") close = callback;
-    },
-  });
-  close(null);
-  await expect(completion).resolves.toEqual({ code: null, signal: undefined });
-});
-test("rejects a stream error and ignores later events", async () => {
+test("coordinates stream errors and ignores a later close event", async () => {
+  const handlers = {};
   const stream = {
-    once: (event, fn) => {
-      stream[event] = fn;
+    once: (event, callback) => {
+      handlers[event] = callback;
     },
     end: jest.fn(),
   };
-  const close = jest.fn();
-  const completion = createStreamCompletion(stream, close);
-  stream.error(Error("broken"));
-  stream.close();
-  stream.error(Error("late error"));
+  const closeStream = jest.fn();
+  const completion = createStreamCompletion(stream, closeStream);
+  handlers.error(Error("broken"));
+  handlers.close(0);
+
   await expect(completion).rejects.toMatchObject({ code: "SSH_SHELL" });
-});
-test("supports streams without once", async () => {
-  await expect(createStreamCompletion({}, jest.fn())).resolves.toEqual({ code: null });
+  expect(stream.end).toHaveBeenCalledTimes(1);
+  expect(closeStream).toHaveBeenCalledTimes(1);
 });

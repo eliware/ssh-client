@@ -1,5 +1,6 @@
-import completeShellStreamOnClose from "./close-completion.mjs";
-import rejectShellStreamError from "./error/completion.mjs";
+import attachShellStreamClose from "./completion/close.mjs";
+import attachShellStreamError from "./completion/error.mjs";
+
 export default function createStreamCompletion(stream, closeStream) {
   if (typeof stream.once !== "function") return Promise.resolve({ code: null });
   return new Promise((resolve, reject) => {
@@ -9,18 +10,13 @@ export default function createStreamCompletion(stream, closeStream) {
       done = true;
       resolve(result);
     };
-    completeShellStreamOnClose(stream, complete);
-    stream.once("error", (error) => {
-      rejectShellStreamError(
-        error,
-        stream,
-        closeStream,
-        () => done,
-        () => {
-          done = true;
-        },
-        reject,
-      );
-    });
+    attachShellStreamClose(stream, complete);
+    attachShellStreamError(
+      stream,
+      closeStream,
+      () => done,
+      () => (done = true),
+      reject,
+    );
   });
 }
