@@ -1,7 +1,7 @@
 import SshError from "../errors/ssh-error.mjs";
 import attachShellCancellation from "./lifecycle/cancellation.mjs";
 import clearShellControl from "./lifecycle/cleanup.mjs";
-import startShellTimeout from "./lifecycle/timeout.mjs";
+import startShellControlTimeout from "./control/timeout.mjs";
 
 function createShellControl(client, signal, timeout, onCancel) {
   let timer;
@@ -18,7 +18,7 @@ function createShellControl(client, signal, timeout, onCancel) {
   };
   const start = () => {
     if (!attachShellCancellation(signal, abort)) return false;
-    timer = startShellTimeout(timeout, () => cancel("SSH_TIMEOUT", "SSH shell timed out"));
+    timer = startShellControlTimeout(timeout, cancel);
     return true;
   };
   const stop = () => clearShellControl(timer, signal, abort);
